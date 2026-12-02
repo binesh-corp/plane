@@ -44,6 +44,13 @@ FEATURE_LIMIT_UNSET_CODE = "feature_limit_unset"
 PROJECT_LIMIT_FLAG_CODE = "projects"
 TASK_BLOCKING_FLAG_CODE = "task_blocking"
 PAGES_FLAG_CODE = "pages"
+ESTIMATE_TIME_FLAG_CODE = "estimate_time"
+ESTIMATE_COST_FLAG_CODE = "estimate_cost"
+MULTIPLE_ESTIMATES_FLAG_CODE = "multiple_estimates"
+MULTIPLE_ESTIMATES_NOT_IN_PLAN_MESSAGE = "داشتن چند سیستم تخمین در یک پروژه در پلن این ورک‌اسپیس فعال نیست."
+ESTIMATE_TYPE_NOT_IN_PLAN_MESSAGE = "این نوع تخمین در پلن این ورک‌اسپیس فعال نیست."
+WORK_ITEM_SECTIONS_FLAG_CODE = "work_item_extra_sections"
+WORK_ITEM_SECTIONS_NOT_IN_PLAN_MESSAGE = "بخش‌های توضیحات فنی و دستورالعمل Agent در پلن این ورک‌اسپیس فعال نیست."
 AI_FEATURES_FLAG_CODE = "ai_features"
 CYCLES_FLAG_CODE = "cycles"
 MODULES_FLAG_CODE = "modules"
@@ -443,6 +450,29 @@ def task_blocking_rejection(workspace) -> Optional[Dict[str, Any]]:
         workspace,
         TASK_BLOCKING_FLAG_CODE,
         message=TASK_BLOCKING_NOT_IN_PLAN_MESSAGE,
+    )
+
+
+def work_item_sections_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(
+        workspace,
+        WORK_ITEM_SECTIONS_FLAG_CODE,
+        message=WORK_ITEM_SECTIONS_NOT_IN_PLAN_MESSAGE,
+    )
+
+
+def estimate_type_rejection(workspace, estimate_type: str) -> Optional[Dict[str, Any]]:
+    code = {"time": ESTIMATE_TIME_FLAG_CODE, "cost": ESTIMATE_COST_FLAG_CODE}.get(estimate_type)
+    if code is None:
+        return None
+    return feature_gate_rejection(workspace, code, message=ESTIMATE_TYPE_NOT_IN_PLAN_MESSAGE)
+
+
+def multiple_estimates_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(
+        workspace,
+        MULTIPLE_ESTIMATES_FLAG_CODE,
+        message=MULTIPLE_ESTIMATES_NOT_IN_PLAN_MESSAGE,
     )
 
 

@@ -12,8 +12,7 @@ import type { EstimateOption } from "@plane/blocks/property-select";
 import { EstimateSelect as EstimateSelectBlock } from "@plane/blocks/property-select";
 import type { SelectTooltip, SelectTooltipOverride, SelectVariant } from "@plane/blocks/select";
 import { useTranslation } from "@plane/i18n";
-import { EEstimateSystem } from "@plane/types";
-import { convertMinutesToHoursMinutesString } from "@plane/utils";
+import { formatEstimateValue } from "@plane/utils";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useEstimate } from "@/hooks/store/estimates/use-estimate";
@@ -25,6 +24,8 @@ type Props = {
   /** Receives `null` when "No estimate" is picked, so the PATCH payload clears the field server-side. */
   onChange: (val: string | null) => void;
   projectId: string | undefined;
+  /** Which of the project's estimates to pick from. Defaults to the primary one. */
+  estimateId?: string;
   variant: SelectVariant;
   disabled?: boolean;
   placeholder?: string;
@@ -35,9 +36,9 @@ type Props = {
   tabIndex?: number;
 };
 
-/** Formats a raw estimate point value for display — minutes-to-"1h 30m" for time-based systems, verbatim otherwise. */
+/** Formats a raw estimate point value for display, according to the estimate system. */
 function formatEstimatePointValue(estimate: IEstimate | undefined, rawValue: string): string {
-  return estimate?.type === EEstimateSystem.TIME ? convertMinutesToHoursMinutesString(Number(rawValue)) : rawValue;
+  return formatEstimateValue(rawValue, estimate);
 }
 
 /** Display value of one of an estimate's points, or `undefined` when the point isn't loaded. */
@@ -60,7 +61,19 @@ function toEstimateOptions(estimate: IEstimate | undefined, search: string | und
 }
 
 export const EstimateSelect = observer(function EstimateSelect(props: Props) {
-  const { value, onChange, projectId, variant, disabled, placeholder, onClose, className, tooltip, tabIndex } = props;
+  const {
+    value,
+    onChange,
+    projectId,
+    estimateId,
+    variant,
+    disabled,
+    placeholder,
+    onClose,
+    className,
+    tooltip,
+    tabIndex,
+  } = props;
   // i18n
   const { t } = useTranslation();
   const resolvedTooltip = useMemo<SelectTooltipOverride | undefined>(() => {
@@ -77,20 +90,20 @@ export const EstimateSelect = observer(function EstimateSelect(props: Props) {
   const { currentActiveEstimateIdByProjectId, areEstimateEnabledByProjectId, getProjectEstimates, getEstimateById } =
     useProjectEstimates();
 
-  const currentActiveEstimateId = projectId ? currentActiveEstimateIdByProjectId(projectId) : undefined;
+  const currentActiveEstimateId = estimateId ?? (projectId ? currentActiveEstimateIdByProjectId(projectId) : undefined);
   const estimate = useEstimate(currentActiveEstimateId);
 
   // Resolves the project's active estimate, fetching it first if it isn't loaded yet.
   const resolveActiveEstimate = useCallback(async (): Promise<IEstimate | undefined> => {
     if (!projectId) return undefined;
 
-    let activeEstimateId = currentActiveEstimateIdByProjectId(projectId);
+    let activeEstimateId = estimateId ?? currentActiveEstimateIdByProjectId(projectId);
     if (!activeEstimateId && workspaceSlug) {
       await getProjectEstimates(workspaceSlug.toString(), projectId);
-      activeEstimateId = currentActiveEstimateIdByProjectId(projectId);
+      activeEstimateId = estimateId ?? currentActiveEstimateIdByProjectId(projectId);
     }
     return activeEstimateId ? getEstimateById(activeEstimateId) : undefined;
-  }, [projectId, workspaceSlug, currentActiveEstimateIdByProjectId, getProjectEstimates, getEstimateById]);
+  }, [projectId, estimateId, workspaceSlug, currentActiveEstimateIdByProjectId, getProjectEstimates, getEstimateById]);
 
   // Fetches lazily, once per open (`Select`'s infinite mode) — not on mount. A row nobody clicks
   // never fires a request; a project with estimates disabled never fires one either.

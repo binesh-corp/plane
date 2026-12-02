@@ -22,7 +22,6 @@ import {
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useEstimate } from "@/hooks/store/estimates/use-estimate";
-import { useProject } from "@/hooks/store/use-project";
 
 type TDeleteEstimateModal = {
   workspaceSlug: string;
@@ -36,9 +35,8 @@ export const DeleteEstimateModal = observer(function DeleteEstimateModal(props: 
   // props
   const { workspaceSlug, projectId, estimateId, isOpen, handleClose } = props;
   // hooks
-  const { areEstimateEnabledByProjectId, deleteEstimate } = useProjectEstimates();
+  const { deleteEstimate } = useProjectEstimates();
   const { asJson: estimate } = useEstimate(estimateId);
-  const { updateProject } = useProject();
   // states
   const [buttonLoader, setButtonLoader] = useState(false);
 
@@ -47,9 +45,6 @@ export const DeleteEstimateModal = observer(function DeleteEstimateModal(props: 
       if (!workspaceSlug || !projectId || !estimateId) return;
       setButtonLoader(true);
       await deleteEstimate(workspaceSlug, projectId, estimateId);
-      if (areEstimateEnabledByProjectId(projectId)) {
-        await updateProject(workspaceSlug, projectId, { estimate: null });
-      }
       setButtonLoader(false);
       setToast({
         type: "success",

@@ -27,6 +27,30 @@ export class EstimateService extends APIService {
     }
   }
 
+  async fetchIssueEstimateValues(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string
+  ): Promise<{ estimate_id: string; estimate_point_id: string }[]> {
+    const { data } = await this.get(
+      `/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/estimate-values/`
+    );
+    return data;
+  }
+
+  async setIssueEstimateValue(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    estimateId: string,
+    estimatePointId: string | null
+  ): Promise<void> {
+    await this.put(
+      `/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/estimate-values/${estimateId}/`,
+      { estimate_point_id: estimatePointId }
+    );
+  }
+
   async fetchProjectEstimates(workspaceSlug: string, projectId: string): Promise<IEstimate[] | undefined> {
     try {
       const { data } = await this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/estimates/`);

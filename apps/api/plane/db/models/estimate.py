@@ -13,12 +13,34 @@ from .project import ProjectBaseModel
 class EstimateType(models.TextChoices):
     CATEGORIES = "categories", "Categories"
     POINTS = "points", "Points"
+    TIME = "time", "Time"
+    COST = "cost", "Cost"
+
+
+class EstimateCurrency(models.TextChoices):
+    IRR = "IRR", "Rial"
+    USD = "USD", "US Dollar"
+    EUR = "EUR", "Euro"
+    CNY = "CNY", "Yuan"
+    RUB = "RUB", "Ruble"
+    AED = "AED", "Dirham"
+
+
+class EstimateTimeUnit(models.TextChoices):
+    HOUR = "hour", "Hour"
+    DAY = "day", "Day"
+    WEEK = "week", "Week"
+    MONTH = "month", "Month"
 
 
 class Estimate(ProjectBaseModel):
     name = models.CharField(max_length=255)
     description = models.TextField(verbose_name="Estimate Description", blank=True)
     type = models.CharField(max_length=255, choices=EstimateType.choices, default=EstimateType.CATEGORIES)
+    # only cost estimates carry a currency
+    currency = models.CharField(max_length=3, choices=EstimateCurrency.choices, blank=True, default="")
+    # only time estimates carry a unit, their point values are counted in it
+    time_unit = models.CharField(max_length=5, choices=EstimateTimeUnit.choices, blank=True, default="")
     last_used = models.BooleanField(default=False)
 
     def __str__(self):
@@ -32,7 +54,13 @@ class Estimate(ProjectBaseModel):
                 fields=["name", "project"],
                 condition=Q(deleted_at__isnull=True),
                 name="estimate_unique_name_project_when_deleted_at_null",
-            )
+            ),
+            # a project uses at most one estimate of each type at a time
+            models.UniqueConstraint(
+                fields=["project", "type"],
+                condition=Q(deleted_at__isnull=True, last_used=True),
+                name="estimate_unique_active_type_per_project",
+            ),
         ]
         verbose_name = "Estimate"
         verbose_name_plural = "Estimates"
@@ -55,3 +83,28 @@ class EstimatePoint(ProjectBaseModel):
         verbose_name_plural = "Estimate Points"
         db_table = "estimate_points"
         ordering = ("value",)
+
+
+class IssueEstimateValue(ProjectBaseModel):
+    """A work item's value in an estimate other than the project's primary one.
+
+    The primary estimate (``Project.estimate``) keeps its value on ``Issue.estimate_point``,
+    which charts, filters and grouping read.
+    """
+
+    issue = models.ForeignKey("db.Issue", on_delete=models.CASCADE, related_name="estimate_values")
+    estimate = models.ForeignKey("db.Estimate", on_delete=models.CASCADE, related_name="issue_values")
+    estimate_point = models.ForeignKey("db.EstimatePoint", on_delete=models.CASCADE, related_name="issue_values")
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["issue", "estimate"],
+                condition=Q(deleted_at__isnull=True),
+                name="issue_estimate_value_unique_when_deleted_at_null",
+            )
+        ]
+        verbose_name = "Issue Estimate Value"
+        verbose_name_plural = "Issue Estimate Values"
+        db_table = "issue_estimate_values"
+        ordering = ("-created_at",)

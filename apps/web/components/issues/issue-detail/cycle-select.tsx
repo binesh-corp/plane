@@ -26,6 +26,8 @@ type TIssueCycleSelect = {
   clearable?: boolean;
   /** Label for the clear row. Defaults to `t("cycle.no_cycle")`. */
   clearLabel?: string;
+  /** Trigger style. Defaults to the sidebar size. */
+  variant?: "select-ghost-md" | "select-ghost-lg";
 };
 
 export const IssueCycleSelect = observer(function IssueCycleSelect(props: TIssueCycleSelect) {
@@ -38,6 +40,7 @@ export const IssueCycleSelect = observer(function IssueCycleSelect(props: TIssue
     disabled = false,
     clearable = true,
     clearLabel,
+    variant = "select-ghost-md",
   } = props;
   const { t } = useTranslation();
   // states
@@ -68,7 +71,7 @@ export const IssueCycleSelect = observer(function IssueCycleSelect(props: TIssue
         value={issue?.cycle_id ?? null}
         onChange={handleIssueCycleChange}
         disabled={disableSelect}
-        variant="select-ghost-md"
+        variant={variant}
         className="h-8"
         placeholder={t("cycle.no_cycle")}
         tooltip

@@ -50,6 +50,10 @@ type Props = {
    */
   editorRef?: React.RefObject<EditorRefApi | null>;
   /**
+   * @description DOM id of the editor, needed when one entity renders more than one editor
+   */
+  editorId?: string;
+  /**
    * @description Entity ID, this will be used for file uploads and as the unique identifier for the entity
    */
   entityId: string;
@@ -110,6 +114,7 @@ export const DescriptionInput = observer(function DescriptionInput(props: Props)
     containerClassName,
     disabled,
     disabledExtensions,
+    editorId,
     editorRef,
     entityId,
     fileAssetType,
@@ -233,7 +238,7 @@ export const DescriptionInput = observer(function DescriptionInput(props: Props)
           key={entityId}
           editable={!disabled}
           ref={editorRef}
-          id={entityId}
+          id={editorId ?? entityId}
           issueSequenceId={issueSequenceId}
           disabledExtensions={disabledExtensions}
           initialValue={localDescription.description_html ?? "<p></p>"}

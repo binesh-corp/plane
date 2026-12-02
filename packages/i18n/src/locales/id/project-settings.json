@@ -76,7 +76,9 @@
         "choose_estimate_system": "Pilih sistem perkiraan",
         "enter_estimate_point": "Masukkan perkiraan",
         "step": "Langkah {step} dari {total}",
-        "label": "Buat perkiraan"
+        "label": "Buat perkiraan",
+        "currency": "Mata uang",
+        "time_unit": "Satuan waktu"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "Kategori",
-          "t_shirt_sizes": "Ukuran Baju",
+          "t_shirt_sizes": "Ukuran",
           "easy_to_hard": "Mudah ke sulit",
           "custom": "Kustom"
         },
         "time": {
-          "label": "Waktu",
-          "hours": "Jam"
+          "label": "Waktu"
+        },
+        "cost": {
+          "label": "Biaya",
+          "basic": "Dasar"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Alihkan sistem estimasi",
       "current": "Sistem estimasi saat ini",
-      "select": "Pilih sistem estimasi"
+      "select": "Pilih sistem estimasi",
+      "currencies": {
+        "IRR": "Juta Rial",
+        "USD": "Dolar AS",
+        "EUR": "Euro",
+        "CNY": "Yuan",
+        "RUB": "Rubel",
+        "AED": "Dirham"
+      },
+      "time_units": {
+        "hour": "Jam",
+        "day": "Hari",
+        "week": "Minggu",
+        "month": "Bulan"
+      }
     },
     "automations": {
       "label": "Otomatisasi",

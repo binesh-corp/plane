@@ -201,6 +201,41 @@
     },
     "archived_banner": "Cet élément de travail est archivé. Restaurez-le pour le modifier.",
     "updated_time_ago": "Mis à jour {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Notes techniques",
+        "placeholder": "Ajoutez des détails techniques, l’architecture, les API"
+      },
+      "agent_instructions": {
+        "label": "Instructions pour l’agent",
+        "placeholder": "Règles que l’agent doit respecter pour cet élément de travail"
+      }
+    },
+    "time_log": {
+      "start": "Démarrer le minuteur",
+      "resume": "Reprendre",
+      "pause": "Mettre en pause",
+      "stop": "Arrêter",
+      "log_time": "Saisir du temps",
+      "running": "En cours",
+      "paused": "En pause",
+      "by_date": "Par date",
+      "by_member": "Par membre",
+      "all_entries": "Toutes les saisies",
+      "empty": "Aucun temps saisi pour le moment.",
+      "delete_entry": "Supprimer la saisie de temps",
+      "delete_confirm": "Voulez-vous vraiment supprimer cette saisie de temps ?",
+      "no_note": "Aucune note",
+      "stop_title": "Enregistrer la session du minuteur",
+      "session_duration": "Durée de la session",
+      "note": "Note (facultatif)",
+      "note_placeholder": "Décrivez le travail effectué",
+      "manual_title": "Saisir du temps manuellement",
+      "hours": "Heures",
+      "minutes": "Minutes",
+      "action_error": "Impossible de mettre à jour le suivi du temps. Veuillez réessayer.",
+      "load_error": "Impossible de charger les saisies de temps."
+    },
     "description_load_failed": "Impossible de charger la description.",
     "assignee_count": "{count, plural, one {# acteur} many {# acteurs} other {# acteurs}}",
     "relation": {

@@ -47,6 +47,8 @@ export class Estimate implements IEstimate {
   name: string | undefined = undefined;
   description: string | undefined = undefined;
   type: TEstimateSystemKeys | undefined = undefined;
+  currency: IEstimateType["currency"] = undefined;
+  time_unit: IEstimateType["time_unit"] = undefined;
   workspace: string | undefined = undefined;
   project: string | undefined = undefined;
   last_used: boolean | undefined = undefined;
@@ -68,6 +70,8 @@ export class Estimate implements IEstimate {
       name: observable.ref,
       description: observable.ref,
       type: observable.ref,
+      currency: observable.ref,
+      time_unit: observable.ref,
       workspace: observable.ref,
       project: observable.ref,
       last_used: observable.ref,
@@ -88,6 +92,8 @@ export class Estimate implements IEstimate {
     this.name = this.data.name;
     this.description = this.data.description;
     this.type = this.data.type;
+    this.currency = this.data.currency;
+    this.time_unit = this.data.time_unit;
     this.workspace = this.data.workspace;
     this.project = this.data.project;
     this.last_used = this.data.last_used;
@@ -108,6 +114,8 @@ export class Estimate implements IEstimate {
       name: this.name,
       description: this.description,
       type: this.type,
+      currency: this.currency,
+      time_unit: this.time_unit,
       workspace: this.workspace,
       project: this.project,
       last_used: this.last_used,

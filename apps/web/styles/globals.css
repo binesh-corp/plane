@@ -94,3 +94,12 @@
     0 0 4px --alpha(var(--background-color-accent-primary) / 40%) !important;
   will-change: transform, opacity;
 }
+
+/* Short forms (a couple of fields): the dialog kit's smallest width, 480px, is still too wide for them. */
+[role="dialog"]:has(> form[data-compact-dialog]) {
+  width: 22.5rem;
+}
+
+form[data-compact-dialog] input[type="number"] {
+  text-align: center;
+}

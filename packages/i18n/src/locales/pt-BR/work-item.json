@@ -201,6 +201,41 @@
     },
     "archived_banner": "Este item de trabalho está arquivado. Restaure-o para fazer alterações.",
     "updated_time_ago": "Atualizado {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Notas técnicas",
+        "placeholder": "Adicione detalhes técnicos, arquitetura, APIs"
+      },
+      "agent_instructions": {
+        "label": "Instruções para o agente",
+        "placeholder": "Regras que o agente deve seguir neste item de trabalho"
+      }
+    },
+    "time_log": {
+      "start": "Iniciar cronômetro",
+      "resume": "Retomar",
+      "pause": "Pausar",
+      "stop": "Parar",
+      "log_time": "Registrar tempo",
+      "running": "Em andamento",
+      "paused": "Pausado",
+      "by_date": "Por data",
+      "by_member": "Por membro",
+      "all_entries": "Todos os registros",
+      "empty": "Nenhum tempo registrado ainda.",
+      "delete_entry": "Excluir registro de tempo",
+      "delete_confirm": "Tem certeza de que deseja excluir este registro de tempo?",
+      "no_note": "Sem nota",
+      "stop_title": "Salvar sessão do cronômetro",
+      "session_duration": "Duração da sessão",
+      "note": "Nota (opcional)",
+      "note_placeholder": "Descreva o trabalho realizado",
+      "manual_title": "Registrar tempo manualmente",
+      "hours": "Horas",
+      "minutes": "Minutos",
+      "action_error": "Não foi possível atualizar o controle de tempo. Tente novamente.",
+      "load_error": "Não foi possível carregar os registros de tempo."
+    },
     "description_load_failed": "Não foi possível carregar a descrição.",
     "assignee_count": "{count, plural, one {# responsável} many {# responsáveis} other {# responsáveis}}",
     "relation": {

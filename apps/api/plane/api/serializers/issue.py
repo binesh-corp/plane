@@ -31,6 +31,7 @@ from plane.utils.content_validator import (
     validate_html_content,
     validate_binary_data,
 )
+from plane.utils.work_item_sections import validate_work_item_sections
 from plane.utils.issue_blocking import validate_state_transition_allowed
 
 from .base import BaseSerializer
@@ -110,6 +111,8 @@ class IssueSerializer(BaseSerializer):
             raise serializers.ValidationError("Invalid HTML passed")
 
         # Validate description content for security
+        validate_work_item_sections(data, self.context.get("project_id"))
+
         if data.get("description_html"):
             is_valid, error_msg, sanitized_html = validate_html_content(data["description_html"])
             if not is_valid:

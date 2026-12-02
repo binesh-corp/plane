@@ -6,19 +6,16 @@
 
 import { observer } from "mobx-react";
 // plane imports
-import { DueDateOutline, StartDateOutline } from "@makeplane/propel/icons";
-import { DateSelect } from "@plane/blocks/property-select";
 import { useTranslation } from "@plane/i18n";
-import { getDate, getIssueDueDateClassName, renderFormattedPayloadDate } from "@plane/utils";
 // components
 import { MemberSelect } from "@/components/dropdowns/member/member-select";
 import { PrioritySelect } from "@/components/dropdowns/priority/priority-select";
 import { StateSelect } from "@/components/dropdowns/state/state-select";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
-import { useProjectState } from "@/hooks/store/use-project-state";
-import { useUserProfile } from "@/hooks/store/user";
+import { useProject } from "@/hooks/store/use-project";
 // local imports
+import { IssueCycleSelect } from "./cycle-select";
 import type { TIssueOperations } from "./root";
 
 type Props = {
@@ -34,7 +31,7 @@ function PropertyDivider() {
 }
 
 /**
- * Inline bar of the primary work item properties (state, priority, assignees, start and due date),
+ * Inline bar of the primary work item properties (state, priority, assignees and cycle),
  * rendered under the title on the detail page and in the peek overview.
  */
 export const IssueDetailMetaRow = observer(function IssueDetailMetaRow(props: Props) {
@@ -44,15 +41,10 @@ export const IssueDetailMetaRow = observer(function IssueDetailMetaRow(props: Pr
   const {
     issue: { getIssueById },
   } = useIssueDetail();
-  const { getStateById } = useProjectState();
-  const { data: userProfile } = useUserProfile();
+  const { getProjectById } = useProject();
   // derived values
   const issue = getIssueById(issueId);
   if (!issue) return null;
-
-  const stateDetails = getStateById(issue.state_id);
-  const minDate = getDate(issue.start_date) ?? undefined;
-  const maxDate = getDate(issue.target_date) ?? undefined;
 
   return (
     <div className="-ml-3">
@@ -100,54 +92,22 @@ export const IssueDetailMetaRow = observer(function IssueDetailMetaRow(props: Pr
           />
         </div>
 
-        <PropertyDivider />
+        {getProjectById(projectId)?.cycle_view && (
+          <>
+            <PropertyDivider />
 
-        <div className="flex w-full items-center px-1">
-          <DateSelect
-            testId="work-item-start-date-select"
-            placeholder={t("common.order_by.start_date")}
-            value={getDate(issue.start_date) ?? null}
-            onChange={(val) =>
-              issueOperations.update(workspaceSlug, projectId, issueId, {
-                start_date: val ? renderFormattedPayloadDate(val) : null,
-              })
-            }
-            maxDate={maxDate}
-            disabled={disabled}
-            clearable
-            icon={<StartDateOutline />}
-            weekStartsOn={userProfile?.start_of_the_week}
-            calendarSystem={userProfile?.calendar_system}
-            variant="select-ghost-lg"
-            showTooltip
-            tooltipHeading={t("common.order_by.start_date")}
-          />
-        </div>
-
-        <PropertyDivider />
-
-        <div className="flex w-full items-center px-1">
-          <DateSelect
-            testId="work-item-due-date-select"
-            placeholder={t("common.order_by.due_date")}
-            value={getDate(issue.target_date) ?? null}
-            onChange={(val) =>
-              issueOperations.update(workspaceSlug, projectId, issueId, {
-                target_date: val ? renderFormattedPayloadDate(val) : null,
-              })
-            }
-            minDate={minDate}
-            disabled={disabled}
-            clearable
-            className={getIssueDueDateClassName(issue.target_date, stateDetails?.group)}
-            icon={<DueDateOutline />}
-            weekStartsOn={userProfile?.start_of_the_week}
-            calendarSystem={userProfile?.calendar_system}
-            variant="select-ghost-lg"
-            showTooltip
-            tooltipHeading={t("common.order_by.due_date")}
-          />
-        </div>
+            <div className="flex w-full items-center px-1">
+              <IssueCycleSelect
+                workspaceSlug={workspaceSlug}
+                projectId={projectId}
+                issueId={issueId}
+                issueOperations={issueOperations}
+                disabled={disabled}
+                variant="select-ghost-lg"
+              />
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

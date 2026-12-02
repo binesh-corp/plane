@@ -76,7 +76,9 @@
         "choose_estimate_system": "Schätzungssystem wählen",
         "enter_estimate_point": "Schätzung eingeben",
         "step": "Schritt {step} von {total}",
-        "label": "Schätzung erstellen"
+        "label": "Schätzung erstellen",
+        "currency": "Währung",
+        "time_unit": "Zeiteinheit"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "Kategorien",
-          "t_shirt_sizes": "T-Shirt-Größen",
+          "t_shirt_sizes": "Größen",
           "easy_to_hard": "Einfach bis schwer",
           "custom": "Benutzerdefiniert"
         },
         "time": {
-          "label": "Zeit",
-          "hours": "Stunden"
+          "label": "Zeit"
+        },
+        "cost": {
+          "label": "Kosten",
+          "basic": "Basis"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Schätzsystem wechseln",
       "current": "Aktuelles Schätzsystem",
-      "select": "Wählen Sie ein Schätzsystem"
+      "select": "Wählen Sie ein Schätzsystem",
+      "currencies": {
+        "IRR": "Million Rial",
+        "USD": "US-Dollar",
+        "EUR": "Euro",
+        "CNY": "Yuan",
+        "RUB": "Rubel",
+        "AED": "Dirham"
+      },
+      "time_units": {
+        "hour": "Stunden",
+        "day": "Tage",
+        "week": "Wochen",
+        "month": "Monate"
+      }
     },
     "automations": {
       "label": "Automatisierungen",

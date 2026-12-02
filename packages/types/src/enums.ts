@@ -43,6 +43,7 @@ export enum EEstimateSystem {
   POINTS = "points",
   CATEGORIES = "categories",
   TIME = "time",
+  COST = "cost",
 }
 
 export enum EEstimateUpdateStages {

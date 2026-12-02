@@ -18,6 +18,7 @@ import { EFileAssetType, EIssueServiceType } from "@plane/types";
 import { DescriptionVersionsRoot } from "@/components/core/description-versions";
 import { DescriptionInput } from "@/components/editor/rich-text/description-input";
 import { IssueTypeSwitcher } from "@/components/issues/issue-type-switcher";
+import { IssueDetailExtraSections } from "@/components/issues/extra-sections/detail-sections";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
@@ -52,7 +53,15 @@ type Props = {
 };
 
 export const IssueMainContent = observer(function IssueMainContent(props: Props) {
-  const { workspaceSlug, projectId, issueId, issueOperations, isEditable, isArchived, isTitleEditable } = props;
+  const {
+    workspaceSlug,
+    projectId,
+    issueId,
+    issueOperations,
+    isEditable,
+    isArchived,
+    isTitleEditable: _isTitleEditable,
+  } = props;
   // refs
   const editorRef = useRef<EditorRefApi>(null);
   // states
@@ -150,6 +159,8 @@ export const IssueMainContent = observer(function IssueMainContent(props: Props)
           disabled={isArchived || !isEditable}
         />
 
+        <h3 className="-mb-3 text-body-xs-medium text-secondary">{t("description")}</h3>
+
         {descriptionState === "loading" ? (
           <Loader className="space-y-2">
             <Loader.Item width="100%" height="14px" />
@@ -189,6 +200,17 @@ export const IssueMainContent = observer(function IssueMainContent(props: Props)
               workspaceSlug={workspaceSlug}
             />
           </DescriptionOverflow>
+        )}
+
+        {descriptionState === "loaded" && (
+          <IssueDetailExtraSections
+            issue={issue}
+            workspaceSlug={workspaceSlug}
+            disabled={isArchived || !isEditable}
+            containerClassName="-ml-6 border-none p-0! pl-6!"
+            issueOperations={issueOperations}
+            setIsSubmitting={(value) => setIsSubmitting(value)}
+          />
         )}
 
         <div className="flex items-center justify-between gap-2">

@@ -19,7 +19,7 @@ export const isEstimatePointValuesRepeated = (
     if (estimateType === EEstimateSystem.CATEGORIES) {
       const points = new Set(currentEstimatePoints);
       if (points.size != currentEstimatePoints.length) isRepeated = true;
-    } else if ([EEstimateSystem.POINTS, EEstimateSystem.TIME].includes(estimateType)) {
+    } else if ([EEstimateSystem.POINTS, EEstimateSystem.TIME, EEstimateSystem.COST].includes(estimateType)) {
       currentEstimatePoints.map((point) => {
         if (Number(point) === Number(newEstimatePoint)) isRepeated = true;
       });
@@ -29,7 +29,7 @@ export const isEstimatePointValuesRepeated = (
       currentEstimatePoints.map((point) => {
         if (point === newEstimatePoint.trim()) isRepeated = true;
       });
-    } else if ([EEstimateSystem.POINTS, EEstimateSystem.TIME].includes(estimateType)) {
+    } else if ([EEstimateSystem.POINTS, EEstimateSystem.TIME, EEstimateSystem.COST].includes(estimateType)) {
       currentEstimatePoints.map((point) => {
         if (Number(point) === Number(newEstimatePoint.trim())) isRepeated = true;
       });
@@ -37,4 +37,24 @@ export const isEstimatePointValuesRepeated = (
   }
 
   return isRepeated;
+};
+
+// Rial amounts are entered and shown in millions
+const CURRENCY_SUFFIX: Record<string, string> = { IRR: "M IRR" };
+
+const TIME_UNIT_SUFFIX: Record<string, string> = { hour: "h", day: "d", week: "w", month: "mo" };
+
+/** Display text of a stored point value: time and cost are plain numbers with a unit. */
+export const formatEstimateValue = (
+  value: string | undefined,
+  estimate: { type?: string; currency?: string; time_unit?: string } | undefined
+): string => {
+  if (!value) return "";
+  if (estimate?.type === EEstimateSystem.TIME)
+    return `${Number(value).toLocaleString("en-US")}${TIME_UNIT_SUFFIX[estimate.time_unit || "hour"]}`;
+  if (estimate?.type === EEstimateSystem.COST)
+    return [Number(value).toLocaleString("en-US"), CURRENCY_SUFFIX[estimate.currency ?? ""] ?? estimate.currency]
+      .filter(Boolean)
+      .join(" ");
+  return value;
 };

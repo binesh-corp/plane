@@ -201,6 +201,41 @@
     },
     "archived_banner": "This work item is archived. Restore it to make changes.",
     "updated_time_ago": "Updated {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Technical Notes",
+        "placeholder": "Add technical details, architecture, APIs"
+      },
+      "agent_instructions": {
+        "label": "Agent Instructions",
+        "placeholder": "Rules the agent must follow for this work item"
+      }
+    },
+    "time_log": {
+      "start": "Start timer",
+      "resume": "Resume",
+      "pause": "Pause",
+      "stop": "Stop",
+      "log_time": "Log time",
+      "running": "Running",
+      "paused": "Paused",
+      "by_date": "By date",
+      "by_member": "By member",
+      "all_entries": "All entries",
+      "empty": "No time logged yet.",
+      "delete_entry": "Delete time entry",
+      "delete_confirm": "Are you sure you want to delete this time entry?",
+      "no_note": "No note",
+      "stop_title": "Save timer session",
+      "session_duration": "Session duration",
+      "note": "Note (optional)",
+      "note_placeholder": "Describe the work you did",
+      "manual_title": "Log time manually",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "action_error": "Couldn't update time tracking. Please try again.",
+      "load_error": "Couldn't load time entries."
+    },
     "description_load_failed": "Couldn't load the description.",
     "assignee_count": "{count, plural, one {# assignee} other {# assignees}}",
     "relation": {

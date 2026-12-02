@@ -76,7 +76,9 @@
         "choose_estimate_system": "Kies een inschattingssysteem",
         "enter_estimate_point": "Voer inschatting in",
         "step": "Stap {step} van {total}",
-        "label": "Inschatting aanmaken"
+        "label": "Inschatting aanmaken",
+        "currency": "Valuta",
+        "time_unit": "Tijdeenheid"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "Categorieën",
-          "t_shirt_sizes": "T-shirtmaten",
+          "t_shirt_sizes": "Maten",
           "easy_to_hard": "Makkelijk tot moeilijk",
           "custom": "Aangepast"
         },
         "time": {
-          "label": "Tijd",
-          "hours": "Uren"
+          "label": "Tijd"
+        },
+        "cost": {
+          "label": "Kosten",
+          "basic": "Basis"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Inschattingssysteem wisselen",
       "current": "Huidig inschattingssysteem",
-      "select": "Selecteer een inschattingssysteem"
+      "select": "Selecteer een inschattingssysteem",
+      "currencies": {
+        "IRR": "Miljoen rial",
+        "USD": "Amerikaanse dollar",
+        "EUR": "Euro",
+        "CNY": "Yuan",
+        "RUB": "Roebel",
+        "AED": "Dirham"
+      },
+      "time_units": {
+        "hour": "Uren",
+        "day": "Dagen",
+        "week": "Weken",
+        "month": "Maanden"
+      }
     },
     "automations": {
       "label": "Automatiseringen",

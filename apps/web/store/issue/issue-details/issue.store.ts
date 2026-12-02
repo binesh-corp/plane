@@ -101,6 +101,8 @@ export class IssueStore implements IIssueStore {
     // store handlers from issue detail
     // parent
     if (issue && issue?.parent && issue?.parent?.id && issue?.parent?.project_id) {
+      // fire and forget: the result goes into the store
+      // eslint-disable-next-line promise/always-return
       this.issueService.retrieve(workspaceSlug, issue.parent.project_id, issue?.parent?.id).then((res) => {
         this.rootIssueDetailStore.rootIssueStore.issues.addIssue([res]);
       });
@@ -145,6 +147,8 @@ export class IssueStore implements IIssueStore {
       sequence_id: issue?.sequence_id,
       name: issue?.name,
       description_html: issue?.description_html,
+      technical_notes_html: issue?.technical_notes_html,
+      agent_instructions_html: issue?.agent_instructions_html,
       sort_order: issue?.sort_order,
       state_id: issue?.state_id,
       priority: issue?.priority,
@@ -286,6 +290,8 @@ export class IssueStore implements IIssueStore {
 
     // handle parent issue if exists
     if (issue?.parent && issue?.parent?.id && issue?.parent?.project_id) {
+      // fire and forget: the result goes into the store
+      // eslint-disable-next-line promise/always-return
       this.issueService.retrieve(workspaceSlug, issue.parent.project_id, issue.parent.id).then((res) => {
         this.rootIssueDetailStore.rootIssueStore.issues.addIssue([res]);
       });

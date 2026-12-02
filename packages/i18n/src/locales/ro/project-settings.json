@@ -76,7 +76,9 @@
         "choose_estimate_system": "Alege un sistem de estimare",
         "enter_estimate_point": "Introdu estimarea",
         "step": "Pasul {step} de {total}",
-        "label": "Creează estimare"
+        "label": "Creează estimare",
+        "currency": "Monedă",
+        "time_unit": "Unitate de timp"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "Categorii",
-          "t_shirt_sizes": "Mărimi tricou",
+          "t_shirt_sizes": "Mărimi",
           "easy_to_hard": "De la ușor la greu",
           "custom": "Personalizat"
         },
         "time": {
-          "label": "Timp",
-          "hours": "Ore"
+          "label": "Timp"
+        },
+        "cost": {
+          "label": "Cost",
+          "basic": "De bază"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Schimbă sistemul de estimări",
       "current": "Sistemul de estimări curent",
-      "select": "Selectează un sistem de estimări"
+      "select": "Selectează un sistem de estimări",
+      "currencies": {
+        "IRR": "Milion de riali",
+        "USD": "Dolar american",
+        "EUR": "Euro",
+        "CNY": "Yuan",
+        "RUB": "Rublă",
+        "AED": "Dirham"
+      },
+      "time_units": {
+        "hour": "Ore",
+        "day": "Zile",
+        "week": "Săptămâni",
+        "month": "Luni"
+      }
     },
     "automations": {
       "label": "Automatizări",

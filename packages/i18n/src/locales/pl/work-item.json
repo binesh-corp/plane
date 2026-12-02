@@ -201,6 +201,41 @@
     },
     "archived_banner": "Ten element pracy jest zarchiwizowany. Aby wprowadzić zmiany, należy go przywrócić.",
     "updated_time_ago": "Zaktualizowano {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Notatki techniczne",
+        "placeholder": "Dodaj szczegóły techniczne, architekturę, API"
+      },
+      "agent_instructions": {
+        "label": "Instrukcje dla agenta",
+        "placeholder": "Zasady, których agent musi przestrzegać przy tym elemencie pracy"
+      }
+    },
+    "time_log": {
+      "start": "Uruchom licznik",
+      "resume": "Wznów",
+      "pause": "Wstrzymaj",
+      "stop": "Zatrzymaj",
+      "log_time": "Zarejestruj czas",
+      "running": "Działa",
+      "paused": "Wstrzymany",
+      "by_date": "Według daty",
+      "by_member": "Według członka",
+      "all_entries": "Wszystkie wpisy",
+      "empty": "Nie zarejestrowano jeszcze czasu.",
+      "delete_entry": "Usuń wpis czasu",
+      "delete_confirm": "Czy na pewno chcesz usunąć ten wpis czasu?",
+      "no_note": "Brak notatki",
+      "stop_title": "Zapisz sesję licznika",
+      "session_duration": "Czas trwania sesji",
+      "note": "Notatka (opcjonalnie)",
+      "note_placeholder": "Opisz wykonaną pracę",
+      "manual_title": "Zarejestruj czas ręcznie",
+      "hours": "Godziny",
+      "minutes": "Minuty",
+      "action_error": "Nie udało się zaktualizować śledzenia czasu. Spróbuj ponownie.",
+      "load_error": "Nie udało się wczytać wpisów czasu."
+    },
     "description_load_failed": "Nie udało się wczytać opisu.",
     "assignee_count": "{count, plural, one {# przypisana osoba} few {# przypisane osoby} many {# przypisanych osób} other {# przypisanej osoby}}",
     "relation": {

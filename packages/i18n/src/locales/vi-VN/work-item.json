@@ -201,6 +201,41 @@
     },
     "archived_banner": "Mục công việc này đã được lưu trữ. Hãy khôi phục để thực hiện thay đổi.",
     "updated_time_ago": "Đã cập nhật {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Ghi chú kỹ thuật",
+        "placeholder": "Thêm chi tiết kỹ thuật, kiến trúc, API"
+      },
+      "agent_instructions": {
+        "label": "Hướng dẫn cho agent",
+        "placeholder": "Các quy tắc agent phải tuân theo cho hạng mục công việc này"
+      }
+    },
+    "time_log": {
+      "start": "Bắt đầu hẹn giờ",
+      "resume": "Tiếp tục",
+      "pause": "Tạm dừng",
+      "stop": "Dừng",
+      "log_time": "Ghi thời gian",
+      "running": "Đang chạy",
+      "paused": "Đã tạm dừng",
+      "by_date": "Theo ngày",
+      "by_member": "Theo thành viên",
+      "all_entries": "Tất cả bản ghi",
+      "empty": "Chưa ghi nhận thời gian nào.",
+      "delete_entry": "Xóa bản ghi thời gian",
+      "delete_confirm": "Bạn có chắc muốn xóa bản ghi thời gian này không?",
+      "no_note": "Không có ghi chú",
+      "stop_title": "Lưu phiên hẹn giờ",
+      "session_duration": "Thời lượng phiên",
+      "note": "Ghi chú (không bắt buộc)",
+      "note_placeholder": "Mô tả công việc bạn đã làm",
+      "manual_title": "Ghi thời gian thủ công",
+      "hours": "Giờ",
+      "minutes": "Phút",
+      "action_error": "Không thể cập nhật theo dõi thời gian. Vui lòng thử lại.",
+      "load_error": "Không thể tải bản ghi thời gian."
+    },
     "description_load_failed": "Không thể tải mô tả.",
     "assignee_count": "{count, plural, one {# người phụ trách} other {# người phụ trách}}",
     "relation": {

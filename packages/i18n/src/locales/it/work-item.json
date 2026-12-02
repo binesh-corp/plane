@@ -201,6 +201,41 @@
     },
     "archived_banner": "Questo elemento di lavoro è archiviato. Lo ripristini per apportare modifiche.",
     "updated_time_ago": "Aggiornato {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Note tecniche",
+        "placeholder": "Aggiungi dettagli tecnici, architettura, API"
+      },
+      "agent_instructions": {
+        "label": "Istruzioni per l’agente",
+        "placeholder": "Regole che l’agente deve seguire per questo elemento di lavoro"
+      }
+    },
+    "time_log": {
+      "start": "Avvia timer",
+      "resume": "Riprendi",
+      "pause": "Metti in pausa",
+      "stop": "Ferma",
+      "log_time": "Registra tempo",
+      "running": "In corso",
+      "paused": "In pausa",
+      "by_date": "Per data",
+      "by_member": "Per membro",
+      "all_entries": "Tutte le voci",
+      "empty": "Nessun tempo ancora registrato.",
+      "delete_entry": "Elimina voce di tempo",
+      "delete_confirm": "Vuoi davvero eliminare questa voce di tempo?",
+      "no_note": "Nessuna nota",
+      "stop_title": "Salva sessione del timer",
+      "session_duration": "Durata della sessione",
+      "note": "Nota (facoltativa)",
+      "note_placeholder": "Descrivi il lavoro svolto",
+      "manual_title": "Registra tempo manualmente",
+      "hours": "Ore",
+      "minutes": "Minuti",
+      "action_error": "Impossibile aggiornare il monitoraggio del tempo. Riprova.",
+      "load_error": "Impossibile caricare le voci di tempo."
+    },
     "description_load_failed": "Impossibile caricare la descrizione.",
     "assignee_count": "{count, plural, one {# assegnatario} many {# assegnatari} other {# assegnatari}}",
     "relation": {

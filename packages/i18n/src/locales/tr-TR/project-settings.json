@@ -76,7 +76,9 @@
         "choose_estimate_system": "Tahmin sistemi seç",
         "enter_estimate_point": "Tahmin puanı girin",
         "step": "Adım {step} / {total}",
-        "label": "Tahmin oluştur"
+        "label": "Tahmin oluştur",
+        "currency": "Para birimi",
+        "time_unit": "Zaman birimi"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "Kategoriler",
-          "t_shirt_sizes": "Tişört Boyutları",
+          "t_shirt_sizes": "Bedenler",
           "easy_to_hard": "Kolaydan zora",
           "custom": "Özel"
         },
         "time": {
-          "label": "Zaman",
-          "hours": "Saat"
+          "label": "Zaman"
+        },
+        "cost": {
+          "label": "Maliyet",
+          "basic": "Temel"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Estimasyon sistemini değiştir",
       "current": "Mevcut estimasyon sistemi",
-      "select": "Estimasyon sistemi seç"
+      "select": "Estimasyon sistemi seç",
+      "currencies": {
+        "IRR": "Milyon Riyal",
+        "USD": "ABD doları",
+        "EUR": "Euro",
+        "CNY": "Yuan",
+        "RUB": "Ruble",
+        "AED": "Dirhem"
+      },
+      "time_units": {
+        "hour": "Saat",
+        "day": "Gün",
+        "week": "Hafta",
+        "month": "Ay"
+      }
     },
     "automations": {
       "label": "Otomasyonlar",

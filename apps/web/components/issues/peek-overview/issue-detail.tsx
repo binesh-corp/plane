@@ -8,12 +8,14 @@
 import { useEffect } from "react";
 import { observer } from "mobx-react";
 // plane imports
+import { useTranslation } from "@plane/i18n";
 import type { EditorRefApi } from "@plane/editor";
 import { EFileAssetType } from "@plane/types";
 import type { TNameDescriptionLoader } from "@plane/types";
 // components
 import { DescriptionVersionsRoot } from "@/components/core/description-versions";
 import { DescriptionInput } from "@/components/editor/rich-text/description-input";
+import { IssueDetailExtraSections } from "@/components/issues/extra-sections/detail-sections";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
@@ -59,6 +61,8 @@ export const PeekOverviewIssueDetails = observer(function PeekOverviewIssueDetai
     isSubmitting,
     setIsSubmitting,
   } = props;
+  // translation
+  const { t } = useTranslation();
   // store hooks
   const { data: currentUser } = useUser();
   const {
@@ -134,6 +138,8 @@ export const PeekOverviewIssueDetails = observer(function PeekOverviewIssueDetai
         disabled={disabled || isArchived}
       />
 
+      <h3 className="text-body-xs-medium text-secondary">{t("description")}</h3>
+
       <DescriptionOverflow>
         <DescriptionInput
           issueSequenceId={issue.sequence_id}
@@ -156,6 +162,15 @@ export const PeekOverviewIssueDetails = observer(function PeekOverviewIssueDetai
           workspaceSlug={workspaceSlug}
         />
       </DescriptionOverflow>
+
+      <IssueDetailExtraSections
+        issue={issue}
+        workspaceSlug={workspaceSlug}
+        disabled={disabled || isArchived}
+        containerClassName="-ml-3 border-none"
+        issueOperations={issueOperations}
+        setIsSubmitting={(value) => setIsSubmitting(value)}
+      />
 
       <div className="flex items-center justify-between gap-2">
         {currentUser && (

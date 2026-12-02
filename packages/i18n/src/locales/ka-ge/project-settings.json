@@ -76,7 +76,9 @@
         "choose_estimate_system": "აირჩიეთ შეფასების სისტემა",
         "enter_estimate_point": "შეიყვანეთ შეფასების ქულა",
         "step": "ნაბიჯი {step} {total}-დან",
-        "label": "შეფასების შექმნა"
+        "label": "შეფასების შექმნა",
+        "currency": "ვალუტა",
+        "time_unit": "დროის ერთეული"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "კატეგორიები",
-          "t_shirt_sizes": "T-Shirt ზომები",
+          "t_shirt_sizes": "ზომები",
           "easy_to_hard": "მარტივიდან რთულამდე",
           "custom": "მორგებული"
         },
         "time": {
-          "label": "დრო",
-          "hours": "საათები"
+          "label": "დრო"
+        },
+        "cost": {
+          "label": "ღირებულება",
+          "basic": "საბაზისო"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Switch estimate system",
       "current": "Current estimate system",
-      "select": "Select an estimate system"
+      "select": "Select an estimate system",
+      "currencies": {
+        "IRR": "მილიონი რიალი",
+        "USD": "აშშ დოლარი",
+        "EUR": "ევრო",
+        "CNY": "იუანი",
+        "RUB": "რუბლი",
+        "AED": "დირჰამი"
+      },
+      "time_units": {
+        "hour": "საათები",
+        "day": "დღეები",
+        "week": "კვირები",
+        "month": "თვეები"
+      }
     },
     "automations": {
       "label": "ავტომატიზაციები",

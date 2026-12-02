@@ -201,6 +201,41 @@
     },
     "archived_banner": "この作業項目はアーカイブされています。変更するには復元してください。",
     "updated_time_ago": "{time}に更新",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "技術メモ",
+        "placeholder": "技術的な詳細、アーキテクチャ、APIを追加"
+      },
+      "agent_instructions": {
+        "label": "エージェントへの指示",
+        "placeholder": "この作業項目でエージェントが守るべきルール"
+      }
+    },
+    "time_log": {
+      "start": "タイマーを開始",
+      "resume": "再開",
+      "pause": "一時停止",
+      "stop": "停止",
+      "log_time": "時間を記録",
+      "running": "計測中",
+      "paused": "一時停止中",
+      "by_date": "日付別",
+      "by_member": "メンバー別",
+      "all_entries": "すべての記録",
+      "empty": "まだ時間が記録されていません。",
+      "delete_entry": "時間の記録を削除",
+      "delete_confirm": "この時間の記録を削除してもよろしいですか？",
+      "no_note": "メモなし",
+      "stop_title": "タイマーのセッションを保存",
+      "session_duration": "セッションの時間",
+      "note": "メモ（任意）",
+      "note_placeholder": "行った作業を入力してください",
+      "manual_title": "時間を手動で記録",
+      "hours": "時間",
+      "minutes": "分",
+      "action_error": "時間管理を更新できませんでした。もう一度お試しください。",
+      "load_error": "時間の記録を読み込めませんでした。"
+    },
     "description_load_failed": "説明を読み込めませんでした。",
     "assignee_count": "{count, plural, one {担当者 #人} other {担当者 #人}}",
     "relation": {

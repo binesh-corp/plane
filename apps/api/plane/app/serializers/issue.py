@@ -47,6 +47,7 @@ from plane.utils.content_validator import (
     validate_html_content,
     validate_binary_data,
 )
+from plane.utils.work_item_sections import validate_work_item_sections
 from plane.utils.issue_blocking import validate_state_transition_allowed
 
 
@@ -142,6 +143,8 @@ class IssueCreateSerializer(BaseSerializer):
             and attrs.get("start_date", None) > attrs.get("target_date", None)
         ):
             raise serializers.ValidationError("Start date cannot exceed target date")
+
+        validate_work_item_sections(attrs, self.context.get("project_id"))
 
         # Validate description content for security
         if "description_html" in attrs and attrs["description_html"]:
@@ -948,12 +951,16 @@ class IssueLiteSerializer(DynamicBaseSerializer):
 
 class IssueDetailSerializer(IssueSerializer):
     description_html = serializers.CharField()
+    technical_notes_html = serializers.CharField()
+    agent_instructions_html = serializers.CharField()
     is_subscribed = serializers.BooleanField(read_only=True)
     is_intake = serializers.BooleanField(read_only=True)
 
     class Meta(IssueSerializer.Meta):
         fields = IssueSerializer.Meta.fields + [
             "description_html",
+            "technical_notes_html",
+            "agent_instructions_html",
             "is_subscribed",
             "is_intake",
         ]

@@ -201,6 +201,41 @@
     },
     "archived_banner": "Dit werkitem is gearchiveerd. Herstel het om wijzigingen aan te brengen.",
     "updated_time_ago": "Bijgewerkt {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Technische notities",
+        "placeholder": "Voeg technische details, architectuur, API’s toe"
+      },
+      "agent_instructions": {
+        "label": "Instructies voor de agent",
+        "placeholder": "Regels die de agent bij dit werkitem moet volgen"
+      }
+    },
+    "time_log": {
+      "start": "Timer starten",
+      "resume": "Hervatten",
+      "pause": "Pauzeren",
+      "stop": "Stoppen",
+      "log_time": "Tijd registreren",
+      "running": "Loopt",
+      "paused": "Gepauzeerd",
+      "by_date": "Op datum",
+      "by_member": "Op lid",
+      "all_entries": "Alle registraties",
+      "empty": "Nog geen tijd geregistreerd.",
+      "delete_entry": "Tijdregistratie verwijderen",
+      "delete_confirm": "Weet je zeker dat je deze tijdregistratie wilt verwijderen?",
+      "no_note": "Geen notitie",
+      "stop_title": "Timersessie opslaan",
+      "session_duration": "Duur van de sessie",
+      "note": "Notitie (optioneel)",
+      "note_placeholder": "Beschrijf het uitgevoerde werk",
+      "manual_title": "Tijd handmatig registreren",
+      "hours": "Uren",
+      "minutes": "Minuten",
+      "action_error": "Tijdregistratie kon niet worden bijgewerkt. Probeer het opnieuw.",
+      "load_error": "Tijdregistraties konden niet worden geladen."
+    },
     "description_load_failed": "Kan de omschrijving niet laden.",
     "assignee_count": "{count, plural, one {# toegewezene} other {# toegewezenen}}",
     "relation": {

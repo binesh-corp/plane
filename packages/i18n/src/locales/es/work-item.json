@@ -201,6 +201,41 @@
     },
     "archived_banner": "Este elemento de trabajo está archivado. Restáurelo para hacer cambios.",
     "updated_time_ago": "Actualizado {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Notas técnicas",
+        "placeholder": "Añade detalles técnicos, arquitectura, APIs"
+      },
+      "agent_instructions": {
+        "label": "Instrucciones para el agente",
+        "placeholder": "Reglas que el agente debe seguir en este elemento de trabajo"
+      }
+    },
+    "time_log": {
+      "start": "Iniciar temporizador",
+      "resume": "Reanudar",
+      "pause": "Pausar",
+      "stop": "Detener",
+      "log_time": "Registrar tiempo",
+      "running": "En marcha",
+      "paused": "En pausa",
+      "by_date": "Por fecha",
+      "by_member": "Por miembro",
+      "all_entries": "Todos los registros",
+      "empty": "Aún no se ha registrado tiempo.",
+      "delete_entry": "Eliminar registro de tiempo",
+      "delete_confirm": "¿Seguro que quieres eliminar este registro de tiempo?",
+      "no_note": "Sin nota",
+      "stop_title": "Guardar sesión del temporizador",
+      "session_duration": "Duración de la sesión",
+      "note": "Nota (opcional)",
+      "note_placeholder": "Describe el trabajo realizado",
+      "manual_title": "Registrar tiempo manualmente",
+      "hours": "Horas",
+      "minutes": "Minutos",
+      "action_error": "No se pudo actualizar el seguimiento de tiempo. Inténtalo de nuevo.",
+      "load_error": "No se pudieron cargar los registros de tiempo."
+    },
     "description_load_failed": "No se pudo cargar la descripción.",
     "assignee_count": "{count, plural, one {# asignado} other {# asignados}}",
     "relation": {

@@ -76,7 +76,9 @@
         "choose_estimate_system": "Escolher um sistema de estimativa",
         "enter_estimate_point": "Inserir estimativa",
         "step": "Passo {step} de {total}",
-        "label": "Criar estimativa"
+        "label": "Criar estimativa",
+        "currency": "Moeda",
+        "time_unit": "Unidade de tempo"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "Categorias",
-          "t_shirt_sizes": "Tamanhos de Camiseta",
+          "t_shirt_sizes": "Tamanhos",
           "easy_to_hard": "Fácil a difícil",
           "custom": "Personalizado"
         },
         "time": {
-          "label": "Tempo",
-          "hours": "Horas"
+          "label": "Tempo"
+        },
+        "cost": {
+          "label": "Custo",
+          "basic": "Básico"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Alternar sistema de estimativas",
       "current": "Sistema de estimativas atual",
-      "select": "Selecione um sistema de estimativas"
+      "select": "Selecione um sistema de estimativas",
+      "currencies": {
+        "IRR": "Milhão de riais",
+        "USD": "Dólar americano",
+        "EUR": "Euro",
+        "CNY": "Yuan",
+        "RUB": "Rublo",
+        "AED": "Dirham"
+      },
+      "time_units": {
+        "hour": "Horas",
+        "day": "Dias",
+        "week": "Semanas",
+        "month": "Meses"
+      }
     },
     "automations": {
       "label": "Automações",

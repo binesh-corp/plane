@@ -9,16 +9,18 @@ import { observer } from "mobx-react";
 import useSWR from "swr";
 // plane imports
 import { AnchorButton } from "@makeplane/propel/components/anchor-button";
+import { Button } from "@makeplane/propel/components/button";
 import { useTranslation } from "@plane/i18n";
 // components
 import { SettingsBoxedControlItem } from "@/components/settings/boxed-control-item";
-import { SETTINGS_DOCS_URLS } from "@plane/constants";
+import { ESTIMATE_SYSTEM_ORDER, SETTINGS_DOCS_URLS } from "@plane/constants";
 import { SettingsHeading } from "@/components/settings/heading";
 // hooks
 import { EmptyStateCompact } from "@plane/blocks/empty-state";
 import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useProject } from "@/hooks/store/use-project";
 // local imports
+import { useCanUseMultipleEstimates } from "./create/helper";
 import { CreateEstimateModal } from "./create/modal";
 import { DeleteEstimateModal } from "./delete/modal";
 import { EstimateDisableSwitch } from "./estimate-disable-switch";
@@ -35,7 +37,11 @@ export const EstimateRoot = observer(function EstimateRoot(props: TEstimateRoot)
   const { workspaceSlug, projectId, isAdmin } = props;
   // hooks
   const { currentProjectDetails } = useProject();
-  const { loader, currentActiveEstimateId, archivedEstimateIds, getProjectEstimates } = useProjectEstimates();
+  const { loader, currentActiveEstimateId, activeEstimateIdsByProjectId, archivedEstimateIds, getProjectEstimates } =
+    useProjectEstimates();
+  const canUseMultiple = useCanUseMultipleEstimates(workspaceSlug);
+  const activeEstimateIds = activeEstimateIdsByProjectId(projectId);
+  const canAddEstimate = isAdmin && canUseMultiple && activeEstimateIds.length < ESTIMATE_SYSTEM_ORDER.length;
   // states
   const [isEstimateCreateModalOpen, setIsEstimateCreateModalOpen] = useState(false);
   // oxlint-disable-next-line no-unused-vars
@@ -76,9 +82,20 @@ export const EstimateRoot = observer(function EstimateRoot(props: TEstimateRoot)
               />
               {/* active estimates section */}
               <div className="mt-12 flex flex-col gap-y-4">
-                <SettingsHeading title="Estimates list" variant="h6" />
+                <div className="flex items-center justify-between gap-3">
+                  <SettingsHeading title="Estimates list" variant="h6" />
+                  {canAddEstimate && (
+                    <Button
+                      variant="primary"
+                      size="md"
+                      stretch="auto"
+                      label={t("settings_empty_state.estimates.cta_primary")}
+                      onClick={() => setIsEstimateCreateModalOpen(true)}
+                    />
+                  )}
+                </div>
                 <EstimateList
-                  estimateIds={[currentActiveEstimateId]}
+                  estimateIds={activeEstimateIds}
                   isAdmin={isAdmin}
                   isEstimateEnabled={Boolean(currentProjectDetails?.estimate)}
                   isEditable

@@ -201,6 +201,41 @@
     },
     "archived_banner": "Această activitate este arhivată. Restaurați-o pentru a face modificări.",
     "updated_time_ago": "Actualizat {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Note tehnice",
+        "placeholder": "Adăugați detalii tehnice, arhitectură, API-uri"
+      },
+      "agent_instructions": {
+        "label": "Instrucțiuni pentru agent",
+        "placeholder": "Reguli pe care agentul trebuie să le respecte pentru acest element de lucru"
+      }
+    },
+    "time_log": {
+      "start": "Pornește cronometrul",
+      "resume": "Reia",
+      "pause": "Pauză",
+      "stop": "Oprește",
+      "log_time": "Înregistrează timp",
+      "running": "Rulează",
+      "paused": "În pauză",
+      "by_date": "După dată",
+      "by_member": "După membru",
+      "all_entries": "Toate înregistrările",
+      "empty": "Nu s-a înregistrat încă timp.",
+      "delete_entry": "Șterge înregistrarea de timp",
+      "delete_confirm": "Sigur doriți să ștergeți această înregistrare de timp?",
+      "no_note": "Fără notă",
+      "stop_title": "Salvează sesiunea cronometrului",
+      "session_duration": "Durata sesiunii",
+      "note": "Notă (opțional)",
+      "note_placeholder": "Descrieți munca efectuată",
+      "manual_title": "Înregistrează timp manual",
+      "hours": "Ore",
+      "minutes": "Minute",
+      "action_error": "Monitorizarea timpului nu a putut fi actualizată. Încercați din nou.",
+      "load_error": "Înregistrările de timp nu au putut fi încărcate."
+    },
     "description_load_failed": "Descrierea nu a putut fi încărcată.",
     "assignee_count": "{count, plural, one {# responsabil} few {# responsabili} other {# de responsabili}}",
     "relation": {

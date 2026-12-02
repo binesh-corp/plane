@@ -201,6 +201,41 @@
     },
     "archived_banner": "Dieses Arbeitselement ist archiviert. Zum Bearbeiten muss es wiederhergestellt werden.",
     "updated_time_ago": "Aktualisiert {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Technische Hinweise",
+        "placeholder": "Technische Details, Architektur, APIs hinzufügen"
+      },
+      "agent_instructions": {
+        "label": "Anweisungen für den Agent",
+        "placeholder": "Regeln, die der Agent bei diesem Arbeitselement befolgen muss"
+      }
+    },
+    "time_log": {
+      "start": "Timer starten",
+      "resume": "Fortsetzen",
+      "pause": "Pausieren",
+      "stop": "Stoppen",
+      "log_time": "Zeit erfassen",
+      "running": "Läuft",
+      "paused": "Pausiert",
+      "by_date": "Nach Datum",
+      "by_member": "Nach Mitglied",
+      "all_entries": "Alle Einträge",
+      "empty": "Noch keine Zeit erfasst.",
+      "delete_entry": "Zeiteintrag löschen",
+      "delete_confirm": "Möchtest du diesen Zeiteintrag wirklich löschen?",
+      "no_note": "Keine Notiz",
+      "stop_title": "Timer-Sitzung speichern",
+      "session_duration": "Dauer der Sitzung",
+      "note": "Notiz (optional)",
+      "note_placeholder": "Beschreibe die erledigte Arbeit",
+      "manual_title": "Zeit manuell erfassen",
+      "hours": "Stunden",
+      "minutes": "Minuten",
+      "action_error": "Die Zeiterfassung konnte nicht aktualisiert werden. Bitte versuche es erneut.",
+      "load_error": "Zeiteinträge konnten nicht geladen werden."
+    },
     "description_load_failed": "Die Beschreibung konnte nicht geladen werden.",
     "assignee_count": "{count, plural, one {# zugewiesene Person} other {# zugewiesene Personen}}",
     "relation": {

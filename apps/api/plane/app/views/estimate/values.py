@@ -1,0 +1,66 @@
+# Copyright (c) 2023-present Plane Software, Inc. and contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+# See the LICENSE file for details.
+
+# Third party imports
+from rest_framework import status
+from rest_framework.response import Response
+
+# Module imports
+from ..base import BaseAPIView
+from plane.app.permissions import ROLE, allow_permission
+from plane.billing.services.entitlements import multiple_estimates_rejection
+from plane.db.models import Estimate, EstimatePoint, Issue, IssueEstimateValue, Project, ProjectMember
+
+
+class IssueEstimateValueEndpoint(BaseAPIView):
+    """Values of one work item in the project's non primary estimates."""
+
+    def _issue(self, slug, project_id, issue_id):
+        return Issue.objects.filter(pk=issue_id, project_id=project_id, workspace__slug=slug).first()
+
+    @allow_permission([ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST])
+    def get(self, request, slug, project_id, issue_id):
+        issue = self._issue(slug, project_id, issue_id)
+        if issue is None:
+            return Response({"error": "Work item not found"}, status=status.HTTP_404_NOT_FOUND)
+        project = Project.objects.get(pk=project_id)
+        is_guest = ProjectMember.objects.filter(
+            project_id=project_id, member=request.user, role=ROLE.GUEST.value, is_active=True
+        )
+        if is_guest.exists() and not project.guest_view_all_features and issue.created_by_id != request.user.id:
+            return Response({"error": "You don't have the required permissions."}, status=status.HTTP_403_FORBIDDEN)
+        rows = IssueEstimateValue.objects.filter(issue_id=issue_id).values("estimate_id", "estimate_point_id")
+        return Response(list(rows), status=status.HTTP_200_OK)
+
+    @allow_permission([ROLE.ADMIN, ROLE.MEMBER])
+    def put(self, request, slug, project_id, issue_id, estimate_id):
+        issue = self._issue(slug, project_id, issue_id)
+        estimate = Estimate.objects.filter(
+            pk=estimate_id, project_id=project_id, workspace__slug=slug, last_used=True
+        ).first()
+        if issue is None or estimate is None:
+            return Response({"error": "Work item or estimate not found"}, status=status.HTTP_404_NOT_FOUND)
+        project = Project.objects.select_related("workspace").get(pk=project_id)
+        if project.estimate_id == estimate.pk:
+            return Response(
+                {"error": "The primary estimate is set on the work item itself"}, status=status.HTTP_400_BAD_REQUEST
+            )
+
+        point_id = request.data.get("estimate_point_id")
+        if not point_id:
+            IssueEstimateValue.objects.filter(issue_id=issue_id, estimate_id=estimate_id).delete(soft=False)
+            return Response(status=status.HTTP_204_NO_CONTENT)
+
+        rejection = multiple_estimates_rejection(project.workspace)
+        if rejection is not None:
+            return Response(rejection, status=status.HTTP_403_FORBIDDEN)
+        point = EstimatePoint.objects.filter(pk=point_id, estimate_id=estimate_id).first()
+        if point is None:
+            return Response({"error": "Estimate point not found"}, status=status.HTTP_400_BAD_REQUEST)
+        IssueEstimateValue.objects.update_or_create(
+            issue_id=issue_id,
+            estimate_id=estimate_id,
+            defaults={"estimate_point": point, "project_id": project_id, "workspace_id": project.workspace_id},
+        )
+        return Response({"estimate_id": estimate_id, "estimate_point_id": point.pk}, status=status.HTTP_200_OK)

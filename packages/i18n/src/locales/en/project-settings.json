@@ -76,7 +76,9 @@
         "choose_estimate_system": "Choose an estimate system",
         "enter_estimate_point": "Enter estimate",
         "step": "Step {step} of {total}",
-        "label": "Create estimate"
+        "label": "Create estimate",
+        "currency": "Currency",
+        "time_unit": "Time unit"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "Categories",
-          "t_shirt_sizes": "T-Shirt Sizes",
+          "t_shirt_sizes": "Sizes",
           "easy_to_hard": "Easy to hard",
           "custom": "Custom"
         },
         "time": {
-          "label": "Time",
-          "hours": "Hours"
+          "label": "Time"
+        },
+        "cost": {
+          "label": "Cost",
+          "basic": "Basic"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Switch estimate system",
       "current": "Current estimate system",
-      "select": "Select an estimate system"
+      "select": "Select an estimate system",
+      "currencies": {
+        "IRR": "Million Rial",
+        "USD": "US Dollar",
+        "EUR": "Euro",
+        "CNY": "Yuan",
+        "RUB": "Ruble",
+        "AED": "Dirham"
+      },
+      "time_units": {
+        "hour": "Hours",
+        "day": "Days",
+        "week": "Weeks",
+        "month": "Months"
+      }
     },
     "automations": {
       "label": "Automations",

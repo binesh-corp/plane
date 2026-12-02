@@ -4,16 +4,42 @@
  * See the LICENSE file for details.
  */
 
+import useSWR from "swr";
+// plane imports
+import { BILLING_WORKSPACE_FEATURE_FLAGS, BillingService } from "@plane/services";
 import type { TEstimateSystemKeys } from "@plane/types";
 import { EEstimateSystem } from "@plane/types";
 
-export const isEstimateSystemEnabled = (key: TEstimateSystemKeys) => {
-  switch (key) {
-    case EEstimateSystem.POINTS:
-      return true;
-    case EEstimateSystem.CATEGORIES:
-      return true;
-    default:
-      return false;
-  }
+const GATED_SYSTEM_FLAGS: Partial<Record<TEstimateSystemKeys, string>> = {
+  [EEstimateSystem.TIME]: "estimate_time",
+  [EEstimateSystem.COST]: "estimate_cost",
+};
+
+/**
+ * Which estimate systems the workspace may create. Mirrors the server gate: only active
+ * flags are listed, so a missing row means the system is not gated.
+ */
+export const useEnabledEstimateSystems = (workspaceSlug: string | undefined) => {
+  const isFlagOn = useEstimateFlag(workspaceSlug);
+
+  return (system: TEstimateSystemKeys) => {
+    const code = GATED_SYSTEM_FLAGS[system];
+    return !code || isFlagOn(code);
+  };
+};
+
+/** Whether a project in the workspace may run more than one estimate system. */
+export const useCanUseMultipleEstimates = (workspaceSlug: string | undefined) =>
+  useEstimateFlag(workspaceSlug)("multiple_estimates");
+
+const useEstimateFlag = (workspaceSlug: string | undefined) => {
+  const { data } = useSWR(workspaceSlug ? BILLING_WORKSPACE_FEATURE_FLAGS(workspaceSlug) : null, () =>
+    BillingService.workspaceFeatureFlags(workspaceSlug as string)
+  );
+
+  return (code: string) => {
+    if (!data) return false;
+    const flag = data.results.find((row) => row.code === code);
+    return !flag || (flag.has_access && flag.is_enabled);
+  };
 };

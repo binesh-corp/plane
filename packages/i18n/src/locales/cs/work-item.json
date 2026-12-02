@@ -201,6 +201,41 @@
     },
     "archived_banner": "Tato pracovní položka je archivovaná. Pro provedení změn ji obnovte.",
     "updated_time_ago": "Aktualizováno {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Technické poznámky",
+        "placeholder": "Přidejte technické detaily, architekturu, API"
+      },
+      "agent_instructions": {
+        "label": "Pokyny pro agenta",
+        "placeholder": "Pravidla, kterými se agent musí u této pracovní položky řídit"
+      }
+    },
+    "time_log": {
+      "start": "Spustit časovač",
+      "resume": "Pokračovat",
+      "pause": "Pozastavit",
+      "stop": "Zastavit",
+      "log_time": "Zapsat čas",
+      "running": "Běží",
+      "paused": "Pozastaveno",
+      "by_date": "Podle data",
+      "by_member": "Podle člena",
+      "all_entries": "Všechny záznamy",
+      "empty": "Zatím není zapsán žádný čas.",
+      "delete_entry": "Smazat záznam času",
+      "delete_confirm": "Opravdu chcete tento záznam času smazat?",
+      "no_note": "Bez poznámky",
+      "stop_title": "Uložit relaci časovače",
+      "session_duration": "Délka relace",
+      "note": "Poznámka (volitelné)",
+      "note_placeholder": "Popište odvedenou práci",
+      "manual_title": "Ruční zápis času",
+      "hours": "Hodiny",
+      "minutes": "Minuty",
+      "action_error": "Sledování času se nepodařilo aktualizovat. Zkuste to znovu.",
+      "load_error": "Záznamy času se nepodařilo načíst."
+    },
     "description_load_failed": "Popis se nepodařilo načíst.",
     "assignee_count": "{count, plural, one {# přiřazený} few {# přiřazení} many {# přiřazeného} other {# přiřazených}}",
     "relation": {

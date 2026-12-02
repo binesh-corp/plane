@@ -76,7 +76,9 @@
         "choose_estimate_system": "选择估算系统",
         "enter_estimate_point": "输入估算点数",
         "step": "步骤 {step} 共 {total}",
-        "label": "创建估算"
+        "label": "创建估算",
+        "currency": "货币",
+        "time_unit": "时间单位"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "类别",
-          "t_shirt_sizes": "T恤尺码",
+          "t_shirt_sizes": "尺码",
           "easy_to_hard": "简单到困难",
           "custom": "自定义"
         },
         "time": {
-          "label": "时间",
-          "hours": "小时"
+          "label": "时间"
+        },
+        "cost": {
+          "label": "成本",
+          "basic": "基础"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "切换估算系统",
       "current": "当前估算系统",
-      "select": "选择估算系统"
+      "select": "选择估算系统",
+      "currencies": {
+        "IRR": "百万里亚尔",
+        "USD": "美元",
+        "EUR": "欧元",
+        "CNY": "人民币",
+        "RUB": "卢布",
+        "AED": "迪拉姆"
+      },
+      "time_units": {
+        "hour": "小时",
+        "day": "天",
+        "week": "周",
+        "month": "月"
+      }
     },
     "automations": {
       "label": "自动化",

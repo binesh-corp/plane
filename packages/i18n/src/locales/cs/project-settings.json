@@ -76,7 +76,9 @@
         "choose_estimate_system": "Vybrat systém odhadů",
         "enter_estimate_point": "Zadat odhad",
         "step": "Krok {step} z {total}",
-        "label": "Vytvořit odhad"
+        "label": "Vytvořit odhad",
+        "currency": "Měna",
+        "time_unit": "Jednotka času"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "Kategorie",
-          "t_shirt_sizes": "Velikosti triček",
+          "t_shirt_sizes": "Velikosti",
           "easy_to_hard": "Od snadného po těžké",
           "custom": "Vlastní"
         },
         "time": {
-          "label": "Čas",
-          "hours": "Hodiny"
+          "label": "Čas"
+        },
+        "cost": {
+          "label": "Náklady",
+          "basic": "Základní"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Přepnout systém odhadů",
       "current": "Aktuální systém odhadů",
-      "select": "Vyberte systém odhadů"
+      "select": "Vyberte systém odhadů",
+      "currencies": {
+        "IRR": "Milion rialů",
+        "USD": "Americký dolar",
+        "EUR": "Euro",
+        "CNY": "Jüan",
+        "RUB": "Rubl",
+        "AED": "Dirham"
+      },
+      "time_units": {
+        "hour": "Hodiny",
+        "day": "Dny",
+        "week": "Týdny",
+        "month": "Měsíce"
+      }
     },
     "automations": {
       "label": "Automatizace",

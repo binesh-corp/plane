@@ -201,6 +201,41 @@
     },
     "archived_banner": "Bu iş öğesi arşivlendi. Değişiklik yapmak için geri yükleyin.",
     "updated_time_ago": "{time} güncellendi",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Teknik notlar",
+        "placeholder": "Teknik ayrıntılar, mimari, API’ler ekleyin"
+      },
+      "agent_instructions": {
+        "label": "Ajan talimatları",
+        "placeholder": "Ajanın bu iş öğesinde uyması gereken kurallar"
+      }
+    },
+    "time_log": {
+      "start": "Zamanlayıcıyı başlat",
+      "resume": "Devam et",
+      "pause": "Duraklat",
+      "stop": "Durdur",
+      "log_time": "Süre kaydet",
+      "running": "Çalışıyor",
+      "paused": "Duraklatıldı",
+      "by_date": "Tarihe göre",
+      "by_member": "Üyeye göre",
+      "all_entries": "Tüm kayıtlar",
+      "empty": "Henüz süre kaydedilmedi.",
+      "delete_entry": "Süre kaydını sil",
+      "delete_confirm": "Bu süre kaydını silmek istediğinizden emin misiniz?",
+      "no_note": "Not yok",
+      "stop_title": "Zamanlayıcı oturumunu kaydet",
+      "session_duration": "Oturum süresi",
+      "note": "Not (isteğe bağlı)",
+      "note_placeholder": "Yaptığınız işi açıklayın",
+      "manual_title": "Süreyi elle kaydet",
+      "hours": "Saat",
+      "minutes": "Dakika",
+      "action_error": "Zaman takibi güncellenemedi. Lütfen tekrar deneyin.",
+      "load_error": "Süre kayıtları yüklenemedi."
+    },
     "description_load_failed": "Açıklama yüklenemedi.",
     "assignee_count": "{count, plural, one {# atanan} other {# atanan}}",
     "relation": {

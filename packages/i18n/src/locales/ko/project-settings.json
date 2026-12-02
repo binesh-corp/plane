@@ -76,7 +76,9 @@
         "choose_estimate_system": "추정 시스템 선택",
         "enter_estimate_point": "추정 입력",
         "step": "단계 {step}/{total}",
-        "label": "추정 생성"
+        "label": "추정 생성",
+        "currency": "통화",
+        "time_unit": "시간 단위"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "카테고리",
-          "t_shirt_sizes": "티셔츠 사이즈",
+          "t_shirt_sizes": "사이즈",
           "easy_to_hard": "쉬움에서 어려움",
           "custom": "사용자 정의"
         },
         "time": {
-          "label": "시간",
-          "hours": "시간"
+          "label": "시간"
+        },
+        "cost": {
+          "label": "비용",
+          "basic": "기본"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "견적 시스템 전환",
       "current": "현재 견적 시스템",
-      "select": "견적 시스템 선택"
+      "select": "견적 시스템 선택",
+      "currencies": {
+        "IRR": "백만 리알",
+        "USD": "미국 달러",
+        "EUR": "유로",
+        "CNY": "위안",
+        "RUB": "루블",
+        "AED": "디르함"
+      },
+      "time_units": {
+        "hour": "시간",
+        "day": "일",
+        "week": "주",
+        "month": "개월"
+      }
     },
     "automations": {
       "label": "자동화",

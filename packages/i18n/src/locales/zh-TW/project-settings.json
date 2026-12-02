@@ -76,7 +76,9 @@
         "choose_estimate_system": "選擇預估系統",
         "enter_estimate_point": "輸入預估",
         "step": "步驟 {step} 共 {total}",
-        "label": "建立預估"
+        "label": "建立預估",
+        "currency": "貨幣",
+        "time_unit": "時間單位"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "類別",
-          "t_shirt_sizes": "T恤尺寸",
+          "t_shirt_sizes": "尺寸",
           "easy_to_hard": "簡單到困難",
           "custom": "自訂"
         },
         "time": {
-          "label": "時間",
-          "hours": "小時"
+          "label": "時間"
+        },
+        "cost": {
+          "label": "成本",
+          "basic": "基本"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "切換估算系統",
       "current": "目前估算系統",
-      "select": "選擇估算系統"
+      "select": "選擇估算系統",
+      "currencies": {
+        "IRR": "百萬里亞爾",
+        "USD": "美元",
+        "EUR": "歐元",
+        "CNY": "人民幣",
+        "RUB": "盧布",
+        "AED": "迪拉姆"
+      },
+      "time_units": {
+        "hour": "小時",
+        "day": "天",
+        "week": "週",
+        "month": "月"
+      }
     },
     "automations": {
       "label": "自動化",

@@ -82,15 +82,18 @@ export type EntityDetailWidgetToolbarMenuButtonProps = Omit<
   "children" | "aria-label"
 > & {
   icon: ReactNode;
+  /** Visible text between the icon and the chevron. */
+  label?: string;
   "aria-label": string;
 };
 
-/** Icon + disclosure chevron, for actions that open a menu of choices. */
+/** Icon + optional text + disclosure chevron, for actions that open a menu of choices. */
 export function EntityDetailWidgetToolbarMenuButton(props: EntityDetailWidgetToolbarMenuButtonProps) {
-  const { icon, ...rest } = props;
+  const { icon, label, ...rest } = props;
   return (
     <ToolbarMenuTriggerButton {...rest}>
       {icon}
+      {label && <span className="text-body-xs-medium whitespace-nowrap">{label}</span>}
       <span className="inline-flex transition-transform duration-200 group-aria-expanded:rotate-180">
         <Icon icon={ChevronDownOutline} tint="secondary" />
       </span>

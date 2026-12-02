@@ -76,7 +76,9 @@
         "choose_estimate_system": "見積もりシステムを選択",
         "enter_estimate_point": "見積もりを入力",
         "step": "ステップ {step} の {total}",
-        "label": "見積もりを作成"
+        "label": "見積もりを作成",
+        "currency": "通貨",
+        "time_unit": "時間の単位"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "カテゴリー",
-          "t_shirt_sizes": "Tシャツサイズ",
+          "t_shirt_sizes": "サイズ",
           "easy_to_hard": "簡単から難しい",
           "custom": "カスタム"
         },
         "time": {
-          "label": "時間",
-          "hours": "時間"
+          "label": "時間"
+        },
+        "cost": {
+          "label": "コスト",
+          "basic": "基本"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "見積もりシステムの切り替え",
       "current": "現在の見積もりシステム",
-      "select": "見積もりシステムを選択"
+      "select": "見積もりシステムを選択",
+      "currencies": {
+        "IRR": "百万リアル",
+        "USD": "米ドル",
+        "EUR": "ユーロ",
+        "CNY": "人民元",
+        "RUB": "ルーブル",
+        "AED": "ディルハム"
+      },
+      "time_units": {
+        "hour": "時間",
+        "day": "日",
+        "week": "週",
+        "month": "月"
+      }
     },
     "automations": {
       "label": "自動化",

@@ -9,27 +9,36 @@ import { observer } from "mobx-react";
 import {
   CompletedAtOutline,
   CreatedAtOutline,
-  CyclesOutline,
-  EstimateOutline,
+  DueDateOutline,
   LabelsOutline,
   ModuleOutline,
   ParentOutline,
+  StartDateOutline,
   UpdatedAtOutline,
   UserOutline,
 } from "@makeplane/propel/icons";
+import { DateSelect } from "@plane/blocks/property-select";
 import { useTranslation } from "@plane/i18n";
-import { calculateTimeAgo, cn, renderFormattedDate } from "@plane/utils";
+import {
+  calculateTimeAgo,
+  cn,
+  getDate,
+  getIssueDueDateClassName,
+  renderFormattedDate,
+  renderFormattedPayloadDate,
+} from "@plane/utils";
 // components
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
-import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
+import { IssueEstimateRows } from "@/components/estimates/issue-estimate-rows";
 import { IssueParentSelectRoot } from "@/components/issues/parent-select-root";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
 import { useProject } from "@/hooks/store/use-project";
+import { useProjectState } from "@/hooks/store/use-project-state";
+import { useUserProfile } from "@/hooks/store/user";
 // local imports
-import { IssueCycleSelect } from "./cycle-select";
 import { IssueLabel } from "./label";
 import { IssueModuleSelect } from "./module-select";
 import type { TIssueOperations } from "./root";
@@ -64,6 +73,8 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
     issue: { getIssueById },
   } = useIssueDetail();
   const { getUserDetails } = useMember();
+  const { getStateById } = useProjectState();
+  const { data: userProfile } = useUserProfile();
   // derived values
   const issue = getIssueById(issueId);
   if (!issue) return null;
@@ -71,7 +82,7 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
   const projectDetails = getProjectById(issue.project_id);
   const createdByDetails = getUserDetails(issue.created_by);
   const createdByName = createdByDetails?.display_name?.includes("-intake") ? "Plane" : createdByDetails?.display_name;
-  const hasProjectStructureProperties = !!projectDetails?.cycle_view || !!projectDetails?.module_view;
+  const hasProjectStructureProperties = !!projectDetails?.module_view;
 
   const auditRows = [
     createdByName ? { key: "created_by", icon: UserOutline, text: `${t("common.created_by")} ${createdByName}` } : null,
@@ -126,21 +137,60 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
             <IssueLabel workspaceSlug={workspaceSlug} projectId={projectId} issueId={issueId} disabled={disabled} />
           </SidebarPropertyListItem>
 
+          <SidebarPropertyListItem icon={StartDateOutline} label={t("common.order_by.start_date")}>
+            <DateSelect
+              testId="work-item-start-date-select"
+              placeholder={t("common.none")}
+              value={getDate(issue.start_date) ?? null}
+              onChange={(val) =>
+                issueOperations.update(workspaceSlug, projectId, issueId, {
+                  start_date: val ? renderFormattedPayloadDate(val) : null,
+                })
+              }
+              maxDate={getDate(issue.target_date) ?? undefined}
+              disabled={disabled}
+              clearable
+              weekStartsOn={userProfile?.start_of_the_week}
+              calendarSystem={userProfile?.calendar_system}
+              variant="select-ghost-md"
+              showTooltip
+              tooltipHeading={t("common.order_by.start_date")}
+            />
+          </SidebarPropertyListItem>
+
+          <SidebarPropertyListItem icon={DueDateOutline} label={t("common.order_by.due_date")}>
+            <DateSelect
+              testId="work-item-due-date-select"
+              placeholder={t("common.none")}
+              value={getDate(issue.target_date) ?? null}
+              onChange={(val) =>
+                issueOperations.update(workspaceSlug, projectId, issueId, {
+                  target_date: val ? renderFormattedPayloadDate(val) : null,
+                })
+              }
+              minDate={getDate(issue.start_date) ?? undefined}
+              disabled={disabled}
+              clearable
+              className={getIssueDueDateClassName(issue.target_date, getStateById(issue.state_id)?.group)}
+              weekStartsOn={userProfile?.start_of_the_week}
+              calendarSystem={userProfile?.calendar_system}
+              variant="select-ghost-md"
+              showTooltip
+              tooltipHeading={t("common.order_by.due_date")}
+            />
+          </SidebarPropertyListItem>
+
           {projectId && areEstimateEnabledByProjectId(projectId) && (
-            <SidebarPropertyListItem icon={EstimateOutline} label={t("common.estimate")}>
-              <EstimateSelect
-                value={issue.estimate_point ?? undefined}
-                onChange={(val: string | null) =>
-                  issueOperations.update(workspaceSlug, projectId, issueId, { estimate_point: val })
-                }
-                projectId={projectId}
-                disabled={disabled}
-                variant="select-ghost-md"
-                className="h-8"
-                placeholder={t("common.none")}
-                tooltip
-              />
-            </SidebarPropertyListItem>
+            <IssueEstimateRows
+              workspaceSlug={workspaceSlug}
+              projectId={projectId}
+              issueId={issueId}
+              primaryValue={issue.estimate_point}
+              disabled={disabled}
+              onPrimaryChange={(val) =>
+                issueOperations.update(workspaceSlug, projectId, issueId, { estimate_point: val })
+              }
+            />
           )}
         </IssueDetailSidebarGroup>
 
@@ -149,19 +199,6 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
             <div className="w-full border-t border-subtle" />
 
             <IssueDetailSidebarGroup label={t("common.project_structure")}>
-              {projectDetails?.cycle_view && (
-                <SidebarPropertyListItem icon={CyclesOutline} label={t("common.cycle")}>
-                  <IssueCycleSelect
-                    className="h-8 w-full grow"
-                    workspaceSlug={workspaceSlug}
-                    projectId={projectId}
-                    issueId={issueId}
-                    issueOperations={issueOperations}
-                    disabled={disabled}
-                  />
-                </SidebarPropertyListItem>
-              )}
-
               {projectDetails?.module_view && (
                 <SidebarPropertyListItem icon={ModuleOutline} label={t("common.modules")}>
                   <IssueModuleSelect

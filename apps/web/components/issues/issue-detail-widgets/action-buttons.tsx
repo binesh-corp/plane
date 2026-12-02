@@ -11,7 +11,6 @@ import { AttachOutline, LinkOutline, RelationsOutline, SubWorkItemsOutline } fro
 import {
   EntityDetailWidgetToolbar,
   EntityDetailWidgetToolbarGroup,
-  EntityDetailWidgetToolbarIconButton,
   EntityDetailWidgetToolbarMenuButton,
   EntityDetailWidgetToolbarTextButton,
 } from "@plane/blocks/entity-detail";
@@ -66,6 +65,7 @@ export function IssueDetailWidgetActionButtons(props: Props) {
               customButton={
                 <EntityDetailWidgetToolbarMenuButton
                   icon={<RelationsOutline className="size-3.5 shrink-0" />}
+                  label={t("issue.add.relation")}
                   aria-label={t("issue.add.relation")}
                   disabled={disabled}
                 />
@@ -81,9 +81,9 @@ export function IssueDetailWidgetActionButtons(props: Props) {
               <IssueLinksActionButton
                 tooltip={t("issue.add.link")}
                 customButton={
-                  <EntityDetailWidgetToolbarIconButton
+                  <EntityDetailWidgetToolbarTextButton
                     icon={<LinkOutline className="size-3.5 shrink-0" />}
-                    aria-label={t("issue.add.link")}
+                    label={t("issue.add.link")}
                   />
                 }
                 disabled={disabled}
@@ -97,9 +97,9 @@ export function IssueDetailWidgetActionButtons(props: Props) {
                 issueId={issueId}
                 tooltip={t("common.attach")}
                 customButton={
-                  <EntityDetailWidgetToolbarIconButton
+                  <EntityDetailWidgetToolbarTextButton
                     icon={<AttachOutline className="size-3.5 shrink-0" />}
-                    aria-label={t("common.attach")}
+                    label={t("common.attach")}
                   />
                 }
                 disabled={disabled}

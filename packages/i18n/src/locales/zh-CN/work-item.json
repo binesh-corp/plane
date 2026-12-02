@@ -201,6 +201,41 @@
     },
     "archived_banner": "此工作项已归档。请恢复后再进行更改。",
     "updated_time_ago": "更新于 {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "技术说明",
+        "placeholder": "添加技术细节、架构、API"
+      },
+      "agent_instructions": {
+        "label": "Agent 指令",
+        "placeholder": "Agent 在处理此工作项时必须遵守的规则"
+      }
+    },
+    "time_log": {
+      "start": "开始计时",
+      "resume": "继续",
+      "pause": "暂停",
+      "stop": "停止",
+      "log_time": "记录时间",
+      "running": "计时中",
+      "paused": "已暂停",
+      "by_date": "按日期",
+      "by_member": "按成员",
+      "all_entries": "全部记录",
+      "empty": "尚未记录时间。",
+      "delete_entry": "删除时间记录",
+      "delete_confirm": "确定要删除此时间记录吗？",
+      "no_note": "无备注",
+      "stop_title": "保存计时会话",
+      "session_duration": "本次时长",
+      "note": "备注（可选）",
+      "note_placeholder": "描述您完成的工作",
+      "manual_title": "手动记录时间",
+      "hours": "小时",
+      "minutes": "分钟",
+      "action_error": "无法更新时间跟踪，请重试。",
+      "load_error": "无法加载时间记录。"
+    },
     "description_load_failed": "无法加载描述。",
     "assignee_count": "{count, plural, one {# 位负责人} other {# 位负责人}}",
     "relation": {
