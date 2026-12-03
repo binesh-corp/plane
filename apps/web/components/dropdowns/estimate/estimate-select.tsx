@@ -13,6 +13,7 @@ import { EstimateSelect as EstimateSelectBlock } from "@plane/blocks/property-se
 import type { SelectTooltip, SelectTooltipOverride, SelectVariant } from "@plane/blocks/select";
 import { useTranslation } from "@plane/i18n";
 import { formatEstimateValue } from "@plane/utils";
+import { getEstimateIcon } from "@/components/estimates/estimate-icon";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useEstimate } from "@/hooks/store/estimates/use-estimate";
@@ -122,6 +123,7 @@ export const EstimateSelect = observer(function EstimateSelect(props: Props) {
 
   return (
     <EstimateSelectBlock
+      icon={getEstimateIcon(estimate?.type)}
       getValues={getValues}
       value={selected}
       // CE change: a clear emits `null`, not `undefined` — JSON serialization drops `undefined` keys,

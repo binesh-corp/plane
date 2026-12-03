@@ -8,6 +8,7 @@ import { observer } from "mobx-react";
 // plane imports
 import { formatEstimateValue } from "@plane/utils";
 // components
+import { getEstimateIcon } from "./estimate-icon";
 import { EstimateListItemButtons } from "./estimate-list-item-buttons";
 import { SettingsBoxedControlItem } from "@/components/settings/boxed-control-item";
 // hooks
@@ -37,8 +38,11 @@ export const EstimateListItem = observer(function EstimateListItem(props: TEstim
 
   if (!currentEstimate) return null;
 
+  const EstimateIcon = getEstimateIcon(currentEstimate.type);
+
   return (
     <SettingsBoxedControlItem
+      icon={<EstimateIcon className="size-4 text-secondary" />}
       title={currentEstimate.name}
       description={estimatePointValues
         ?.map((estimatePointValue) => formatEstimateValue(estimatePointValue, currentEstimate))

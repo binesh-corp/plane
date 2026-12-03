@@ -7,12 +7,12 @@
 import { observer } from "mobx-react";
 import useSWR from "swr";
 // plane imports
-import { EstimateOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
 import { useTranslation } from "@plane/i18n";
 // components
 import { SidebarPropertyListItem } from "@/components/common/layout/sidebar/property-list-item";
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
+import { getEstimateIcon } from "@/components/estimates/estimate-icon";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
 // services
@@ -63,7 +63,7 @@ export const IssueEstimateRows = observer(function IssueEstimateRows(props: Prop
         const label = hasSeveral && type ? t(`project_settings.estimates.systems.${type}.label`) : t("common.estimate");
 
         return (
-          <SidebarPropertyListItem key={estimateId} icon={EstimateOutline} label={label}>
+          <SidebarPropertyListItem key={estimateId} icon={getEstimateIcon(type)} label={label}>
             <EstimateSelect
               estimateId={estimateId}
               value={
