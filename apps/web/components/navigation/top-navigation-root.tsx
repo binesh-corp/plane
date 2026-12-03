@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 import { TopNavPowerK } from "@/components/navigation";
+import { HeaderTimer } from "@/components/time-tracking/header-timer";
 import { HelpMenuRoot } from "@/components/workspace/sidebar/help-section/root";
 import { UserMenuRoot } from "@/components/workspace/sidebar/user-menu-root";
 import { WorkspaceMenuRoot } from "@/components/workspace/sidebar/workspace-menu-root";
@@ -62,12 +63,16 @@ export const TopNavigationRoot = observer(function TopNavigationRoot() {
           <WorkspaceMenuRoot variant="top-navigation" />
         </div>
       </div>
-      {/* Power K Search */}
-      <div className="desktop-header-actions min-w-0 flex-1 md:flex-none">
-        <TopNavPowerK />
+      {/* Power K Search, with the active timer on its right. They are centred together. */}
+      <div className="desktop-header-actions flex min-w-0 flex-1 items-center gap-2 md:flex-initial">
+        {/* the search has a fixed width of its own, which has to give way when the bar is narrow */}
+        <div className="min-w-0 flex-1 md:flex-initial [&>div>div:first-child]:max-w-full">
+          <TopNavPowerK />
+        </div>
+        {workspaceSlug && <HeaderTimer workspaceSlug={workspaceSlug.toString()} />}
       </div>
       {/* Additional Actions */}
-      <div className="desktop-header-actions flex shrink-0 items-center justify-end gap-1 md:flex-1">
+      <div className="desktop-header-actions flex shrink-0 items-center justify-end gap-2 md:flex-1 md:pl-2">
         <Tooltip label={t("sidebar.inbox")} side="bottom">
           <IconButton
             variant="ghost"

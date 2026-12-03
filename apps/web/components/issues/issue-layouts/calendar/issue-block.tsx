@@ -16,6 +16,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@makeplane/propel/compo
 import type { TIssue } from "@plane/types";
 import { ControlLink } from "@plane/blocks/layout";
 import { cn, generateWorkItemLink } from "@plane/utils";
+import { WorkItemTimerBadge } from "@/components/time-tracking/work-item-timer-badge";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useIssues } from "@/hooks/store/use-issues";
@@ -152,6 +153,7 @@ export const CalendarIssueBlock = observer(
                     <div className="min-w-0 flex-1 truncate text-caption-md-medium lg:text-body-xs-regular">
                       {issue.name}
                     </div>
+                    <WorkItemTimerBadge issueId={issue.id} />
                   </div>
                   {/* Wrapper exists only to stop clicks reaching the ControlLink; the
                       quick-action menu inside carries its own interactive semantics. */}

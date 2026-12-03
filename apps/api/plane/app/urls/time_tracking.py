@@ -15,9 +15,16 @@ from plane.app.views import (
     IssueTimerStopEndpoint,
     IssueTimerCancelEndpoint,
     WorkspaceActiveTimerEndpoint,
+    WorkspaceRunningTimersEndpoint,
 )
 
 urlpatterns = [
+    # Running timers of everyone, shown on work item views
+    path(
+        "workspaces/<str:slug>/time-logs/running-timers/",
+        WorkspaceRunningTimersEndpoint.as_view(),
+        name="workspace-running-timers",
+    ),
     # Project Time Tracking Settings
     path(
         "workspaces/<str:slug>/projects/<uuid:project_id>/time-tracking-settings/",

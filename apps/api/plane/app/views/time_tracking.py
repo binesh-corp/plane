@@ -18,7 +18,7 @@ from rest_framework.permissions import IsAuthenticated
 
 # Module imports
 from .base import BaseAPIView
-from plane.app.permissions import ProjectBasePermission, ProjectEntityPermission
+from plane.app.permissions import ROLE as ALLOWED_ROLE, ProjectBasePermission, ProjectEntityPermission, allow_permission
 from plane.app.serializers import (
     ProjectTimeTrackingSettingSerializer,
     IssueWorklogSerializer,
@@ -28,12 +28,14 @@ from plane.db.models import (
     Project,
     Issue,
     ProjectMember,
+    Workspace,
     WorkspaceMember,
     ProjectTimeTrackingSetting,
     IssueWorklog,
 )
 from plane.db.models.project import ROLE
-from plane.billing.services.entitlements import time_tracking_rejection
+from plane.billing.services.entitlements import running_timer_indicator_rejection, time_tracking_rejection
+from plane.utils.running_timers import running_timers_visible_to
 from plane.utils.single_timer import lock_timers_of, running_timer_elsewhere
 
 
@@ -664,3 +666,15 @@ class WorkspaceActiveTimerEndpoint(BaseAPIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+class WorkspaceRunningTimersEndpoint(BaseAPIView):
+    """Who is tracking time right now, on the work items the user can see."""
+
+    @allow_permission([ALLOWED_ROLE.ADMIN, ALLOWED_ROLE.MEMBER, ALLOWED_ROLE.GUEST], level="WORKSPACE")
+    def get(self, request, slug):
+        workspace = Workspace.objects.get(slug=slug)
+        rejection = running_timer_indicator_rejection(workspace)
+        if rejection is not None:
+            return Response(rejection, status=status.HTTP_403_FORBIDDEN)
+        return Response({"timers": running_timers_visible_to(request.user, workspace)}, status=status.HTTP_200_OK)

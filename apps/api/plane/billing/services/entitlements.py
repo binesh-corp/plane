@@ -50,6 +50,8 @@ MULTIPLE_ESTIMATES_FLAG_CODE = "multiple_estimates"
 ESTIMATE_SPEND_FLAG_CODE = "estimate_spend"
 MODULE_HIERARCHY_FLAG_CODE = "module_hierarchy"
 ESTIMATE_ROLLUP_FLAG_CODE = "estimate_rollup"
+RUNNING_TIMER_INDICATOR_FLAG_CODE = "running_timer_indicator"
+RUNNING_TIMER_INDICATOR_NOT_IN_PLAN_MESSAGE = "نمایش تایمرهای فعال روی تسک‌ها در پلن این ورک‌اسپیس فعال نیست."
 MODULE_HIERARCHY_NOT_IN_PLAN_MESSAGE = "ساختار درختی ماژول‌ها (اپیک/استوری/فیچر) در پلن این ورک‌اسپیس فعال نیست."
 ESTIMATE_SPEND_NOT_IN_PLAN_MESSAGE = "ثبت مقدار مصرف‌شده (Spend) در پلن این ورک‌اسپیس فعال نیست."
 MULTIPLE_ESTIMATES_NOT_IN_PLAN_MESSAGE = "داشتن چند سیستم تخمین در یک پروژه در پلن این ورک‌اسپیس فعال نیست."
@@ -492,6 +494,15 @@ def module_hierarchy_rejection(workspace) -> Optional[Dict[str, Any]]:
 def estimate_rollup_enabled(workspace) -> bool:
     """Whether parents take points, time and cost from their sub-work items."""
     return feature_gate_rejection(workspace, ESTIMATE_ROLLUP_FLAG_CODE) is None
+
+
+def running_timer_indicator_rejection(workspace) -> Optional[Dict[str, Any]]:
+    """Why work item views cannot show who is tracking time, or None when they can."""
+    return time_tracking_rejection(workspace) or feature_gate_rejection(
+        workspace,
+        RUNNING_TIMER_INDICATOR_FLAG_CODE,
+        message=RUNNING_TIMER_INDICATOR_NOT_IN_PLAN_MESSAGE,
+    )
 
 
 def pages_rejection(workspace) -> Optional[Dict[str, Any]]:

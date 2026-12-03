@@ -5,7 +5,13 @@
  */
 
 import { API_BASE_URL } from "@plane/constants";
-import type { TProjectTimeTrackingSetting, TIssueWorklog, TIssueWorklogsResponse, TActiveTimer } from "@plane/types";
+import type {
+  TProjectTimeTrackingSetting,
+  TIssueWorklog,
+  TIssueWorklogsResponse,
+  TActiveTimer,
+  TRunningTimer,
+} from "@plane/types";
 import { APIService } from "@/services/api.service";
 
 export class TimeTrackingService extends APIService {
@@ -151,6 +157,14 @@ export class TimeTrackingService extends APIService {
       {}
     )
       .then((res) => res?.data)
+      .catch((err) => {
+        throw err?.response?.data;
+      });
+  }
+
+  async getRunningTimers(workspaceSlug: string): Promise<TRunningTimer[]> {
+    return this.get(`/api/workspaces/${workspaceSlug}/time-logs/running-timers/`)
+      .then((res) => res?.data?.timers ?? [])
       .catch((err) => {
         throw err?.response?.data;
       });
