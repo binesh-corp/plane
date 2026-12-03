@@ -5,20 +5,9 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
-import type { FormEvent } from "react";
 // plane imports
 import { Badge } from "@makeplane/propel/components/badge";
 import { Button } from "@makeplane/propel/components/button";
-import {
-  Dialog,
-  DialogActions,
-  DialogBody,
-  DialogContent,
-  DialogHeader,
-  DialogHeading,
-  DialogMain,
-  DialogTitle,
-} from "@makeplane/propel/components/dialog";
 import { Icon } from "@makeplane/propel/components/icon";
 import { IconButton } from "@makeplane/propel/components/icon-button";
 import { Input, InputGroup } from "@makeplane/propel/components/input";
@@ -32,6 +21,9 @@ import type { TIssueWorklogItem, TIssueWorklogsResponse, TTimeTrackingDefaultVie
 import { renderFormattedDate } from "@plane/utils";
 // hooks
 import { useTimeTracking } from "@/hooks/use-time-tracking";
+// components
+import { formatTimerClock, TimeDialog } from "./time-dialog";
+import { useStartTimer } from "./use-start-timer";
 // services
 import { timeTrackingService } from "@/services/time-tracking.service";
 
@@ -44,11 +36,6 @@ const formatDuration = (totalSeconds: number) => {
   if (minutes > 0) return seconds > 0 ? `${minutes}m ${seconds}s` : `${minutes}m`;
   return `${seconds}s`;
 };
-
-const formatTimerClock = (totalSeconds: number) =>
-  [Math.floor(totalSeconds / 3600), Math.floor((totalSeconds % 3600) / 60), totalSeconds % 60]
-    .map((part) => part.toString().padStart(2, "0"))
-    .join(":");
 
 const userName = (name: string | undefined) => name || "—";
 
@@ -103,66 +90,6 @@ function EntryGroup(props: TEntryGroupProps) {
       </div>
       <div className="mt-1 border-t border-subtle pt-1">{children}</div>
     </div>
-  );
-}
-
-type TTimeDialogProps = {
-  isOpen: boolean;
-  title: string;
-  submitLabel: string;
-  isSubmitting: boolean;
-  isSubmitDisabled?: boolean;
-  isDestructive?: boolean;
-  onClose: () => void;
-  onSubmit: () => void;
-  children: React.ReactNode;
-};
-
-function TimeDialog(props: TTimeDialogProps) {
-  const { isOpen, title, submitLabel, isSubmitting, isSubmitDisabled, isDestructive, onClose, onSubmit, children } =
-    props;
-  const { t } = useTranslation();
-
-  const handleSubmit = (event: FormEvent) => {
-    event.preventDefault();
-    onSubmit();
-  };
-
-  return (
-    <Dialog
-      open={isOpen}
-      onOpenChange={(open) => {
-        if (!open) onClose();
-      }}
-    >
-      <DialogContent size="xs">
-        {/* `data-compact-dialog` narrows this popup below the kit's smallest width, see globals.css */}
-        <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col" data-compact-dialog>
-          <DialogMain>
-            <DialogHeader>
-              <DialogHeading>
-                <DialogTitle>{title}</DialogTitle>
-              </DialogHeading>
-            </DialogHeader>
-            <DialogBody tabIndex={0}>
-              <div className="space-y-4">{children}</div>
-            </DialogBody>
-          </DialogMain>
-          <DialogActions>
-            <Button type="button" variant="secondary" size="md" stretch="auto" label={t("cancel")} onClick={onClose} />
-            <Button
-              type="submit"
-              variant={isDestructive ? "danger" : "primary"}
-              size="md"
-              stretch="auto"
-              label={submitLabel}
-              loading={isSubmitting}
-              disabled={isSubmitDisabled}
-            />
-          </DialogActions>
-        </form>
-      </DialogContent>
-    </Dialog>
   );
 }
 
@@ -223,7 +150,8 @@ export function IssueTimeTracking(props: Props) {
   const [minutes, setMinutes] = useState(30);
   const [isSubmitting, setIsSubmitting] = useState(false);
   // timers
-  const { getRunningTimer, startTimer, pauseTimer, stopTimer } = useTimeTracking(workspaceSlug);
+  const { getRunningTimer, pauseTimer, stopTimer } = useTimeTracking(workspaceSlug);
+  const { startTimer, switchTimerDialog } = useStartTimer(workspaceSlug);
   // derived values
   const runningTimer = getRunningTimer(issueId);
   const isRunning = Boolean(runningTimer?.is_running && !runningTimer.is_paused);
@@ -452,6 +380,8 @@ export function IssueTimeTracking(props: Props) {
           </div>
         )}
       </EntityDetailWidgetSection>
+
+      {switchTimerDialog}
 
       <TimeDialog
         isOpen={dialog === "stop"}

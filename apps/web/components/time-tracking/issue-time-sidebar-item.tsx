@@ -5,11 +5,12 @@
  */
 
 import React, { useCallback, useEffect, useState } from "react";
-import { Play, Pause, Square, History, Clock } from "lucide-react";
+import { Play, Pause, Square, History } from "lucide-react";
 import { cn } from "@plane/utils";
 import type { TIssueWorklogsResponse } from "@plane/types";
 import { timeTrackingService } from "@/services/time-tracking.service";
 import { useTimeTracking } from "@/hooks/use-time-tracking";
+import { useStartTimer } from "./use-start-timer";
 
 const formatSecondsCompact = (totalSecs: number) => {
   if (totalSecs <= 0) return "0 دقیقه";
@@ -45,24 +46,20 @@ export const IssueTimeSidebarItem: React.FC<Props> = ({
   onOpenDetails,
 }) => {
   const [data, setData] = useState<TIssueWorklogsResponse | null>(null);
-  const [loading, setLoading] = useState(false);
-  const { getRunningTimer, startTimer, pauseTimer, stopTimer } = useTimeTracking(workspaceSlug);
+  const { getRunningTimer, pauseTimer, stopTimer } = useTimeTracking(workspaceSlug);
+  const { startTimer, switchTimerDialog } = useStartTimer(workspaceSlug);
 
   const runningTimer = getRunningTimer(issueId);
   const isTicking = Boolean(runningTimer && runningTimer.is_running && !runningTimer.is_paused);
-  const isPaused = Boolean(runningTimer && runningTimer.is_paused);
   const hasActive = Boolean(runningTimer);
 
   const fetchWorklogs = useCallback(async () => {
     if (!workspaceSlug || !projectId || !issueId) return;
     try {
-      setLoading(true);
       const res = await timeTrackingService.getIssueWorklogs(workspaceSlug, projectId, issueId);
       setData(res);
     } catch {
       // ignore
-    } finally {
-      setLoading(false);
     }
   }, [workspaceSlug, projectId, issueId]);
 
@@ -109,6 +106,7 @@ export const IssueTimeSidebarItem: React.FC<Props> = ({
 
   return (
     <div className="flex w-full items-center justify-between gap-2">
+      {switchTimerDialog}
       <div className="flex min-w-0 items-center gap-1.5">
         {hasActive ? (
           <div

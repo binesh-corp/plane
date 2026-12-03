@@ -7,6 +7,7 @@ from collections import defaultdict
 from datetime import datetime
 
 # Django imports
+from django.db import transaction
 from django.utils import timezone
 from django.db.models import Q
 
@@ -33,6 +34,7 @@ from plane.db.models import (
 )
 from plane.db.models.project import ROLE
 from plane.billing.services.entitlements import time_tracking_rejection
+from plane.utils.single_timer import lock_timers_of, running_timer_elsewhere
 
 
 def _check_can_log_time(user, issue, setting, is_admin=False):
@@ -373,6 +375,7 @@ class IssueTimerStartEndpoint(BaseAPIView):
 
     permission_classes = [ProjectEntityPermission]
 
+    @transaction.atomic
     def post(self, request, slug, project_id, issue_id):
         issue = Issue.objects.filter(pk=issue_id, project_id=project_id, workspace__slug=slug).first()
         if not issue:
@@ -399,6 +402,7 @@ class IssueTimerStartEndpoint(BaseAPIView):
         if not _check_can_log_time(request.user, issue, setting, is_admin=is_admin):
             return Response({"error": "شما مجاز به ثبت زمان روی این تسک نیستید."}, status=status.HTTP_403_FORBIDDEN)
 
+        lock_timers_of(request.user)
         now = timezone.now()
 
         # Check existing active (running or paused) timer on THIS issue
@@ -411,61 +415,51 @@ class IssueTimerStartEndpoint(BaseAPIView):
             .filter(Q(is_running=True) | Q(is_paused=True))
             .first()
         )
+        if existing_on_issue and existing_on_issue.is_running:
+            elapsed = existing_on_issue.duration_seconds
+            if existing_on_issue.started_at:
+                elapsed += max(0, int((now - existing_on_issue.started_at).total_seconds()))
+            started_at = existing_on_issue.started_at or now
+            return Response(
+                {
+                    "message": "تایمر هم‌اکنون برای این تسک فعال است.",
+                    "worklog_id": str(existing_on_issue.id),
+                    "elapsed_seconds": elapsed,
+                    "started_at": started_at.isoformat(),
+                    "is_running": True,
+                    "is_paused": False,
+                },
+                status=status.HTTP_200_OK,
+            )
+        # only one timer of a user runs at a time
+        active_timer = running_timer_elsewhere(request.user, issue, now)
+        if active_timer is not None:
+            return Response(
+                {
+                    "error": "Another timer is running. Stop it before starting this one.",
+                    "code": "timer_already_running",
+                    "active_timer": active_timer,
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
         if existing_on_issue:
-            if existing_on_issue.is_running:
-                elapsed = existing_on_issue.duration_seconds
-                if existing_on_issue.started_at:
-                    elapsed += max(0, int((now - existing_on_issue.started_at).total_seconds()))
-                return Response(
-                    {
-                        "message": "تایمر هم‌اکنون برای این تسک فعال است.",
-                        "worklog_id": str(existing_on_issue.id),
-                        "elapsed_seconds": elapsed,
-                        "started_at": existing_on_issue.started_at.isoformat() if existing_on_issue.started_at else now.isoformat(),
-                        "is_running": True,
-                        "is_paused": False,
-                    },
-                    status=status.HTTP_200_OK,
-                )
-            else:
-                # Resume paused timer
-                existing_on_issue.is_running = True
-                existing_on_issue.is_paused = False
-                existing_on_issue.started_at = now
-                existing_on_issue.save(update_fields=["is_running", "is_paused", "started_at"])
-                return Response(
-                    {
-                        "message": "تایمر با موفقیت ادامه یافت.",
-                        "worklog_id": str(existing_on_issue.id),
-                        "elapsed_seconds": existing_on_issue.duration_seconds,
-                        "started_at": now.isoformat(),
-                        "is_running": True,
-                        "is_paused": False,
-                    },
-                    status=status.HTTP_200_OK,
-                )
-
-        # Check overlap policy across other issues
-        other_running_timers = IssueWorklog.objects.filter(
-            user=request.user,
-            is_running=True,
-            deleted_at__isnull=True,
-        ).exclude(issue=issue)
-
-        if other_running_timers.exists():
-            # Check if overlap is allowed by setting or user exemption
-            is_overlap_allowed = setting.allow_overlap or setting.overlap_allowed_members.filter(id=request.user.id).exists()
-            if not is_overlap_allowed:
-                active_timer = other_running_timers.first()
-                return Response(
-                    {
-                        "error": "تایمر فعال دیگری در حال اجراست و طبق تنظیمات پروژه، هم‌پوشانی تایمر مجاز نیست.",
-                        "code": "timer_overlap_not_allowed",
-                        "active_issue_id": str(active_timer.issue_id),
-                        "active_issue_name": active_timer.issue.name,
-                    },
-                    status=status.HTTP_400_BAD_REQUEST,
-                )
+            # Resume paused timer
+            existing_on_issue.is_running = True
+            existing_on_issue.is_paused = False
+            existing_on_issue.started_at = now
+            existing_on_issue.save(update_fields=["is_running", "is_paused", "started_at"])
+            return Response(
+                {
+                    "message": "تایمر با موفقیت ادامه یافت.",
+                    "worklog_id": str(existing_on_issue.id),
+                    "elapsed_seconds": existing_on_issue.duration_seconds,
+                    "started_at": now.isoformat(),
+                    "is_running": True,
+                    "is_paused": False,
+                },
+                status=status.HTTP_200_OK,
+            )
 
         # Create new running worklog
         worklog = IssueWorklog.objects.create(

@@ -87,6 +87,16 @@ export type TIssueWorklogsResponse = {
   intervals: TIssueWorklogItem[];
 };
 
+/** The running timer that has to be stopped before another one can start. */
+export type TTimerConflict = {
+  workspace_slug: string;
+  project_id: string;
+  issue_id: string;
+  issue_identifier: string;
+  issue_name: string;
+  elapsed_seconds: number;
+};
+
 export type TActiveTimer = {
   id: string;
   issue_id: string;

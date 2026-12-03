@@ -4,22 +4,13 @@
  * See the LICENSE file for details.
  */
 
+/* oxlint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions, jsx-a11y/label-has-associated-control */
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Play,
-  Pause,
-  Square,
-  X,
-  GripVertical,
-  Clock,
-  ChevronDown,
-  ChevronUp,
-  RotateCcw,
-  ExternalLink,
-} from "lucide-react";
+import { Play, Pause, Square, X, GripVertical, ChevronDown, ChevronUp, RotateCcw, ExternalLink } from "lucide-react";
 import { cn, generateWorkItemLink } from "@plane/utils";
 import type { TActiveTimer } from "@plane/types";
 import { timeTrackingService } from "@/services/time-tracking.service";
+import { useStartTimer } from "./use-start-timer";
 
 // Format seconds to HH:MM:SS
 const formatTime = (totalSecs: number) => {
@@ -45,6 +36,7 @@ export const FloatingTimerWidget: React.FC<Props> = ({ workspaceSlug }) => {
   const [stoppingTimer, setStoppingTimer] = useState<TActiveTimer | null>(null);
   const [stopNote, setStopNote] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const { startTimer, switchTimerDialog } = useStartTimer(workspaceSlug);
 
   // Draggable position
   const [position, setPosition] = useState<{ x: number; y: number }>(() => {
@@ -187,9 +179,7 @@ export const FloatingTimerWidget: React.FC<Props> = ({ workspaceSlug }) => {
   // Resume a paused timer
   const handleResumeTimer = async (timer: TActiveTimer) => {
     try {
-      await timeTrackingService.startTimer(workspaceSlug, timer.project_id, timer.issue_id);
-      window.dispatchEvent(new CustomEvent("plane_timer_change"));
-      await fetchActiveTimers();
+      await startTimer(timer.project_id, timer.issue_id);
     } catch {
       // ignore
     }
@@ -233,6 +223,7 @@ export const FloatingTimerWidget: React.FC<Props> = ({ workspaceSlug }) => {
 
   return (
     <>
+      {switchTimerDialog}
       <div
         style={{ left: `${position.x}px`, top: `${position.y}px` }}
         className="shadow-2xl fixed z-[9999] transition-shadow select-none"

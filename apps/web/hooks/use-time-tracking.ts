@@ -80,16 +80,6 @@ export function useTimeTracking(workspaceSlug?: string) {
     };
   }, [fetchTimers]);
 
-  const startTimer = useCallback(
-    async (projectId: string, issueId: string) => {
-      if (!workspaceSlug) return;
-      await timeTrackingService.startTimer(workspaceSlug, projectId, issueId);
-      window.dispatchEvent(new CustomEvent("plane_timer_change", { detail: { action: "start", issueId } }));
-      await fetchTimers();
-    },
-    [workspaceSlug, fetchTimers]
-  );
-
   const pauseTimer = useCallback(
     async (projectId: string, issueId: string) => {
       if (!workspaceSlug) return;
@@ -141,7 +131,6 @@ export function useTimeTracking(workspaceSlug?: string) {
     isTimerRunning,
     isTimerPaused,
     getRunningTimer,
-    startTimer,
     pauseTimer,
     stopTimer,
     cancelTimer,
