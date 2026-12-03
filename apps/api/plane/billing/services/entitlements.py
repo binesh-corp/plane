@@ -47,6 +47,8 @@ PAGES_FLAG_CODE = "pages"
 ESTIMATE_TIME_FLAG_CODE = "estimate_time"
 ESTIMATE_COST_FLAG_CODE = "estimate_cost"
 MULTIPLE_ESTIMATES_FLAG_CODE = "multiple_estimates"
+ESTIMATE_SPEND_FLAG_CODE = "estimate_spend"
+ESTIMATE_SPEND_NOT_IN_PLAN_MESSAGE = "ثبت مقدار مصرف‌شده (Spend) در پلن این ورک‌اسپیس فعال نیست."
 MULTIPLE_ESTIMATES_NOT_IN_PLAN_MESSAGE = "داشتن چند سیستم تخمین در یک پروژه در پلن این ورک‌اسپیس فعال نیست."
 ESTIMATE_TYPE_NOT_IN_PLAN_MESSAGE = "این نوع تخمین در پلن این ورک‌اسپیس فعال نیست."
 WORK_ITEM_SECTIONS_FLAG_CODE = "work_item_extra_sections"
@@ -474,6 +476,10 @@ def multiple_estimates_rejection(workspace) -> Optional[Dict[str, Any]]:
         MULTIPLE_ESTIMATES_FLAG_CODE,
         message=MULTIPLE_ESTIMATES_NOT_IN_PLAN_MESSAGE,
     )
+
+
+def estimate_spend_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(workspace, ESTIMATE_SPEND_FLAG_CODE, message=ESTIMATE_SPEND_NOT_IN_PLAN_MESSAGE)
 
 
 def pages_rejection(workspace) -> Optional[Dict[str, Any]]:

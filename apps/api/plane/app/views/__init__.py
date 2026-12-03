@@ -184,7 +184,7 @@ from .external.base import (
     UnsplashEndpoint,
     WorkspaceGPTIntegrationEndpoint,
 )
-from .estimate.values import IssueEstimateValueEndpoint
+from .estimate.values import IssueEstimateValueEndpoint, IssueSpendValueEndpoint
 from .estimate.base import (
     ProjectEstimatePointEndpoint,
     BulkEstimatePointEndpoint,

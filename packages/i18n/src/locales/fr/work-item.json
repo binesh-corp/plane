@@ -236,6 +236,8 @@
       "action_error": "Impossible de mettre à jour le suivi du temps. Veuillez réessayer.",
       "load_error": "Impossible de charger les saisies de temps."
     },
+    "estimate_and_spend": "Estimation et dépense",
+    "spend": "Dépensé",
     "description_load_failed": "Impossible de charger la description.",
     "assignee_count": "{count, plural, one {# acteur} many {# acteurs} other {# acteurs}}",
     "relation": {

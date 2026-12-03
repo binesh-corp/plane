@@ -10,10 +10,21 @@ from plane.app.views import (
     BulkEstimatePointEndpoint,
     EstimatePointEndpoint,
     IssueEstimateValueEndpoint,
+    IssueSpendValueEndpoint,
 )
 
 
 urlpatterns = [
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/spend-values/",
+        IssueSpendValueEndpoint.as_view(),
+        name="issue-spend-values",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/spend-values/<uuid:estimate_id>/",
+        IssueSpendValueEndpoint.as_view(),
+        name="issue-spend-value",
+    ),
     path(
         "workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/estimate-values/",
         IssueEstimateValueEndpoint.as_view(),

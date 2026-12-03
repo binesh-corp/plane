@@ -236,6 +236,8 @@
       "action_error": "Не вдалося оновити облік часу. Спробуйте ще раз.",
       "load_error": "Не вдалося завантажити записи часу."
     },
+    "estimate_and_spend": "Оцінка та витрати",
+    "spend": "Витрачено",
     "description_load_failed": "Не вдалося завантажити опис.",
     "assignee_count": "{count, plural, one {# призначений} few {# призначені} many {# призначених} other {# призначеного}}",
     "relation": {

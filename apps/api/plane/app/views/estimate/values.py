@@ -9,33 +9,40 @@ from rest_framework.response import Response
 # Module imports
 from ..base import BaseAPIView
 from plane.app.permissions import ROLE, allow_permission
-from plane.billing.services.entitlements import multiple_estimates_rejection
-from plane.db.models import Estimate, EstimatePoint, Issue, IssueEstimateValue, Project, ProjectMember
+from plane.billing.services.entitlements import estimate_spend_rejection, multiple_estimates_rejection
+from plane.db.models import Estimate, EstimatePoint, Issue, IssueEstimateValue, IssueSpendValue, Project, ProjectMember
+from plane.utils.estimate_spend import parse_spend
+
+
+def _find_issue(slug, project_id, issue_id):
+    return Issue.objects.filter(pk=issue_id, project_id=project_id, workspace__slug=slug).first()
+
+
+def _hidden_from_guest(request, project_id, issue):
+    """A guest without the "view all" setting only sees the values of work items they created."""
+    project = Project.objects.get(pk=project_id)
+    is_guest = ProjectMember.objects.filter(
+        project_id=project_id, member=request.user, role=ROLE.GUEST.value, is_active=True
+    ).exists()
+    return is_guest and not project.guest_view_all_features and issue.created_by_id != request.user.id
 
 
 class IssueEstimateValueEndpoint(BaseAPIView):
     """Values of one work item in the project's non primary estimates."""
 
-    def _issue(self, slug, project_id, issue_id):
-        return Issue.objects.filter(pk=issue_id, project_id=project_id, workspace__slug=slug).first()
-
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST])
     def get(self, request, slug, project_id, issue_id):
-        issue = self._issue(slug, project_id, issue_id)
+        issue = _find_issue(slug, project_id, issue_id)
         if issue is None:
             return Response({"error": "Work item not found"}, status=status.HTTP_404_NOT_FOUND)
-        project = Project.objects.get(pk=project_id)
-        is_guest = ProjectMember.objects.filter(
-            project_id=project_id, member=request.user, role=ROLE.GUEST.value, is_active=True
-        )
-        if is_guest.exists() and not project.guest_view_all_features and issue.created_by_id != request.user.id:
+        if _hidden_from_guest(request, project_id, issue):
             return Response({"error": "You don't have the required permissions."}, status=status.HTTP_403_FORBIDDEN)
         rows = IssueEstimateValue.objects.filter(issue_id=issue_id).values("estimate_id", "estimate_point_id")
         return Response(list(rows), status=status.HTTP_200_OK)
 
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER])
     def put(self, request, slug, project_id, issue_id, estimate_id):
-        issue = self._issue(slug, project_id, issue_id)
+        issue = _find_issue(slug, project_id, issue_id)
         estimate = Estimate.objects.filter(
             pk=estimate_id, project_id=project_id, workspace__slug=slug, last_used=True
         ).first()
@@ -64,3 +71,45 @@ class IssueEstimateValueEndpoint(BaseAPIView):
             defaults={"estimate_point": point, "project_id": project_id, "workspace_id": project.workspace_id},
         )
         return Response({"estimate_id": estimate_id, "estimate_point_id": point.pk}, status=status.HTTP_200_OK)
+
+
+class IssueSpendValueEndpoint(BaseAPIView):
+    """Actual spend of one work item, per estimate system of the project."""
+
+    @allow_permission([ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST])
+    def get(self, request, slug, project_id, issue_id):
+        issue = _find_issue(slug, project_id, issue_id)
+        if issue is None:
+            return Response({"error": "Work item not found"}, status=status.HTTP_404_NOT_FOUND)
+        if _hidden_from_guest(request, project_id, issue):
+            return Response({"error": "You don't have the required permissions."}, status=status.HTTP_403_FORBIDDEN)
+        rows = IssueSpendValue.objects.filter(issue_id=issue_id).values("estimate_id", "estimate_point_id", "amount")
+        return Response(list(rows), status=status.HTTP_200_OK)
+
+    @allow_permission([ROLE.ADMIN, ROLE.MEMBER])
+    def put(self, request, slug, project_id, issue_id, estimate_id):
+        issue = _find_issue(slug, project_id, issue_id)
+        estimate = Estimate.objects.filter(
+            pk=estimate_id, project_id=project_id, workspace__slug=slug, last_used=True
+        ).first()
+        if issue is None or estimate is None:
+            return Response({"error": "Work item or estimate not found"}, status=status.HTTP_404_NOT_FOUND)
+
+        fields = parse_spend(estimate, request.data)
+        if fields is None:
+            IssueSpendValue.objects.filter(issue_id=issue_id, estimate_id=estimate_id).delete(soft=False)
+            return Response(status=status.HTTP_204_NO_CONTENT)
+
+        project = Project.objects.select_related("workspace").get(pk=project_id)
+        rejection = estimate_spend_rejection(project.workspace)
+        if rejection is not None:
+            return Response(rejection, status=status.HTTP_403_FORBIDDEN)
+        row, _created = IssueSpendValue.objects.update_or_create(
+            issue_id=issue_id,
+            estimate_id=estimate_id,
+            defaults={**fields, "project_id": project_id, "workspace_id": project.workspace_id},
+        )
+        return Response(
+            {"estimate_id": row.estimate_id, "estimate_point_id": row.estimate_point_id, "amount": row.amount},
+            status=status.HTTP_200_OK,
+        )

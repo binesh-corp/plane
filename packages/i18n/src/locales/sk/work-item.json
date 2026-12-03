@@ -236,6 +236,8 @@
       "action_error": "Sledovanie času sa nepodarilo aktualizovať. Skúste to znova.",
       "load_error": "Záznamy času sa nepodarilo načítať."
     },
+    "estimate_and_spend": "Odhad a čerpanie",
+    "spend": "Vyčerpané",
     "description_load_failed": "Popis sa nepodarilo načítať.",
     "assignee_count": "{count, plural, one {# priradený} few {# priradení} many {# priradeného} other {# priradených}}",
     "relation": {

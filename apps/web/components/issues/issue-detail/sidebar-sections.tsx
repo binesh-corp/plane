@@ -61,7 +61,7 @@ const formatAuditDate = (date: string | null | undefined) =>
 
 /**
  * Work item properties shared by the detail page sidebar and the peek overview: grouped into
- * collapsible "Details" and "Project structure" sections, followed by created/updated metadata.
+ * collapsible "Details", "Estimate & Spend" and "Project structure" sections, followed by created/updated metadata.
  */
 export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSections(props: Props) {
   const { workspaceSlug, projectId, issueId, issueOperations, disabled, showUpdatedMeta = false } = props;
@@ -179,20 +179,26 @@ export const IssueDetailSidebarSections = observer(function IssueDetailSidebarSe
               tooltipHeading={t("common.order_by.due_date")}
             />
           </SidebarPropertyListItem>
-
-          {projectId && areEstimateEnabledByProjectId(projectId) && (
-            <IssueEstimateRows
-              workspaceSlug={workspaceSlug}
-              projectId={projectId}
-              issueId={issueId}
-              primaryValue={issue.estimate_point}
-              disabled={disabled}
-              onPrimaryChange={(val) =>
-                issueOperations.update(workspaceSlug, projectId, issueId, { estimate_point: val })
-              }
-            />
-          )}
         </IssueDetailSidebarGroup>
+
+        {projectId && areEstimateEnabledByProjectId(projectId) && (
+          <>
+            <div className="w-full border-t border-subtle" />
+
+            <IssueDetailSidebarGroup label={t("issue.estimate_and_spend")}>
+              <IssueEstimateRows
+                workspaceSlug={workspaceSlug}
+                projectId={projectId}
+                issueId={issueId}
+                primaryValue={issue.estimate_point}
+                disabled={disabled}
+                onPrimaryChange={(val) =>
+                  issueOperations.update(workspaceSlug, projectId, issueId, { estimate_point: val })
+                }
+              />
+            </IssueDetailSidebarGroup>
+          </>
+        )}
 
         {hasProjectStructureProperties && (
           <>

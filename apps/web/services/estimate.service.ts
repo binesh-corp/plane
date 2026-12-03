@@ -13,6 +13,12 @@ import type { IEstimate, IEstimateFormData, IEstimatePoint } from "@plane/types"
 // services
 import { APIService } from "@/services/api.service";
 
+export type TIssueSpendValue = {
+  estimate_id: string;
+  estimate_point_id: string | null;
+  amount: string | null;
+};
+
 export class EstimateService extends APIService {
   constructor() {
     super(API_BASE_URL);
@@ -48,6 +54,26 @@ export class EstimateService extends APIService {
     await this.put(
       `/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/estimate-values/${estimateId}/`,
       { estimate_point_id: estimatePointId }
+    );
+  }
+
+  async fetchIssueSpendValues(workspaceSlug: string, projectId: string, issueId: string): Promise<TIssueSpendValue[]> {
+    const { data } = await this.get(
+      `/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/spend-values/`
+    );
+    return data;
+  }
+
+  async setIssueSpendValue(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    estimateId: string,
+    payload: { estimate_point_id: string | null } | { amount: string }
+  ): Promise<void> {
+    await this.put(
+      `/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/spend-values/${estimateId}/`,
+      payload
     );
   }
 

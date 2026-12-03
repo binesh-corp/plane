@@ -236,6 +236,8 @@
       "action_error": "無法更新時間追蹤，請再試一次。",
       "load_error": "無法載入時間紀錄。"
     },
+    "estimate_and_spend": "估算與支出",
+    "spend": "支出",
     "description_load_failed": "無法載入描述。",
     "assignee_count": "{count, plural, one {# 位指派對象} other {# 位指派對象}}",
     "relation": {

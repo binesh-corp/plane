@@ -236,6 +236,8 @@
       "action_error": "Não foi possível atualizar o controle de tempo. Tente novamente.",
       "load_error": "Não foi possível carregar os registros de tempo."
     },
+    "estimate_and_spend": "Estimativa e gasto",
+    "spend": "Gasto",
     "description_load_failed": "Não foi possível carregar a descrição.",
     "assignee_count": "{count, plural, one {# responsável} many {# responsáveis} other {# responsáveis}}",
     "relation": {

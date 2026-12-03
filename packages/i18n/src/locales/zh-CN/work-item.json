@@ -236,6 +236,8 @@
       "action_error": "无法更新时间跟踪，请重试。",
       "load_error": "无法加载时间记录。"
     },
+    "estimate_and_spend": "估算与支出",
+    "spend": "支出",
     "description_load_failed": "无法加载描述。",
     "assignee_count": "{count, plural, one {# 位负责人} other {# 位负责人}}",
     "relation": {

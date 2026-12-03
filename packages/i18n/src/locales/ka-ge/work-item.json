@@ -236,6 +236,8 @@
       "action_error": "დროის აღრიცხვის განახლება ვერ მოხერხდა. სცადეთ თავიდან.",
       "load_error": "დროის ჩანაწერები ვერ ჩაიტვირთა."
     },
+    "estimate_and_spend": "შეფასება და ხარჯი",
+    "spend": "დახარჯული",
     "description_load_failed": "აღწერის ჩატვირთვა ვერ მოხერხდა.",
     "assignee_count": "{count, plural, one {# მინიჭებული} other {# მინიჭებული}}",
     "relation": {

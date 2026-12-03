@@ -32,6 +32,9 @@ export const useEnabledEstimateSystems = (workspaceSlug: string | undefined) => 
 export const useCanUseMultipleEstimates = (workspaceSlug: string | undefined) =>
   useEstimateFlag(workspaceSlug)("multiple_estimates");
 
+/** Whether work items in the workspace may record actual spend next to their estimates. */
+export const useCanTrackSpend = (workspaceSlug: string | undefined) => useEstimateFlag(workspaceSlug)("estimate_spend");
+
 const useEstimateFlag = (workspaceSlug: string | undefined) => {
   const { data } = useSWR(workspaceSlug ? BILLING_WORKSPACE_FEATURE_FLAGS(workspaceSlug) : null, () =>
     BillingService.workspaceFeatureFlags(workspaceSlug as string)

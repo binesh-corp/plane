@@ -236,6 +236,8 @@
       "action_error": "Nie udało się zaktualizować śledzenia czasu. Spróbuj ponownie.",
       "load_error": "Nie udało się wczytać wpisów czasu."
     },
+    "estimate_and_spend": "Szacunek i zużycie",
+    "spend": "Zużycie",
     "description_load_failed": "Nie udało się wczytać opisu.",
     "assignee_count": "{count, plural, one {# przypisana osoba} few {# przypisane osoby} many {# przypisanych osób} other {# przypisanej osoby}}",
     "relation": {

@@ -46,6 +46,8 @@ export type EstimateSelectProps = {
   tabIndex?: number;
   /** Icon of the trigger and the options. Defaults to the estimate triangle. */
   icon?: ComponentType<{ className?: string }>;
+  /** Shows the icon beside the trigger's value; turn off where space is tight. Defaults to `true`. */
+  showTriggerIcon?: boolean;
 };
 
 /**
@@ -70,6 +72,7 @@ export function EstimateSelect(props: EstimateSelectProps) {
     tooltip,
     tabIndex,
     icon: OptionIcon = EstimateOutline,
+    showTriggerIcon = true,
   } = props;
   // derived values
 
@@ -99,7 +102,7 @@ export function EstimateSelect(props: EstimateSelectProps) {
         variant={variant}
         tabIndex={tabIndex}
         className={className}
-        prependIcon={<OptionIcon />}
+        prependIcon={showTriggerIcon ? <OptionIcon /> : undefined}
         label={(estimates) => estimates[0]?.displayValue ?? placeholder}
         tooltip={tooltip}
       >

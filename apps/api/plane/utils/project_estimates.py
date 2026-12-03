@@ -12,7 +12,7 @@ from rest_framework import serializers
 
 # Module imports
 from plane.billing.services.entitlements import multiple_estimates_rejection
-from plane.db.models import Estimate, Issue, IssueEstimateValue, Project
+from plane.db.models import Estimate, Issue, IssueEstimateValue, IssueSpendValue, Project
 from plane.db.models.estimate import EstimateType
 
 # the first type a project has, in this order, is its primary estimate
@@ -94,6 +94,7 @@ def remove_estimate(estimate):
     project_id = estimate.project_id
     was_primary = Project.objects.filter(pk=project_id, estimate_id=estimate.pk).exists()
     IssueEstimateValue.objects.filter(estimate_id=estimate.pk).delete(soft=False)
+    IssueSpendValue.objects.filter(estimate_id=estimate.pk).delete(soft=False)
     if was_primary:
         set_primary_estimate(project_id, preferred_estimate(project_id, exclude_id=estimate.pk), estimate.pk)
     else:

@@ -27,6 +27,8 @@ type Props = {
   projectId: string | undefined;
   /** Which of the project's estimates to pick from. Defaults to the primary one. */
   estimateId?: string;
+  /** Shows the system's icon beside the value. Defaults to `true`. */
+  showTriggerIcon?: boolean;
   variant: SelectVariant;
   disabled?: boolean;
   placeholder?: string;
@@ -67,6 +69,7 @@ export const EstimateSelect = observer(function EstimateSelect(props: Props) {
     onChange,
     projectId,
     estimateId,
+    showTriggerIcon,
     variant,
     disabled,
     placeholder,
@@ -124,6 +127,7 @@ export const EstimateSelect = observer(function EstimateSelect(props: Props) {
   return (
     <EstimateSelectBlock
       icon={getEstimateIcon(estimate?.type)}
+      showTriggerIcon={showTriggerIcon}
       getValues={getValues}
       value={selected}
       // CE change: a clear emits `null`, not `undefined` — JSON serialization drops `undefined` keys,

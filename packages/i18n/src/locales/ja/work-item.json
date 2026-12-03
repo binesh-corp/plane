@@ -236,6 +236,8 @@
       "action_error": "時間管理を更新できませんでした。もう一度お試しください。",
       "load_error": "時間の記録を読み込めませんでした。"
     },
+    "estimate_and_spend": "見積もりと実績",
+    "spend": "実績",
     "description_load_failed": "説明を読み込めませんでした。",
     "assignee_count": "{count, plural, one {担当者 #人} other {担当者 #人}}",
     "relation": {

@@ -236,6 +236,8 @@
       "action_error": "Zaman takibi güncellenemedi. Lütfen tekrar deneyin.",
       "load_error": "Süre kayıtları yüklenemedi."
     },
+    "estimate_and_spend": "Tahmin ve harcama",
+    "spend": "Harcanan",
     "description_load_failed": "Açıklama yüklenemedi.",
     "assignee_count": "{count, plural, one {# atanan} other {# atanan}}",
     "relation": {

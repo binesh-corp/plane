@@ -236,6 +236,8 @@
       "action_error": "No se pudo actualizar el seguimiento de tiempo. Inténtalo de nuevo.",
       "load_error": "No se pudieron cargar los registros de tiempo."
     },
+    "estimate_and_spend": "Estimación y gasto",
+    "spend": "Gasto",
     "description_load_failed": "No se pudo cargar la descripción.",
     "assignee_count": "{count, plural, one {# asignado} other {# asignados}}",
     "relation": {
