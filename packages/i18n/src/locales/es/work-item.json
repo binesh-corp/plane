@@ -236,6 +236,7 @@
       "action_error": "No se pudo actualizar el seguimiento de tiempo. Inténtalo de nuevo.",
       "load_error": "No se pudieron cargar los registros de tiempo."
     },
+    "estimate_rollup_hint": "Suma de los subelementos de trabajo",
     "estimate_and_spend": "Estimación y gasto",
     "spend": "Gasto",
     "description_load_failed": "No se pudo cargar la descripción.",

@@ -236,6 +236,7 @@
       "action_error": "Monitorizarea timpului nu a putut fi actualizată. Încercați din nou.",
       "load_error": "Înregistrările de timp nu au putut fi încărcate."
     },
+    "estimate_rollup_hint": "Însumat din subelementele de lucru",
     "estimate_and_spend": "Estimare și consum",
     "spend": "Consumat",
     "description_load_failed": "Descrierea nu a putut fi încărcată.",

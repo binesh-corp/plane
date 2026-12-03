@@ -13,6 +13,12 @@ import type { IEstimate, IEstimateFormData, IEstimatePoint } from "@plane/types"
 // services
 import { APIService } from "@/services/api.service";
 
+/** What a work item with sub-work items takes from them, per summed estimate. */
+export type TIssueEstimateRollup = {
+  has_sub_items: boolean;
+  values: { estimate_id: string; estimate: string | null; spend: string | null }[];
+};
+
 export type TIssueSpendValue = {
   estimate_id: string;
   estimate_point_id: string | null;
@@ -55,6 +61,17 @@ export class EstimateService extends APIService {
       `/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/estimate-values/${estimateId}/`,
       { estimate_point_id: estimatePointId }
     );
+  }
+
+  async fetchIssueEstimateRollup(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string
+  ): Promise<TIssueEstimateRollup> {
+    const { data } = await this.get(
+      `/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/estimate-rollup/`
+    );
+    return data;
   }
 
   async fetchIssueSpendValues(workspaceSlug: string, projectId: string, issueId: string): Promise<TIssueSpendValue[]> {

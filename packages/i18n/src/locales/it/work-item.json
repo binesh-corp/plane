@@ -236,6 +236,7 @@
       "action_error": "Impossibile aggiornare il monitoraggio del tempo. Riprova.",
       "load_error": "Impossibile caricare le voci di tempo."
     },
+    "estimate_rollup_hint": "Somma dei sotto-elementi di lavoro",
     "estimate_and_spend": "Stima e spesa",
     "spend": "Speso",
     "description_load_failed": "Impossibile caricare la descrizione.",

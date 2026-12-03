@@ -35,3 +35,11 @@ export const useCanUseMultipleEstimates = (workspaceSlug: string | undefined) =>
 /** Whether work items in the workspace may record actual spend next to their estimates. */
 export const useCanTrackSpend = (workspaceSlug: string | undefined) =>
   useWorkspaceFeatureFlag(workspaceSlug)("estimate_spend");
+
+/** Whether a work item with sub-work items takes points, time and cost from their sum. */
+export const useCanSumEstimates = (workspaceSlug: string | undefined) =>
+  useWorkspaceFeatureFlag(workspaceSlug)("estimate_rollup");
+
+/** Categories cannot be added up, so they stay a choice on every work item. */
+export const isSummedEstimateType = (type: string | undefined) =>
+  type === EEstimateSystem.POINTS || type === EEstimateSystem.TIME || type === EEstimateSystem.COST;

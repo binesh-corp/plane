@@ -31,6 +31,7 @@ import { StateSelect } from "@/components/dropdowns/state/state-select";
 import { ParentIssuesListModal } from "@/components/issues/parent-issues-list-modal";
 import { IssueIdentifier } from "@/components/issues/issue-detail/issue-identifier";
 // hooks
+import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useProject } from "@/hooks/store/use-project";
 import { useProjectState } from "@/hooks/store/use-project-state";
@@ -70,6 +71,9 @@ export const IssueDefaultProperties = observer(function IssueDefaultProperties(p
   // store hooks
   const { t } = useTranslation();
   const { areEstimateEnabledByProjectId } = useProjectEstimates();
+  const {
+    issue: { getIssueById },
+  } = useIssueDetail();
   const { getProjectById } = useProject();
   const { getProjectDefaultStateId } = useProjectState();
   const { isMobile } = usePlatformOS();
@@ -254,6 +258,7 @@ export const IssueDefaultProperties = observer(function IssueDefaultProperties(p
                 handleFormChange();
               }}
               projectId={projectId}
+              subWorkItemCount={id ? getIssueById(id)?.sub_issues_count : undefined}
               variant="pill-md"
               placeholder={t("estimate")}
               tabIndex={getIndex("estimate_point")}

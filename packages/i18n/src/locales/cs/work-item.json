@@ -236,6 +236,7 @@
       "action_error": "Sledování času se nepodařilo aktualizovat. Zkuste to znovu.",
       "load_error": "Záznamy času se nepodařilo načíst."
     },
+    "estimate_rollup_hint": "Součet z dílčích pracovních položek",
     "estimate_and_spend": "Odhad a čerpání",
     "spend": "Čerpáno",
     "description_load_failed": "Popis se nepodařilo načíst.",

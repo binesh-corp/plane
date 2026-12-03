@@ -13,15 +13,28 @@ import { EEstimateSystem } from "@plane/types";
 import { cn, formatEstimateValue } from "@plane/utils";
 // components
 import { EstimateSelect } from "@/components/dropdowns/estimate/estimate-select";
-import { useCanTrackSpend } from "@/components/estimates/create/helper";
+import { isSummedEstimateType, useCanSumEstimates, useCanTrackSpend } from "@/components/estimates/create/helper";
 import { getEstimateIcon } from "@/components/estimates/estimate-icon";
 import { SpendAmountInput } from "@/components/estimates/spend-amount-input";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
+import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // services
 import estimateService from "@/services/estimate.service";
 
 const ROW_GRID = "grid items-center gap-1";
+
+/** A value taken from the sub-work items: shown, never picked. */
+function SummedValue({ value, hint }: { value: string | undefined; hint: string }) {
+  const { t } = useTranslation();
+
+  return (
+    <div className="flex h-8 min-w-0 items-center gap-1 px-2 text-body-xs-regular text-tertiary" title={hint}>
+      <span aria-hidden>Σ</span>
+      <span className="truncate">{value ?? t("common.none")}</span>
+    </div>
+  );
+}
 
 type Props = {
   workspaceSlug: string;
@@ -47,6 +60,22 @@ export const IssueEstimateRows = observer(function IssueEstimateRows(props: Prop
     canTrackSpend && estimateIds.length > 0 ? `ISSUE_SPEND_VALUES_${issueId}` : null,
     () => estimateService.fetchIssueSpendValues(workspaceSlug, projectId, issueId)
   );
+
+  // a work item with sub-work items shows their sum instead of values of its own
+  const {
+    issue: { getIssueById },
+    subIssues: { subIssuesByIssueId },
+  } = useIssueDetail();
+  const canSum = useCanSumEstimates(workspaceSlug);
+  const subCount = getIssueById(issueId)?.sub_issues_count ?? 0;
+  // the sum is read again when a sub-work item listed here changes
+  const subSignature = (subIssuesByIssueId(issueId) ?? []).map((id) => getIssueById(id)?.estimate_point).join();
+  const { data: rollup } = useSWR(
+    canSum && estimateIds.length > 0 ? `ISSUE_ESTIMATE_ROLLUP_${issueId}_${subCount}_${subSignature}` : null,
+    () => estimateService.fetchIssueEstimateRollup(workspaceSlug, projectId, issueId),
+    { keepPreviousData: false }
+  );
+  const hasSubItems = rollup ? rollup.has_sub_items : canSum && subCount > 0;
 
   const showError = () =>
     setToast({
@@ -99,6 +128,10 @@ export const IssueEstimateRows = observer(function IssueEstimateRows(props: Prop
         const label = hasSeveral && type ? t(`project_settings.estimates.systems.${type}.label`) : t("common.estimate");
 
         const EstimateIcon = getEstimateIcon(type);
+        const isSummed = hasSubItems && isSummedEstimateType(type);
+        const sums = rollup?.values.find((row) => row.estimate_id === estimateId);
+        const sumText = (value: string | null | undefined) =>
+          value == null ? undefined : formatEstimateValue(value, estimate);
 
         return (
           <div key={estimateId} className={cn(ROW_GRID, columns, "min-h-8")}>
@@ -109,29 +142,35 @@ export const IssueEstimateRows = observer(function IssueEstimateRows(props: Prop
               </span>
             </div>
             <div className="min-w-0">
-              <EstimateSelect
-                estimateId={estimateId}
-                showTriggerIcon={false}
-                value={
-                  isPrimary
-                    ? (primaryValue ?? undefined)
-                    : values?.find((row) => row.estimate_id === estimateId)?.estimate_point_id
-                }
-                onChange={(pointId: string | null) => {
-                  if (isPrimary) onPrimaryChange(pointId);
-                  else void handleChange(estimateId, pointId);
-                }}
-                projectId={projectId}
-                disabled={disabled}
-                variant="select-ghost-md"
-                className="h-8"
-                placeholder={t("common.none")}
-                tooltip={{ heading: label }}
-              />
+              {isSummed ? (
+                <SummedValue value={sumText(sums?.estimate)} hint={t("issue.estimate_rollup_hint")} />
+              ) : (
+                <EstimateSelect
+                  estimateId={estimateId}
+                  showTriggerIcon={false}
+                  value={
+                    isPrimary
+                      ? (primaryValue ?? undefined)
+                      : values?.find((row) => row.estimate_id === estimateId)?.estimate_point_id
+                  }
+                  onChange={(pointId: string | null) => {
+                    if (isPrimary) onPrimaryChange(pointId);
+                    else void handleChange(estimateId, pointId);
+                  }}
+                  projectId={projectId}
+                  disabled={disabled}
+                  variant="select-ghost-md"
+                  className="h-8"
+                  placeholder={t("common.none")}
+                  tooltip={{ heading: label }}
+                />
+              )}
             </div>
             {canTrackSpend && (
               <div className="flex min-w-0 items-center">
-                {type === EEstimateSystem.TIME || type === EEstimateSystem.COST ? (
+                {isSummed ? (
+                  <SummedValue value={sumText(sums?.spend)} hint={t("issue.estimate_rollup_hint")} />
+                ) : type === EEstimateSystem.TIME || type === EEstimateSystem.COST ? (
                   <SpendAmountInput
                     // the field keeps its own draft, so a new stored value remounts it
                     key={`${estimateId}-${spend?.amount ?? ""}`}
@@ -162,6 +201,9 @@ export const IssueEstimateRows = observer(function IssueEstimateRows(props: Prop
           </div>
         );
       })}
+      {hasSubItems && estimateIds.some((id) => isSummedEstimateType(estimateById(id)?.type)) && (
+        <p className="text-caption-sm-regular text-placeholder">Σ {t("issue.estimate_rollup_hint")}</p>
+      )}
     </>
   );
 });

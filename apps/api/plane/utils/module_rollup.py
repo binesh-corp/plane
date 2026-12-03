@@ -12,7 +12,8 @@ The stored tree is walked as it is: hidden and archived modules still count.
 from django.db import connection
 
 # Module imports
-from plane.db.models import Issue, Module, ModuleIssue
+from plane.db.models import Issue, Module, ModuleIssue, Project
+from plane.utils.estimate_rollup import parents_among
 
 STATE_GROUPS = ("backlog", "unstarted", "started", "completed", "cancelled")
 
@@ -90,6 +91,10 @@ def rollups(project_id, module_ids) -> dict:
         )
     }
 
+    # a parent's points are the sum of its sub-work items, which are in the scope themselves
+    project = Project.objects.select_related("workspace").filter(pk=project_id).first()
+    parents = parents_among(project.workspace if project else None, every_issue)
+
     result = {}
     for module_id, issue_ids in scope.items():
         row = {"total_issues": 0, "total_estimate_points": 0.0}
@@ -98,7 +103,7 @@ def rollups(project_id, module_ids) -> dict:
             row[f"{group}_estimate_points"] = 0.0
         for issue_id in issue_ids:
             group, point = facts[issue_id]
-            value = _number(point)
+            value = 0.0 if issue_id in parents else _number(point)
             row["total_issues"] += 1
             row["total_estimate_points"] += value
             if group in STATE_GROUPS:

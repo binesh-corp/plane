@@ -236,6 +236,7 @@
       "action_error": "Nie udało się zaktualizować śledzenia czasu. Spróbuj ponownie.",
       "load_error": "Nie udało się wczytać wpisów czasu."
     },
+    "estimate_rollup_hint": "Suma z podrzędnych elementów pracy",
     "estimate_and_spend": "Szacunek i zużycie",
     "spend": "Zużycie",
     "description_load_failed": "Nie udało się wczytać opisu.",

@@ -29,6 +29,7 @@ export const SpreadsheetEstimateColumn = observer(function SpreadsheetEstimateCo
         }
         placeholder="Estimate"
         projectId={issue.project_id ?? undefined}
+        subWorkItemCount={issue.sub_issues_count}
         disabled={disabled}
         onClose={onClose}
         // `.clickable` is what the table's keyboard navigation clicks on Enter / Space in a focused cell.

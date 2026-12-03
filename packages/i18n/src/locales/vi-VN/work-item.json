@@ -236,6 +236,7 @@
       "action_error": "Không thể cập nhật theo dõi thời gian. Vui lòng thử lại.",
       "load_error": "Không thể tải bản ghi thời gian."
     },
+    "estimate_rollup_hint": "Tổng từ các mục công việc con",
     "estimate_and_spend": "Ước tính và chi tiêu",
     "spend": "Đã dùng",
     "description_load_failed": "Không thể tải mô tả.",

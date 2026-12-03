@@ -11,6 +11,7 @@ from ..base import BaseAPIView
 from plane.app.permissions import ROLE, allow_permission
 from plane.billing.services.entitlements import estimate_spend_rejection, multiple_estimates_rejection
 from plane.db.models import Estimate, EstimatePoint, Issue, IssueEstimateValue, IssueSpendValue, Project, ProjectMember
+from plane.utils.estimate_rollup import issue_rollup, summed_value_rejection
 from plane.utils.estimate_spend import parse_spend
 
 
@@ -59,6 +60,9 @@ class IssueEstimateValueEndpoint(BaseAPIView):
             IssueEstimateValue.objects.filter(issue_id=issue_id, estimate_id=estimate_id).delete(soft=False)
             return Response(status=status.HTTP_204_NO_CONTENT)
 
+        summed = summed_value_rejection(issue, estimate)
+        if summed is not None:
+            return Response(summed, status=status.HTTP_400_BAD_REQUEST)
         rejection = multiple_estimates_rejection(project.workspace)
         if rejection is not None:
             return Response(rejection, status=status.HTTP_403_FORBIDDEN)
@@ -100,6 +104,9 @@ class IssueSpendValueEndpoint(BaseAPIView):
             IssueSpendValue.objects.filter(issue_id=issue_id, estimate_id=estimate_id).delete(soft=False)
             return Response(status=status.HTTP_204_NO_CONTENT)
 
+        summed = summed_value_rejection(issue, estimate)
+        if summed is not None:
+            return Response(summed, status=status.HTTP_400_BAD_REQUEST)
         project = Project.objects.select_related("workspace").get(pk=project_id)
         rejection = estimate_spend_rejection(project.workspace)
         if rejection is not None:
@@ -113,3 +120,16 @@ class IssueSpendValueEndpoint(BaseAPIView):
             {"estimate_id": row.estimate_id, "estimate_point_id": row.estimate_point_id, "amount": row.amount},
             status=status.HTTP_200_OK,
         )
+
+
+class IssueEstimateRollupEndpoint(BaseAPIView):
+    """Points, time and cost a work item takes from its sub-work items."""
+
+    @allow_permission([ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST])
+    def get(self, request, slug, project_id, issue_id):
+        issue = _find_issue(slug, project_id, issue_id)
+        if issue is None:
+            return Response({"error": "Work item not found"}, status=status.HTTP_404_NOT_FOUND)
+        if _hidden_from_guest(request, project_id, issue):
+            return Response({"error": "You don't have the required permissions."}, status=status.HTTP_403_FORBIDDEN)
+        return Response(issue_rollup(issue), status=status.HTTP_200_OK)

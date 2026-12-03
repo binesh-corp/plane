@@ -27,6 +27,7 @@ from plane.db.models import (
     User,
     EstimatePoint,
 )
+from plane.utils.estimate_rollup import summed_value_rejection
 from plane.utils.content_validator import (
     validate_html_content,
     validate_binary_data,
@@ -186,6 +187,13 @@ class IssueSerializer(BaseSerializer):
             ).exists()
         ):
             raise serializers.ValidationError("Estimate point is not valid please pass a valid estimate_point_id")
+
+        # points, time and cost of a work item with sub-work items come from their sum
+        point = data.get("estimate_point")
+        if point and self.instance and point.pk != self.instance.estimate_point_id:
+            summed = summed_value_rejection(self.instance, point.estimate)
+            if summed is not None:
+                raise serializers.ValidationError(summed)
 
         return data
 

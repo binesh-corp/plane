@@ -236,6 +236,7 @@
       "action_error": "Pelacakan waktu tidak dapat diperbarui. Silakan coba lagi.",
       "load_error": "Entri waktu tidak dapat dimuat."
     },
+    "estimate_rollup_hint": "Dijumlahkan dari sub-item pekerjaan",
     "estimate_and_spend": "Estimasi & pemakaian",
     "spend": "Terpakai",
     "description_load_failed": "Tidak dapat memuat deskripsi.",

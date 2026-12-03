@@ -236,6 +236,7 @@
       "action_error": "无法更新时间跟踪，请重试。",
       "load_error": "无法加载时间记录。"
     },
+    "estimate_rollup_hint": "由子工作项汇总",
     "estimate_and_spend": "估算与支出",
     "spend": "支出",
     "description_load_failed": "无法加载描述。",

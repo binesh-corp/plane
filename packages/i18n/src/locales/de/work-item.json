@@ -236,6 +236,7 @@
       "action_error": "Die Zeiterfassung konnte nicht aktualisiert werden. Bitte versuche es erneut.",
       "load_error": "Zeiteinträge konnten nicht geladen werden."
     },
+    "estimate_rollup_hint": "Summe der untergeordneten Arbeitselemente",
     "estimate_and_spend": "Schätzung & Aufwand",
     "spend": "Aufwand",
     "description_load_failed": "Die Beschreibung konnte nicht geladen werden.",

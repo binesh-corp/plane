@@ -49,6 +49,7 @@ ESTIMATE_COST_FLAG_CODE = "estimate_cost"
 MULTIPLE_ESTIMATES_FLAG_CODE = "multiple_estimates"
 ESTIMATE_SPEND_FLAG_CODE = "estimate_spend"
 MODULE_HIERARCHY_FLAG_CODE = "module_hierarchy"
+ESTIMATE_ROLLUP_FLAG_CODE = "estimate_rollup"
 MODULE_HIERARCHY_NOT_IN_PLAN_MESSAGE = "ساختار درختی ماژول‌ها (اپیک/استوری/فیچر) در پلن این ورک‌اسپیس فعال نیست."
 ESTIMATE_SPEND_NOT_IN_PLAN_MESSAGE = "ثبت مقدار مصرف‌شده (Spend) در پلن این ورک‌اسپیس فعال نیست."
 MULTIPLE_ESTIMATES_NOT_IN_PLAN_MESSAGE = "داشتن چند سیستم تخمین در یک پروژه در پلن این ورک‌اسپیس فعال نیست."
@@ -486,6 +487,11 @@ def estimate_spend_rejection(workspace) -> Optional[Dict[str, Any]]:
 
 def module_hierarchy_rejection(workspace) -> Optional[Dict[str, Any]]:
     return feature_gate_rejection(workspace, MODULE_HIERARCHY_FLAG_CODE, message=MODULE_HIERARCHY_NOT_IN_PLAN_MESSAGE)
+
+
+def estimate_rollup_enabled(workspace) -> bool:
+    """Whether parents take points, time and cost from their sub-work items."""
+    return feature_gate_rejection(workspace, ESTIMATE_ROLLUP_FLAG_CODE) is None
 
 
 def pages_rejection(workspace) -> Optional[Dict[str, Any]]:

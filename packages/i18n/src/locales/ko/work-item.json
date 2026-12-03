@@ -236,6 +236,7 @@
       "action_error": "시간 추적을 업데이트할 수 없습니다. 다시 시도해 주세요.",
       "load_error": "시간 기록을 불러올 수 없습니다."
     },
+    "estimate_rollup_hint": "하위 작업 항목의 합계",
     "estimate_and_spend": "추정 및 지출",
     "spend": "지출",
     "description_load_failed": "설명을 불러올 수 없습니다.",

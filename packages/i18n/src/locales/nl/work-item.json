@@ -236,6 +236,7 @@
       "action_error": "Tijdregistratie kon niet worden bijgewerkt. Probeer het opnieuw.",
       "load_error": "Tijdregistraties konden niet worden geladen."
     },
+    "estimate_rollup_hint": "Opgeteld uit subwerkitems",
     "estimate_and_spend": "Schatting en besteding",
     "spend": "Besteed",
     "description_load_failed": "Kan de omschrijving niet laden.",

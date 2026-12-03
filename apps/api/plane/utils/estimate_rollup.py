@@ -1,0 +1,121 @@
+# Copyright (c) 2023-present Plane Software, Inc. and contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+# See the LICENSE file for details.
+
+"""A work item with sub-work items has no points, time or cost of its own: it shows their sum.
+
+Only the leaves below it count. Categories cannot be added up, so they stay a choice on every item.
+"""
+
+# Python imports
+from decimal import Decimal, InvalidOperation
+
+# Module imports
+from plane.billing.services.entitlements import estimate_rollup_enabled
+from plane.db.models import Estimate, Issue, IssueEstimateValue, IssueSpendValue
+from plane.db.models.estimate import EstimateType
+
+SUMMED_TYPES = (EstimateType.POINTS, EstimateType.TIME, EstimateType.COST)
+SUMMED_VALUE_MESSAGE = "A work item with sub-work items takes this value from their sum"
+
+
+def has_sub_items(issue_id) -> bool:
+    return Issue.issue_objects.filter(parent_id=issue_id).exists()
+
+
+def parents_among(workspace, issue_ids) -> set:
+    """Those of the work items whose own values no longer count."""
+    if not issue_ids or not estimate_rollup_enabled(workspace):
+        return set()
+    return set(Issue.issue_objects.filter(parent_id__in=issue_ids).values_list("parent_id", flat=True))
+
+
+def summed_value_rejection(issue, estimate):
+    """Error body when this work item may not be given a value in this estimate, else None."""
+    if estimate.type not in SUMMED_TYPES or not has_sub_items(issue.pk):
+        return None
+    if not estimate_rollup_enabled(issue.workspace):
+        return None
+    return {"error": SUMMED_VALUE_MESSAGE}
+
+
+def clear_own_values(issue_id) -> None:
+    """Drop the points, time and cost (estimate and spend) of a work item that has sub-work items."""
+    issue = Issue.objects.filter(pk=issue_id).select_related("workspace", "estimate_point__estimate").first()
+    if issue is None or not has_sub_items(issue_id) or not estimate_rollup_enabled(issue.workspace):
+        return
+    if issue.estimate_point is not None and issue.estimate_point.estimate.type in SUMMED_TYPES:
+        # an update, so that clearing does not run the save hooks of the parent
+        Issue.objects.filter(pk=issue_id).update(estimate_point=None)
+    for model in (IssueEstimateValue, IssueSpendValue):
+        model.objects.filter(issue_id=issue_id, estimate__type__in=SUMMED_TYPES).delete(soft=False)
+
+
+def _leaf_ids(issue) -> list:
+    seen = {issue.pk}
+    level = [issue.pk]
+    leaves = []
+    while level:
+        rows = Issue.issue_objects.filter(project_id=issue.project_id, parent_id__in=level).values_list(
+            "id", "parent_id"
+        )
+        children = [(child, parent) for child, parent in rows if child not in seen]
+        with_children = {parent for _, parent in children}
+        leaves.extend(pk for pk in level if pk not in with_children and pk != issue.pk)
+        level = [child for child, _ in children]
+        seen.update(level)
+    return leaves
+
+
+def _total(values):
+    """The sum as plain text, or None when nothing below carries a number."""
+    total = None
+    for value in values:
+        try:
+            number = Decimal(str(value))
+        except InvalidOperation:
+            continue
+        if number.is_finite():
+            total = number if total is None else total + number
+    return None if total is None else format(total.normalize(), "f")
+
+
+def issue_rollup(issue) -> dict:
+    """Whether the work item takes its values from below, and the sums per estimate."""
+    if not has_sub_items(issue.pk) or not estimate_rollup_enabled(issue.workspace):
+        return {"has_sub_items": False, "values": []}
+    leaves = _leaf_ids(issue)
+    estimates = list(
+        Estimate.objects.filter(project_id=issue.project_id, last_used=True, type__in=SUMMED_TYPES).values_list(
+            "id", flat=True
+        )
+    )
+
+    # the primary estimate lives on the work item, the others beside it; one value per item either way
+    estimated = {}
+    for issue_id, estimate_id, value in Issue.issue_objects.filter(
+        pk__in=leaves, estimate_point__estimate_id__in=estimates
+    ).values_list("id", "estimate_point__estimate_id", "estimate_point__value"):
+        estimated[(estimate_id, issue_id)] = value
+    for issue_id, estimate_id, value in IssueEstimateValue.objects.filter(
+        issue_id__in=leaves, estimate_id__in=estimates
+    ).values_list("issue_id", "estimate_id", "estimate_point__value"):
+        estimated.setdefault((estimate_id, issue_id), value)
+
+    spent = {}
+    for estimate_id, amount, value in IssueSpendValue.objects.filter(
+        issue_id__in=leaves, estimate_id__in=estimates
+    ).values_list("estimate_id", "amount", "estimate_point__value"):
+        spent.setdefault(estimate_id, []).append(amount if amount is not None else value)
+
+    return {
+        "has_sub_items": True,
+        "values": [
+            {
+                "estimate_id": estimate_id,
+                "estimate": _total(value for (owner, _), value in estimated.items() if owner == estimate_id),
+                "spend": _total(spent.get(estimate_id, [])),
+            }
+            for estimate_id in estimates
+        ],
+    }

@@ -13,6 +13,7 @@ import { EstimateSelect as EstimateSelectBlock } from "@plane/blocks/property-se
 import type { SelectTooltip, SelectTooltipOverride, SelectVariant } from "@plane/blocks/select";
 import { useTranslation } from "@plane/i18n";
 import { formatEstimateValue } from "@plane/utils";
+import { isSummedEstimateType, useCanSumEstimates } from "@/components/estimates/create/helper";
 import { getEstimateIcon } from "@/components/estimates/estimate-icon";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
@@ -27,6 +28,8 @@ type Props = {
   projectId: string | undefined;
   /** Which of the project's estimates to pick from. Defaults to the primary one. */
   estimateId?: string;
+  /** Sub-work items of the item being edited; with any, a summed estimate cannot be picked here. */
+  subWorkItemCount?: number;
   /** Shows the system's icon beside the value. Defaults to `true`. */
   showTriggerIcon?: boolean;
   variant: SelectVariant;
@@ -69,6 +72,7 @@ export const EstimateSelect = observer(function EstimateSelect(props: Props) {
     onChange,
     projectId,
     estimateId,
+    subWorkItemCount,
     showTriggerIcon,
     variant,
     disabled,
@@ -96,6 +100,11 @@ export const EstimateSelect = observer(function EstimateSelect(props: Props) {
 
   const currentActiveEstimateId = estimateId ?? (projectId ? currentActiveEstimateIdByProjectId(projectId) : undefined);
   const estimate = useEstimate(currentActiveEstimateId);
+  const canSum = useCanSumEstimates(workspaceSlug?.toString());
+  const isSummed =
+    !!subWorkItemCount &&
+    canSum &&
+    isSummedEstimateType(currentActiveEstimateId ? getEstimateById(currentActiveEstimateId)?.type : undefined);
 
   // Resolves the project's active estimate, fetching it first if it isn't loaded yet.
   const resolveActiveEstimate = useCallback(async (): Promise<IEstimate | undefined> => {
@@ -121,7 +130,8 @@ export const EstimateSelect = observer(function EstimateSelect(props: Props) {
     [projectId, areEstimateEnabledByProjectId, resolveActiveEstimate]
   );
 
-  const displayValue = value ? getEstimatePointDisplayValue(estimate, value) : undefined;
+  // the item's own value no longer counts, so none is shown
+  const displayValue = value && !isSummed ? getEstimatePointDisplayValue(estimate, value) : undefined;
   const selected: EstimateOption | null = value && displayValue !== undefined ? { id: value, displayValue } : null;
 
   return (
@@ -134,12 +144,12 @@ export const EstimateSelect = observer(function EstimateSelect(props: Props) {
       // so the server would otherwise keep the old estimate.
       onChange={(id) => onChange(id || null)}
       variant={variant}
-      disabled={disabled}
-      placeholder={placeholder}
+      disabled={disabled || isSummed}
+      placeholder={isSummed ? "Σ" : placeholder}
       onClose={onClose}
       className={className}
       clearLabel={t("project_settings.estimates.no_estimate")}
-      tooltip={resolvedTooltip}
+      tooltip={isSummed ? { heading: t("issue.estimate_rollup_hint") } : resolvedTooltip}
       tabIndex={tabIndex}
     />
   );
