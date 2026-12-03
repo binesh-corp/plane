@@ -24,6 +24,7 @@ export * from "./loader";
 export * from "./math";
 export * from "./measure-text";
 export * from "./module";
+export * from "./module-tree";
 export * from "./notification";
 export * from "./page";
 export * from "./permission";

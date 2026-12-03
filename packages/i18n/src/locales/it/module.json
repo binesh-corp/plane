@@ -9,6 +9,28 @@
         "points_done": "{completed} di {scope, plural, one {# punto} many {# di punti} other {# punti}} completati",
         "empty": "Aggiunga elementi di lavoro al modulo per monitorare l’avanzamento."
       }
+    },
+    "hierarchy": {
+      "level": "Livello",
+      "parent": "Modulo principale",
+      "no_parent": "Nessun principale",
+      "add_child": "Aggiungi modulo secondario",
+      "hidden": "Livello nascosto",
+      "hidden_banner": "Il livello di questo modulo è disattivato nel progetto. I suoi dati vengono conservati.",
+      "levels": {
+        "epic": "Epic",
+        "story": "Storia",
+        "feature": "Funzionalità"
+      },
+      "inherited": "Ereditato dall’elemento principale: {modules}",
+      "sub_modules": "Sottomoduli",
+      "show_descendants": "Mostra sottoelementi",
+      "tree": {
+        "title": "Albero",
+        "load_failed": "Impossibile caricare gli elementi di lavoro.",
+        "more_items": "Altri elementi di lavoro sono nella pagina del modulo.",
+        "hidden_modules": "Moduli nascosti"
+      }
     }
   }
 }

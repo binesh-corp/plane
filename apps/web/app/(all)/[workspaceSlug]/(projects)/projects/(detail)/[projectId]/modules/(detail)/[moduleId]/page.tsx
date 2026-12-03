@@ -8,11 +8,13 @@ import { observer } from "mobx-react";
 import useSWR from "swr";
 // plane imports
 import { EmptyStateDetailed } from "@plane/blocks/empty-state";
+import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 // components
 import { PageHead } from "@/components/core/page-title";
 import { ModuleLayoutRoot } from "@/components/issues/issue-layouts/roots/module-layout-root";
 import { ModuleAnalyticsSidebar } from "@/components/modules";
+import { ModuleHierarchyBar } from "@/components/modules/hierarchy-bar";
 // hooks
 import { useModule } from "@/hooks/store/use-module";
 import { useProject } from "@/hooks/store/use-project";
@@ -25,12 +27,13 @@ function ModuleIssuesPage({ params }: Route.ComponentProps) {
   const router = useAppRouter();
   const { workspaceSlug, projectId, moduleId } = params;
   // store hooks
-  const { fetchModuleDetails, getModuleById } = useModule();
+  const { fetchModuleDetails, getModuleById, isModuleHidden } = useModule();
+  const { t } = useTranslation();
   const { getProjectById } = useProject();
   // const { issuesFilter } = useIssues(EIssuesStoreType.MODULE);
   // local storage
   const { setValue, storedValue } = useLocalStorage("module_sidebar_collapsed", "false");
-  const isSidebarCollapsed = storedValue ? (storedValue === "true" ? true : false) : false;
+  const isSidebarCollapsed = storedValue === "true";
   // fetching module details
   const { error } = useSWR(`CURRENT_MODULE_DETAILS_${moduleId}`, () =>
     fetchModuleDetails(workspaceSlug, projectId, moduleId)
@@ -65,8 +68,19 @@ function ModuleIssuesPage({ params }: Route.ComponentProps) {
         />
       ) : (
         <div className="flex h-full w-full">
-          <div className="h-full w-full overflow-hidden">
-            <ModuleLayoutRoot />
+          <div className="flex h-full w-full flex-col overflow-hidden">
+            {isModuleHidden(moduleId) && (
+              <div
+                role="status"
+                className="border-b border-subtle bg-surface-2 px-4 py-2 text-body-xs-regular text-secondary"
+              >
+                {t("module.hierarchy.hidden_banner")}
+              </div>
+            )}
+            <ModuleHierarchyBar workspaceSlug={workspaceSlug} projectId={projectId} moduleId={moduleId} />
+            <div className="min-h-0 flex-1 overflow-hidden">
+              <ModuleLayoutRoot />
+            </div>
           </div>
           {!isSidebarCollapsed && (
             <div

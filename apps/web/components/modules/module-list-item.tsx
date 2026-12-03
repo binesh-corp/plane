@@ -39,11 +39,11 @@ export const ModuleListItem = observer(function ModuleListItem(props: Props) {
   const searchParams = useSearchParams();
   const pathname = usePathname();
   // store hooks
-  const { getModuleById } = useModule();
+  const { getModuleWithProgress } = useModule();
   const { isMobile } = usePlatformOS();
 
   // derived values
-  const moduleDetails = getModuleById(moduleId);
+  const moduleDetails = getModuleWithProgress(moduleId);
 
   if (!moduleDetails) return null;
 

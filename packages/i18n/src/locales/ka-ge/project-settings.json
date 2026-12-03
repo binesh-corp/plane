@@ -360,7 +360,19 @@
         "short_title": "Modules",
         "description": "Organize work into sub-projects with dedicated leads and assignees.",
         "toggle_title": "Enable modules",
-        "toggle_description": "Project members will be able to create and edit modules."
+        "toggle_description": "Project members will be able to create and edit modules.",
+        "hierarchy": {
+          "title": "იერარქიის დონეები",
+          "description": "აირჩიეთ, რომელ დონეებს იყენებს პროექტი. სამუშაო ელემენტები ნებისმიერ ჩართულ დონეს შეიძლება მიებას.",
+          "work_item": "სამუშაო ელემენტი",
+          "sub_work_item": "ქვე-სამუშაო ელემენტი",
+          "last_level": "მინიმუმ ერთი დონე ჩართული უნდა დარჩეს.",
+          "not_in_plan": "მოდულების იერარქია თქვენი სამუშაო სივრცის გეგმაში არ შედის.",
+          "disable_title": "გამოირთოს {level}?",
+          "disable_body": "ამ დონის დასამალი მოდულები: {modules, plural, one {# მოდული} other {# მოდული}}. მიბმული რჩება: {children, plural, one {# შვილობილი მოდული} other {# შვილობილი მოდული}} და {items, plural, one {# სამუშაო ელემენტი} other {# სამუშაო ელემენტი}}. არაფერი იშლება; დონის ხელახლა ჩართვა ყველაფერს აღადგენს.",
+          "disable_confirm": "გამორთვა",
+          "update_failed": "დონის განახლება ვერ მოხერხდა."
+        }
       },
       "views": {
         "title": "Views",

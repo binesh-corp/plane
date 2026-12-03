@@ -60,8 +60,18 @@ from plane.db.models import (
     ModuleUserProperties,
     Project,
     UserRecentVisit,
+    Workspace,
 )
+from plane.billing.services.entitlements import module_hierarchy_rejection
 from plane.utils.analytics_plot import burndown_plot
+from plane.utils.module_hierarchy import level_summary, module_tree_lock, move_children_up, save_in_tree
+from plane.utils.module_rollup import (
+    effective_modules,
+    project_rollups,
+    rollups,
+    scope_issue_ids,
+    wants_descendants,
+)
 from plane.utils.timezone_converter import user_timezone_converter
 from plane.bgtasks.webhook_task import model_activity
 from .. import BaseAPIView, BaseViewSet
@@ -298,8 +308,7 @@ class ModuleViewSet(BaseViewSet):
         serializer = ModuleWriteSerializer(data=request.data, context={"project": project})
 
         if serializer.is_valid():
-            serializer.save()
-
+            save_in_tree(serializer, project_id)
             module = (
                 self.get_queryset()
                 .filter(pk=serializer.data["id"])
@@ -322,6 +331,8 @@ class ModuleViewSet(BaseViewSet):
                     "external_source",
                     "external_id",
                     "logo_props",
+                    "level",
+                    "parent_id",
                     # computed fields
                     "is_favorite",
                     "cancelled_issues",
@@ -376,6 +387,8 @@ class ModuleViewSet(BaseViewSet):
                 "external_source",
                 "external_id",
                 "logo_props",
+                "level",
+                "parent_id",
                 # computed fields
                 "completed_estimate_points",
                 "total_estimate_points",
@@ -395,6 +408,12 @@ class ModuleViewSet(BaseViewSet):
 
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER])
     def retrieve(self, request, slug, project_id, pk):
+        include_descendants = wants_descendants(request)
+        if include_descendants:
+            rejection = module_hierarchy_rejection(Workspace.objects.get(slug=slug))
+            if rejection is not None:
+                return Response(rejection, status=status.HTTP_403_FORBIDDEN)
+
         queryset = (
             self.get_queryset()
             .filter(archived_at__isnull=True)
@@ -425,15 +444,24 @@ class ModuleViewSet(BaseViewSet):
         data = ModuleDetailSerializer(queryset.first()).data
         modules = queryset.first()
 
+        # the charts read the same scope as the rolled-up numbers; the module's own fields stay direct
+        scope_ids = None
+        total_issues = modules.total_issues
+        scope_filter = {"issue_module__module_id": pk, "issue_module__deleted_at__isnull": True}
+        if include_descendants:
+            scope_ids = scope_issue_ids(project_id, modules.pk)
+            total_issues = len(scope_ids)
+            scope_filter = {"pk__in": scope_ids}
+            data["rollup"] = rollups(project_id, [modules.pk])[str(modules.pk)]
+
         data["estimate_distribution"] = {}
 
         if estimate_type:
             assignee_distribution = (
                 Issue.issue_objects.filter(
-                    issue_module__module_id=pk,
-                    issue_module__deleted_at__isnull=True,
                     workspace__slug=slug,
                     project_id=project_id,
+                    **scope_filter,
                 )
                 .annotate(first_name=F("assignees__first_name"))
                 .annotate(last_name=F("assignees__last_name"))
@@ -492,10 +520,9 @@ class ModuleViewSet(BaseViewSet):
 
             label_distribution = (
                 Issue.issue_objects.filter(
-                    issue_module__module_id=pk,
-                    issue_module__deleted_at__isnull=True,
                     workspace__slug=slug,
                     project_id=project_id,
+                    **scope_filter,
                 )
                 .annotate(label_name=F("labels__name"))
                 .annotate(color=F("labels__color"))
@@ -534,14 +561,14 @@ class ModuleViewSet(BaseViewSet):
                     project_id=project_id,
                     plot_type="points",
                     module_id=pk,
+                    module_issue_ids=scope_ids,
                 )
 
         assignee_distribution = (
             Issue.issue_objects.filter(
-                issue_module__module_id=pk,
-                issue_module__deleted_at__isnull=True,
                 workspace__slug=slug,
                 project_id=project_id,
+                **scope_filter,
             )
             .annotate(first_name=F("assignees__first_name"))
             .annotate(last_name=F("assignees__last_name"))
@@ -591,10 +618,9 @@ class ModuleViewSet(BaseViewSet):
 
         label_distribution = (
             Issue.issue_objects.filter(
-                issue_module__module_id=pk,
-                issue_module__deleted_at__isnull=True,
                 workspace__slug=slug,
                 project_id=project_id,
+                **scope_filter,
             )
             .annotate(label_name=F("labels__name"))
             .annotate(color=F("labels__color"))
@@ -630,13 +656,14 @@ class ModuleViewSet(BaseViewSet):
             "completion_chart": {},
         }
 
-        if modules and modules.start_date and modules.target_date and modules.total_issues > 0:
+        if modules and modules.start_date and modules.target_date and total_issues > 0:
             data["distribution"]["completion_chart"] = burndown_plot(
                 queryset=modules,
                 slug=slug,
                 project_id=project_id,
                 plot_type="issues",
                 module_id=pk,
+                module_issue_ids=scope_ids,
             )
 
         recent_visited_task.delay(
@@ -670,7 +697,7 @@ class ModuleViewSet(BaseViewSet):
         serializer = ModuleWriteSerializer(current_module, data=request.data, partial=True)
 
         if serializer.is_valid():
-            serializer.save()
+            save_in_tree(serializer, project_id)
             module = module_queryset.values(
                 # Required fields
                 "id",
@@ -691,6 +718,8 @@ class ModuleViewSet(BaseViewSet):
                 "external_source",
                 "external_id",
                 "logo_props",
+                "level",
+                "parent_id",
                 # computed fields
                 "completed_estimate_points",
                 "total_estimate_points",
@@ -740,7 +769,9 @@ class ModuleViewSet(BaseViewSet):
             )
             for issue in module_issues
         ]
-        module.delete()
+        with module_tree_lock(project_id):
+            move_children_up(module)
+            module.delete()
         # Delete the module issues
         ModuleIssue.objects.filter(module=pk, project_id=project_id).delete()
         # Delete the user favorite module
@@ -758,6 +789,41 @@ class ModuleViewSet(BaseViewSet):
             entity_name="module",
         ).delete(soft=False)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class ModuleLevelSummaryEndpoint(BaseAPIView):
+    """What each level of the tree holds, shown before an admin switches a level off."""
+
+    @allow_permission([ROLE.ADMIN, ROLE.MEMBER])
+    def get(self, request, slug, project_id):
+        return Response(level_summary(project_id), status=status.HTTP_200_OK)
+
+
+class ModuleHierarchyProgressEndpoint(BaseAPIView):
+    """Rolled-up progress of every module of a project, in one request."""
+
+    @allow_permission([ROLE.ADMIN, ROLE.MEMBER])
+    def get(self, request, slug, project_id):
+        project = Project.objects.get(pk=project_id, workspace__slug=slug)
+        rejection = module_hierarchy_rejection(project.workspace)
+        if rejection is not None:
+            return Response(rejection, status=status.HTTP_403_FORBIDDEN)
+        return Response(project_rollups(project.pk), status=status.HTTP_200_OK)
+
+
+class IssueEffectiveModulesEndpoint(BaseAPIView):
+    """The modules a work item counts in; a sub-work item without its own inherits its parent's."""
+
+    @allow_permission([ROLE.ADMIN, ROLE.MEMBER])
+    def get(self, request, slug, project_id, issue_id):
+        issue = Issue.issue_objects.select_related("project__workspace").get(
+            pk=issue_id, project_id=project_id, workspace__slug=slug
+        )
+        rejection = module_hierarchy_rejection(issue.project.workspace)
+        if rejection is not None:
+            return Response(rejection, status=status.HTTP_403_FORBIDDEN)
+        module_ids, inherited_from = effective_modules(issue)
+        return Response({"module_ids": module_ids, "inherited_from": inherited_from}, status=status.HTTP_200_OK)
 
 
 class ModuleLinkViewSet(BaseViewSet):

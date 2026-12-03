@@ -360,7 +360,19 @@
         "short_title": "モジュール",
         "description": "専任のリーダーと担当者を持つサブプロジェクトに作業を整理します。",
         "toggle_title": "モジュールを有効にする",
-        "toggle_description": "プロジェクトメンバーはモジュールを作成および編集できるようになります。"
+        "toggle_description": "プロジェクトメンバーはモジュールを作成および編集できるようになります。",
+        "hierarchy": {
+          "title": "階層レベル",
+          "description": "このプロジェクトで使用するレベルを選択します。作業項目は有効などのレベルにも紐付けできます。",
+          "work_item": "作業項目",
+          "sub_work_item": "サブ作業項目",
+          "last_level": "少なくとも1つのレベルを有効にする必要があります。",
+          "not_in_plan": "モジュール階層はワークスペースのプランに含まれていません。",
+          "disable_title": "{level}を無効にしますか？",
+          "disable_body": "このレベルの{modules, plural, one {モジュール#件} other {モジュール#件}}が非表示になります。{children, plural, one {子モジュール#件} other {子モジュール#件}}と{items, plural, one {作業項目#件} other {作業項目#件}}の紐付けは維持されます。何も削除されません。再度有効にするとすべて元に戻ります。",
+          "disable_confirm": "無効にする",
+          "update_failed": "レベルを更新できませんでした。"
+        }
       },
       "views": {
         "title": "ビュー",

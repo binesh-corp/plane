@@ -43,12 +43,13 @@ export const ModuleQuickActions = observer(function ModuleQuickActions(props: Pr
   const { t } = useTranslation();
   // states
   const [editModal, setEditModal] = useState(false);
+  const [childModal, setChildModal] = useState(false);
   const [archiveModuleModal, setArchiveModuleModal] = useState(false);
   const [deleteModal, setDeleteModal] = useState(false);
   // store hooks
   const { allowPermissions } = useUserPermissions();
 
-  const { getModuleById, restoreModule } = useModule();
+  const { getModuleById, getModuleLevels, restoreModule } = useModule();
 
   // derived values
   const moduleDetails = getModuleById(moduleId);
@@ -68,6 +69,7 @@ export const ModuleQuickActions = observer(function ModuleQuickActions(props: Pr
         title: "Link Copied!",
         message: "Module link copied to clipboard.",
       });
+      return null;
     });
   const handleOpenInNewTab = () => window.open(`/${moduleLink}`, "_blank");
 
@@ -105,7 +107,18 @@ export const ModuleQuickActions = observer(function ModuleQuickActions(props: Pr
   });
 
   // Handle both CE (array) and EE (object) return types
-  const MENU_ITEMS: TContextMenuItem[] = Array.isArray(menuResult) ? menuResult : menuResult.items;
+  const baseItems: TContextMenuItem[] = Array.isArray(menuResult) ? menuResult : menuResult.items;
+  const levels = getModuleLevels(projectId);
+  // a child fits only when this module's level is on and a lower one is on too
+  const canAddChild =
+    isEditingAllowed &&
+    !!moduleDetails &&
+    !moduleDetails.archived_at &&
+    levels.includes(moduleDetails.level) &&
+    levels.at(-1) !== moduleDetails.level;
+  const MENU_ITEMS: TContextMenuItem[] = canAddChild
+    ? [...baseItems, { key: "add-child", title: t("module.hierarchy.add_child"), action: () => setChildModal(true) }]
+    : baseItems;
   const additionalModals = Array.isArray(menuResult) ? null : menuResult.modals;
 
   const CONTEXT_MENU_ITEMS = MENU_ITEMS.map(function CONTEXT_MENU_ITEMS(item) {
@@ -126,6 +139,13 @@ export const ModuleQuickActions = observer(function ModuleQuickActions(props: Pr
             isOpen={editModal}
             onClose={() => setEditModal(false)}
             data={moduleDetails}
+            projectId={projectId}
+            workspaceSlug={workspaceSlug}
+          />
+          <CreateUpdateModuleModal
+            isOpen={childModal}
+            onClose={() => setChildModal(false)}
+            defaultParentId={moduleId}
             projectId={projectId}
             workspaceSlug={workspaceSlug}
           />

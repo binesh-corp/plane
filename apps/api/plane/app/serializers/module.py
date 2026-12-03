@@ -13,6 +13,7 @@ from .project import ProjectLiteSerializer
 from django.core.validators import URLValidator
 from django.core.exceptions import ValidationError
 
+from plane.utils.module_hierarchy import clean_module_hierarchy
 from plane.db.models import (
     User,
     Module,
@@ -32,11 +33,15 @@ class ModuleWriteSerializer(BaseSerializer):
         write_only=True,
         required=False,
     )
+    parent_id = serializers.PrimaryKeyRelatedField(
+        source="parent", queryset=Module.objects.all(), required=False, allow_null=True
+    )
 
     class Meta:
         model = Module
         fields = "__all__"
         read_only_fields = [
+            "parent",
             "workspace",
             "project",
             "created_by",
@@ -59,6 +64,8 @@ class ModuleWriteSerializer(BaseSerializer):
             and data.get("start_date", None) > data.get("target_date", None)
         ):
             raise serializers.ValidationError("Start date cannot exceed target date")
+        project = self.instance.project if self.instance else self.context["project"]
+        clean_module_hierarchy(project, data, module=self.instance)
         return data
 
     def create(self, validated_data):
@@ -237,6 +244,8 @@ class ModuleSerializer(DynamicBaseSerializer):
             "external_source",
             "external_id",
             "logo_props",
+            "level",
+            "parent_id",
             # computed fields
             "total_estimate_points",
             "completed_estimate_points",

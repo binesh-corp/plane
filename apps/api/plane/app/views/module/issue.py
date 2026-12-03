@@ -28,7 +28,10 @@ from plane.db.models import (
     ModuleIssue,
     Project,
     CycleIssue,
+    Workspace,
 )
+from plane.billing.services.entitlements import module_hierarchy_rejection
+from plane.utils.module_rollup import scope_issue_ids, wants_descendants
 from plane.utils.grouper import (
     issue_group_values,
     issue_on_results,
@@ -83,18 +86,25 @@ class ModuleIssueViewSet(BaseViewSet):
         )
 
     def get_queryset(self):
-        return (
-            Issue.issue_objects.filter(
-                project_id=self.kwargs.get("project_id"),
-                workspace__slug=self.kwargs.get("slug"),
-                issue_module__module_id=self.kwargs.get("module_id"),
-                issue_module__deleted_at__isnull=True,
-            )
+        issues = Issue.issue_objects.filter(
+            project_id=self.kwargs.get("project_id"),
+            workspace__slug=self.kwargs.get("slug"),
+        )
+        if self.action == "list" and wants_descendants(self.request):
+            scope = scope_issue_ids(self.kwargs.get("project_id"), self.kwargs.get("module_id"))
+            return issues.filter(pk__in=scope).distinct()
+        return issues.filter(
+            issue_module__module_id=self.kwargs.get("module_id"),
+            issue_module__deleted_at__isnull=True,
         ).distinct()
 
     @method_decorator(gzip_page)
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER])
     def list(self, request, slug, project_id, module_id):
+        if wants_descendants(request):
+            rejection = module_hierarchy_rejection(Workspace.objects.get(slug=slug))
+            if rejection is not None:
+                return Response(rejection, status=status.HTTP_403_FORBIDDEN)
         filters = issue_filters(request.query_params, "GET")
         issue_queryset = self.get_queryset()
 

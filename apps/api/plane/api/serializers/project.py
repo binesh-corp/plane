@@ -236,6 +236,10 @@ class ProjectSerializer(BaseSerializer):
             "updated_by",
             "deleted_at",
             "cover_image_url",
+            # not writable until the module hierarchy API validates and gates them
+            "module_epic_enabled",
+            "module_story_enabled",
+            "module_feature_enabled",
         ]
 
     def validate(self, data):

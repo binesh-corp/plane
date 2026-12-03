@@ -360,7 +360,19 @@
         "short_title": "模块",
         "description": "将工作组织成具有专门负责人和受让人的子项目。",
         "toggle_title": "启用模块",
-        "toggle_description": "项目成员将能够创建和编辑模块。"
+        "toggle_description": "项目成员将能够创建和编辑模块。",
+        "hierarchy": {
+          "title": "层级结构",
+          "description": "选择此项目使用的层级。工作项可以关联到任何已开启的层级。",
+          "work_item": "工作项",
+          "sub_work_item": "子工作项",
+          "last_level": "至少需要开启一个层级。",
+          "not_in_plan": "您的工作区套餐不包含模块层级结构。",
+          "disable_title": "关闭{level}？",
+          "disable_body": "此层级的{modules, plural, one {# 个模块} other {# 个模块}}将被隐藏。{children, plural, one {# 个子模块} other {# 个子模块}}和{items, plural, one {# 个工作项} other {# 个工作项}}仍保持关联。不会删除任何内容；重新开启即可全部恢复。",
+          "disable_confirm": "关闭",
+          "update_failed": "无法更新层级。"
+        }
       },
       "views": {
         "title": "视图",

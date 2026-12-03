@@ -360,7 +360,19 @@
         "short_title": "Modules",
         "description": "Organize work into sub-projects with dedicated leads and assignees.",
         "toggle_title": "Enable modules",
-        "toggle_description": "Project members will be able to create and edit modules."
+        "toggle_description": "Project members will be able to create and edit modules.",
+        "hierarchy": {
+          "title": "Hierarchy levels",
+          "description": "Choose which levels this project uses. Work items can attach to any level that is on.",
+          "work_item": "Work item",
+          "sub_work_item": "Sub-work item",
+          "last_level": "At least one level must stay on.",
+          "not_in_plan": "Module hierarchy is not included in your workspace plan.",
+          "disable_title": "Switch off {level}?",
+          "disable_body": "{modules, plural, one {# module} other {# modules}} of this level will be hidden. {children, plural, one {# child module} other {# child modules}} and {items, plural, one {# work item} other {# work items}} stay attached. Nothing is deleted; switching the level on again restores everything.",
+          "disable_confirm": "Switch off",
+          "update_failed": "The level could not be updated."
+        }
       },
       "views": {
         "title": "Views",

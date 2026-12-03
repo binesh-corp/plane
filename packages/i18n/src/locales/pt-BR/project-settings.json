@@ -360,7 +360,19 @@
         "short_title": "Módulos",
         "description": "Organize o trabalho em subprojetos com líderes e responsáveis dedicados.",
         "toggle_title": "Ativar módulos",
-        "toggle_description": "Os membros do projeto poderão criar e editar módulos."
+        "toggle_description": "Os membros do projeto poderão criar e editar módulos.",
+        "hierarchy": {
+          "title": "Níveis da hierarquia",
+          "description": "Escolha os níveis usados neste projeto. Os itens de trabalho podem ser vinculados a qualquer nível ativado.",
+          "work_item": "Item de trabalho",
+          "sub_work_item": "Sub-item de trabalho",
+          "last_level": "Pelo menos um nível deve permanecer ativado.",
+          "not_in_plan": "A hierarquia de módulos não está incluída no plano do seu espaço de trabalho.",
+          "disable_title": "Desativar {level}?",
+          "disable_body": "Módulos deste nível que serão ocultados: {modules, plural, one {# módulo} many {# módulos} other {# módulos}}. Continuam vinculados: {children, plural, one {# módulo filho} many {# módulos filhos} other {# módulos filhos}} e {items, plural, one {# item de trabalho} many {# itens de trabalho} other {# itens de trabalho}}. Nada é excluído; reativar o nível restaura tudo.",
+          "disable_confirm": "Desativar",
+          "update_failed": "Não foi possível atualizar o nível."
+        }
       },
       "views": {
         "title": "Visualizações",

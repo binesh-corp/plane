@@ -6,6 +6,7 @@
 
 import { useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { useParams } from "next/navigation";
 // plane imports
 import {
   DialogActions,
@@ -28,6 +29,7 @@ import { getDate, renderFormattedPayloadDate, getTabIndex } from "@plane/utils";
 import { MemberSelect } from "@/components/dropdowns/member/member-select";
 import { ProjectSelect } from "@/components/dropdowns/project/project-select";
 import { ModuleStatusSelect } from "@/components/modules";
+import { ModuleHierarchyFields } from "@/components/modules/hierarchy-fields";
 // hooks
 import { useUserProfile } from "@/hooks/store/user";
 import { useUser } from "@/hooks/store/user/user-user";
@@ -39,6 +41,7 @@ type Props = {
   projectId: string;
   setActiveProject: React.Dispatch<React.SetStateAction<string | null>>;
   data?: IModule;
+  defaultParentId?: string;
   isMobile?: boolean;
 };
 
@@ -51,7 +54,18 @@ const defaultValues: Partial<IModule> = {
 };
 
 export function ModuleForm(props: Props) {
-  const { handleFormSubmit, handleClose, status, projectId, setActiveProject, data, isMobile = false } = props;
+  const {
+    handleFormSubmit,
+    handleClose,
+    status,
+    projectId,
+    setActiveProject,
+    data,
+    defaultParentId,
+    isMobile = false,
+  } = props;
+  // router
+  const { workspaceSlug } = useParams();
   // store hooks
   const { projectsWithCreatePermissions } = useUser();
   const { data: userProfile } = useUserProfile();
@@ -61,6 +75,7 @@ export function ModuleForm(props: Props) {
     handleSubmit,
     control,
     reset,
+    setValue,
   } = useForm<IModule>({
     defaultValues: {
       project_id: projectId,
@@ -69,6 +84,8 @@ export function ModuleForm(props: Props) {
       status: data?.status || "backlog",
       lead_id: data?.lead_id || null,
       member_ids: data?.member_ids || [],
+      level: data?.level,
+      parent_id: data?.parent_id ?? null,
     },
   });
 
@@ -77,14 +94,20 @@ export function ModuleForm(props: Props) {
   const { t } = useTranslation();
 
   const handleCreateUpdateModule = async (formData: Partial<IModule>) => {
-    await handleFormSubmit(formData, dirtyFields);
+    const values = { ...formData };
+    // an untouched level or parent is not sent back, so a hidden one is never rewritten
+    if (data && !dirtyFields.level) delete values.level;
+    if (data && !dirtyFields.parent_id) delete values.parent_id;
+    await handleFormSubmit(values, dirtyFields);
 
     reset({
       ...defaultValues,
     });
   };
 
+  // a new module keeps its initial values: resetting here would wipe the preset level and parent
   useEffect(() => {
+    if (!data) return;
     reset({
       ...defaultValues,
       ...data,
@@ -149,6 +172,7 @@ export function ModuleForm(props: Props) {
                     placeholder={t("title")}
                     aria-label={t("title")}
                     tabIndex={getIndex("name")}
+                    // oxlint-disable-next-line jsx-a11y/no-autofocus -- the dialog opens on the name field
                     autoFocus
                   />
                 )}
@@ -206,6 +230,14 @@ export function ModuleForm(props: Props) {
                 )}
               />
               <ModuleStatusSelect control={control} error={errors.status} tabIndex={getIndex("status")} />
+              <ModuleHierarchyFields
+                control={control}
+                setValue={setValue}
+                workspaceSlug={workspaceSlug?.toString()}
+                projectId={projectId}
+                data={data}
+                defaultParentId={defaultParentId}
+              />
               <Controller
                 control={control}
                 name="lead_id"

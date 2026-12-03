@@ -360,7 +360,19 @@
         "short_title": "Module",
         "description": "Organizați munca în subproiecte cu lideri și responsabili dedicați.",
         "toggle_title": "Activați modulele",
-        "toggle_description": "Membrii proiectului vor putea crea și edita module."
+        "toggle_description": "Membrii proiectului vor putea crea și edita module.",
+        "hierarchy": {
+          "title": "Niveluri ierarhice",
+          "description": "Alegeți nivelurile folosite de acest proiect. Activitățile pot fi atașate oricărui nivel activat.",
+          "work_item": "Activitate",
+          "sub_work_item": "Sub-activitate",
+          "last_level": "Cel puțin un nivel trebuie să rămână activat.",
+          "not_in_plan": "Ierarhia modulelor nu este inclusă în planul spațiului de lucru.",
+          "disable_title": "Dezactivați {level}?",
+          "disable_body": "Module de pe acest nivel care vor fi ascunse: {modules, plural, one {# modul} few {# module} other {# de module}}. Rămân atașate: {children, plural, one {# submodul} few {# submodule} other {# de submodule}} și {items, plural, one {# activitate} few {# activități} other {# de activități}}. Nimic nu se șterge; reactivarea nivelului restabilește totul.",
+          "disable_confirm": "Dezactivați",
+          "update_failed": "Nivelul nu a putut fi actualizat."
+        }
       },
       "views": {
         "title": "Vizualizări",

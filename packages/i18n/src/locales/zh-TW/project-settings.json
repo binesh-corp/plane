@@ -360,7 +360,19 @@
         "short_title": "模組",
         "description": "將工作組織成具有專門負責人和受讓人的子專案。",
         "toggle_title": "啟用模組",
-        "toggle_description": "專案成員將能夠建立和編輯模組。"
+        "toggle_description": "專案成員將能夠建立和編輯模組。",
+        "hierarchy": {
+          "title": "階層層級",
+          "description": "選擇此專案使用的層級。工作事項可以連結到任何已開啟的層級。",
+          "work_item": "工作事項",
+          "sub_work_item": "子工作事項",
+          "last_level": "至少需要開啟一個層級。",
+          "not_in_plan": "您的工作區方案不包含模組階層。",
+          "disable_title": "關閉{level}？",
+          "disable_body": "此層級的{modules, plural, one {# 個模組} other {# 個模組}}將被隱藏。{children, plural, one {# 個子模組} other {# 個子模組}}和{items, plural, one {# 個工作事項} other {# 個工作事項}}仍保持連結。不會刪除任何內容；重新開啟即可全部復原。",
+          "disable_confirm": "關閉",
+          "update_failed": "無法更新層級。"
+        }
       },
       "views": {
         "title": "檢視",

@@ -51,7 +51,7 @@ export const ModuleAnalyticsProgress = observer(function ModuleAnalyticsProgress
   const { t } = useTranslation();
   // hooks
   const { areEstimateEnabledByProjectId, currentActiveEstimateId, estimateById } = useProjectEstimates();
-  const { getPlotTypeByModuleId, setPlotType, getModuleById, fetchModuleDetails, fetchArchivedModuleDetails } =
+  const { getPlotTypeByModuleId, setPlotType, getModuleWithProgress, fetchModuleDetails, fetchArchivedModuleDetails } =
     useModule();
   const { getFilter, updateFilterValueFromSidebar } = useWorkItemFilters();
   // state
@@ -61,9 +61,9 @@ export const ModuleAnalyticsProgress = observer(function ModuleAnalyticsProgress
   const selectedAssignees = moduleFilter?.findFirstConditionByPropertyAndOperator("assignee_id", "in");
   const selectedLabels = moduleFilter?.findFirstConditionByPropertyAndOperator("label_id", "in");
   const selectedStateGroups = moduleFilter?.findFirstConditionByPropertyAndOperator("state_group", "in");
-  const moduleDetails = getModuleById(moduleId);
+  const moduleDetails = getModuleWithProgress(moduleId);
   const plotType: TModulePlotType = getPlotTypeByModuleId(moduleId);
-  const isCurrentProjectEstimateEnabled = projectId && areEstimateEnabledByProjectId(projectId) ? true : false;
+  const isCurrentProjectEstimateEnabled = !!(projectId && areEstimateEnabledByProjectId(projectId));
   const estimateDetails =
     isCurrentProjectEstimateEnabled && currentActiveEstimateId && estimateById(currentActiveEstimateId);
   const isCurrentEstimateTypeIsPoints = estimateDetails && estimateDetails?.type === EEstimateSystem.POINTS;

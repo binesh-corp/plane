@@ -360,7 +360,19 @@
         "short_title": "Moduly",
         "description": "Organizujte práci do dílčích projektů s vyhrazenými vedoucími a přiřazenými osobami.",
         "toggle_title": "Povolit moduly",
-        "toggle_description": "Členové projektu budou moci vytvářet a upravovat moduly."
+        "toggle_description": "Členové projektu budou moci vytvářet a upravovat moduly.",
+        "hierarchy": {
+          "title": "Úrovně hierarchie",
+          "description": "Vyberte, které úrovně projekt používá. Pracovní položky lze připojit k libovolné zapnuté úrovni.",
+          "work_item": "Pracovní položka",
+          "sub_work_item": "Podřízená pracovní položka",
+          "last_level": "Alespoň jedna úroveň musí zůstat zapnutá.",
+          "not_in_plan": "Hierarchie modulů není součástí plánu vašeho pracovního prostoru.",
+          "disable_title": "Vypnout úroveň {level}?",
+          "disable_body": "Skryté moduly této úrovně: {modules, plural, one {# modul} few {# moduly} many {# modulu} other {# modulů}}. Zůstávají připojené: {children, plural, one {# podřízený modul} few {# podřízené moduly} many {# podřízeného modulu} other {# podřízených modulů}} a {items, plural, one {# pracovní položka} few {# pracovní položky} many {# pracovní položky} other {# pracovních položek}}. Nic se nemaže; opětovným zapnutím se vše obnoví.",
+          "disable_confirm": "Vypnout",
+          "update_failed": "Úroveň se nepodařilo aktualizovat."
+        }
       },
       "views": {
         "title": "Zobrazení",

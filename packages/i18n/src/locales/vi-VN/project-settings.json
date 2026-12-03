@@ -360,7 +360,19 @@
         "short_title": "Mô-đun",
         "description": "Tổ chức công việc thành các dự án phụ với người dẫn đầu và người được phân công chuyên trách.",
         "toggle_title": "Bật mô-đun",
-        "toggle_description": "Thành viên dự án sẽ có thể tạo và chỉnh sửa mô-đun."
+        "toggle_description": "Thành viên dự án sẽ có thể tạo và chỉnh sửa mô-đun.",
+        "hierarchy": {
+          "title": "Các cấp phân cấp",
+          "description": "Chọn các cấp mà dự án sử dụng. Mục công việc có thể gắn vào bất kỳ cấp nào đang bật.",
+          "work_item": "Mục công việc",
+          "sub_work_item": "Mục công việc con",
+          "last_level": "Phải bật ít nhất một cấp.",
+          "not_in_plan": "Phân cấp mô-đun không có trong gói của không gian làm việc của bạn.",
+          "disable_title": "Tắt cấp {level}?",
+          "disable_body": "{modules, plural, one {# mô-đun} other {# mô-đun}} thuộc cấp này sẽ bị ẩn. {children, plural, one {# mô-đun con} other {# mô-đun con}} và {items, plural, one {# mục công việc} other {# mục công việc}} vẫn được gắn. Không có gì bị xóa; bật lại cấp này sẽ khôi phục tất cả.",
+          "disable_confirm": "Tắt",
+          "update_failed": "Không thể cập nhật cấp."
+        }
       },
       "views": {
         "title": "Chế độ xem",

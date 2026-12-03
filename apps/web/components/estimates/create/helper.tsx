@@ -4,11 +4,11 @@
  * See the LICENSE file for details.
  */
 
-import useSWR from "swr";
 // plane imports
-import { BILLING_WORKSPACE_FEATURE_FLAGS, BillingService } from "@plane/services";
 import type { TEstimateSystemKeys } from "@plane/types";
 import { EEstimateSystem } from "@plane/types";
+// hooks
+import { useWorkspaceFeatureFlag } from "@/hooks/use-workspace-feature-flag";
 
 const GATED_SYSTEM_FLAGS: Partial<Record<TEstimateSystemKeys, string>> = {
   [EEstimateSystem.TIME]: "estimate_time",
@@ -20,7 +20,7 @@ const GATED_SYSTEM_FLAGS: Partial<Record<TEstimateSystemKeys, string>> = {
  * flags are listed, so a missing row means the system is not gated.
  */
 export const useEnabledEstimateSystems = (workspaceSlug: string | undefined) => {
-  const isFlagOn = useEstimateFlag(workspaceSlug);
+  const isFlagOn = useWorkspaceFeatureFlag(workspaceSlug);
 
   return (system: TEstimateSystemKeys) => {
     const code = GATED_SYSTEM_FLAGS[system];
@@ -30,19 +30,8 @@ export const useEnabledEstimateSystems = (workspaceSlug: string | undefined) => 
 
 /** Whether a project in the workspace may run more than one estimate system. */
 export const useCanUseMultipleEstimates = (workspaceSlug: string | undefined) =>
-  useEstimateFlag(workspaceSlug)("multiple_estimates");
+  useWorkspaceFeatureFlag(workspaceSlug)("multiple_estimates");
 
 /** Whether work items in the workspace may record actual spend next to their estimates. */
-export const useCanTrackSpend = (workspaceSlug: string | undefined) => useEstimateFlag(workspaceSlug)("estimate_spend");
-
-const useEstimateFlag = (workspaceSlug: string | undefined) => {
-  const { data } = useSWR(workspaceSlug ? BILLING_WORKSPACE_FEATURE_FLAGS(workspaceSlug) : null, () =>
-    BillingService.workspaceFeatureFlags(workspaceSlug as string)
-  );
-
-  return (code: string) => {
-    if (!data) return false;
-    const flag = data.results.find((row) => row.code === code);
-    return !flag || (flag.has_access && flag.is_enabled);
-  };
-};
+export const useCanTrackSpend = (workspaceSlug: string | undefined) =>
+  useWorkspaceFeatureFlag(workspaceSlug)("estimate_spend");

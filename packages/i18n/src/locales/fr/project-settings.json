@@ -360,7 +360,19 @@
         "short_title": "Modules",
         "description": "Organisez le travail en sous-projets avec des chefs de projet et des responsables dédiés.",
         "toggle_title": "Activer les modules",
-        "toggle_description": "Les membres du projet pourront créer et modifier des modules."
+        "toggle_description": "Les membres du projet pourront créer et modifier des modules.",
+        "hierarchy": {
+          "title": "Niveaux de hiérarchie",
+          "description": "Choisissez les niveaux utilisés par ce projet. Les éléments de travail peuvent être rattachés à tout niveau activé.",
+          "work_item": "Élément de travail",
+          "sub_work_item": "Sous-élément de travail",
+          "last_level": "Au moins un niveau doit rester activé.",
+          "not_in_plan": "La hiérarchie des modules n’est pas incluse dans le forfait de votre espace de travail.",
+          "disable_title": "Désactiver {level} ?",
+          "disable_body": "Modules de ce niveau qui seront masqués : {modules, plural, one {# module} many {# modules} other {# modules}}. Restent rattachés : {children, plural, one {# module enfant} many {# modules enfants} other {# modules enfants}} et {items, plural, one {# élément de travail} many {# éléments de travail} other {# éléments de travail}}. Rien n’est supprimé ; réactiver le niveau rétablit tout.",
+          "disable_confirm": "Désactiver",
+          "update_failed": "Impossible de mettre à jour le niveau."
+        }
       },
       "views": {
         "title": "Vues",

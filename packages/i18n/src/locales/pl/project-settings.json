@@ -360,7 +360,19 @@
         "short_title": "Moduły",
         "description": "Organizuj pracę w podprojekty z dedykowanymi liderami i przypisanymi osobami.",
         "toggle_title": "Włącz moduły",
-        "toggle_description": "Członkowie projektu będą mogli tworzyć i edytować moduły."
+        "toggle_description": "Członkowie projektu będą mogli tworzyć i edytować moduły.",
+        "hierarchy": {
+          "title": "Poziomy hierarchii",
+          "description": "Wybierz poziomy używane w projekcie. Elementy pracy można przypisać do dowolnego włączonego poziomu.",
+          "work_item": "Element pracy",
+          "sub_work_item": "Podrzędny element pracy",
+          "last_level": "Co najmniej jeden poziom musi pozostać włączony.",
+          "not_in_plan": "Hierarchia modułów nie jest objęta planem Twojej przestrzeni roboczej.",
+          "disable_title": "Wyłączyć poziom {level}?",
+          "disable_body": "Ukryte moduły tego poziomu: {modules, plural, one {# moduł} few {# moduły} many {# modułów} other {# modułu}}. Pozostają przypisane: {children, plural, one {# moduł podrzędny} few {# moduły podrzędne} many {# modułów podrzędnych} other {# modułu podrzędnego}} i {items, plural, one {# element pracy} few {# elementy pracy} many {# elementów pracy} other {# elementu pracy}}. Nic nie zostanie usunięte; ponowne włączenie przywraca wszystko.",
+          "disable_confirm": "Wyłącz",
+          "update_failed": "Nie udało się zaktualizować poziomu."
+        }
       },
       "views": {
         "title": "Widoki",

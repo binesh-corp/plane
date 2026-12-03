@@ -360,7 +360,19 @@
         "short_title": "Modul",
         "description": "Atur pekerjaan menjadi sub-proyek dengan pemimpin dan penerima tugas khusus.",
         "toggle_title": "Aktifkan modul",
-        "toggle_description": "Anggota proyek akan dapat membuat dan mengedit modul."
+        "toggle_description": "Anggota proyek akan dapat membuat dan mengedit modul.",
+        "hierarchy": {
+          "title": "Tingkat hierarki",
+          "description": "Pilih tingkat yang digunakan proyek ini. Item kerja dapat ditautkan ke tingkat mana pun yang aktif.",
+          "work_item": "Item kerja",
+          "sub_work_item": "Sub-item kerja",
+          "last_level": "Setidaknya satu tingkat harus tetap aktif.",
+          "not_in_plan": "Hierarki modul tidak termasuk dalam paket ruang kerja Anda.",
+          "disable_title": "Nonaktifkan {level}?",
+          "disable_body": "{modules, plural, one {# modul} other {# modul}} pada tingkat ini akan disembunyikan. {children, plural, one {# modul turunan} other {# modul turunan}} dan {items, plural, one {# item kerja} other {# item kerja}} tetap tertaut. Tidak ada yang dihapus; mengaktifkan kembali tingkat ini memulihkan semuanya.",
+          "disable_confirm": "Nonaktifkan",
+          "update_failed": "Tingkat tidak dapat diperbarui."
+        }
       },
       "views": {
         "title": "Tampilan",

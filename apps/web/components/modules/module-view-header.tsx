@@ -25,6 +25,7 @@ import { ModuleOrderByDropdown } from "@/components/modules/dropdowns";
 import { ModuleFiltersDropdown } from "@/components/modules/dropdowns/filters/dropdown";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
+import { useModule } from "@/hooks/store/use-module";
 import { useModuleFilter } from "@/hooks/store/use-module-filter";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 import { ModuleLayoutIcon } from "./module-layout-icon";
@@ -32,7 +33,12 @@ import { ModuleLayoutIcon } from "./module-layout-icon";
 
 export const ModuleViewHeader = observer(function ModuleViewHeader() {
   // router
-  const { projectId } = useParams();
+  const { workspaceSlug, projectId } = useParams();
+  const { getVisibleModuleLevels, hasHierarchyPlan } = useModule();
+  const isTreeAvailable =
+    !!projectId &&
+    hasHierarchyPlan(workspaceSlug?.toString() ?? "") &&
+    getVisibleModuleLevels(projectId.toString()).length > 1;
   // hooks
   const { isMobile } = usePlatformOS();
   // store hooks
@@ -85,7 +91,7 @@ export const ModuleViewHeader = observer(function ModuleViewHeader() {
       <div className="hidden md:block">
         <Tabs value={displayFilters?.layout ?? null} variant="contained" stretch="auto">
           <TabsList aria-label={t("common.layout")}>
-            {MODULE_VIEW_LAYOUTS.map((layout) => (
+            {MODULE_VIEW_LAYOUTS.filter((layout) => layout.key !== "tree" || isTreeAvailable).map((layout) => (
               <Tooltip key={layout.key} label={t(layout.i18n_title)} disabled={isMobile}>
                 <Tab
                   value={layout.key}

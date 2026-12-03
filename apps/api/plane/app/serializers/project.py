@@ -14,6 +14,7 @@ from django.db.models import Max
 from plane.app.serializers.workspace import WorkspaceLiteSerializer
 from plane.app.serializers.user import UserLiteSerializer, UserAdminLiteSerializer
 from plane.db.models import (
+    Workspace,
     Project,
     ProjectMember,
     ProjectMemberInvite,
@@ -22,6 +23,7 @@ from plane.db.models import (
     ProjectPublicMember,
     IssueSequence,
 )
+from plane.utils.module_hierarchy import clean_project_levels
 from plane.utils.content_validator import (
     validate_html_content,
 )
@@ -76,6 +78,9 @@ class ProjectSerializer(BaseSerializer):
         return identifier
 
     def validate(self, data):
+        workspace = self.instance.workspace if self.instance else Workspace.objects.get(pk=self.context["workspace_id"])
+        clean_project_levels(workspace, data, project=self.instance)
+
         # Validate description content for security
         if "description_html" in data and data["description_html"]:
             is_valid, error_msg, sanitized_html = validate_html_content(str(data["description_html"]))

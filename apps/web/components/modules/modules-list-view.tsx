@@ -22,6 +22,7 @@ import { GanttLayoutLoader } from "@/components/ui/loader/layouts/gantt-layout-l
 import { useCommandPalette } from "@/hooks/store/use-command-palette";
 import { useModule } from "@/hooks/store/use-module";
 import { useModuleFilter } from "@/hooks/store/use-module-filter";
+import { ModuleTreeView } from "./tree/root";
 import { useUserPermissions } from "@/hooks/store/user";
 
 export const ModulesListView = observer(function ModulesListView() {
@@ -33,7 +34,7 @@ export const ModulesListView = observer(function ModulesListView() {
   const { t } = useTranslation();
   // store hooks
   const { toggleCreateModuleModal } = useCommandPalette();
-  const { getProjectModuleIds, getFilteredModuleIds, loader } = useModule();
+  const { getProjectModuleIds, getFilteredModuleIds, getVisibleModuleLevels, hasHierarchyPlan, loader } = useModule();
   const { currentProjectDisplayFilters: displayFilters } = useModuleFilter();
   const { allowPermissions } = useUserPermissions();
   // derived values
@@ -44,12 +45,19 @@ export const ModulesListView = observer(function ModulesListView() {
     EUserPermissionsLevel.PROJECT
   );
 
+  // the tree is offered only to a project with several levels; a stored choice falls back to the list
+  const isTreeAvailable =
+    !!projectId &&
+    hasHierarchyPlan(workspaceSlug?.toString() ?? "") &&
+    getVisibleModuleLevels(projectId.toString()).length > 1;
+  const layout = displayFilters?.layout === "tree" && !isTreeAvailable ? "list" : displayFilters?.layout;
+
   if (loader || !projectModuleIds || !filteredModuleIds)
     return (
       <>
-        {displayFilters?.layout === "list" && <CycleModuleListLayoutLoader />}
-        {displayFilters?.layout === "board" && <CycleModuleBoardLayoutLoader />}
-        {displayFilters?.layout === "gantt" && <GanttLayoutLoader />}
+        {(layout === "list" || layout === "tree") && <CycleModuleListLayoutLoader />}
+        {layout === "board" && <CycleModuleBoardLayoutLoader />}
+        {layout === "gantt" && <GanttLayoutLoader />}
       </>
     );
 
@@ -82,14 +90,21 @@ export const ModulesListView = observer(function ModulesListView() {
   return (
     <ContentWrapper variant={ERowVariant.HUGGING}>
       <div className="flex size-full justify-between">
-        {displayFilters?.layout === "list" && (
+        {layout === "tree" && (
+          <ModuleTreeView
+            workspaceSlug={workspaceSlug?.toString() ?? ""}
+            projectId={projectId?.toString() ?? ""}
+            moduleIds={filteredModuleIds}
+          />
+        )}
+        {layout === "list" && (
           <ListLayout>
             {filteredModuleIds.map((moduleId) => (
               <ModuleListItem key={moduleId} moduleId={moduleId} />
             ))}
           </ListLayout>
         )}
-        {displayFilters?.layout === "board" && (
+        {layout === "board" && (
           <Row
             className={`grid size-full grid-cols-1 gap-6 overflow-y-auto py-page-y ${
               peekModule
@@ -102,7 +117,7 @@ export const ModulesListView = observer(function ModulesListView() {
             ))}
           </Row>
         )}
-        {displayFilters?.layout === "gantt" && (
+        {layout === "gantt" && (
           <div className="size-full overflow-hidden">
             <ModulesListGanttChartView />
           </div>

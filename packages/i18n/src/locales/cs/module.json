@@ -9,6 +9,28 @@
         "points_done": "Hotovo {completed} z {scope, plural, one {# bodu} few {# bodů} many {# bodu} other {# bodů}}",
         "empty": "Přidejte do modulu pracovní položky a sledujte průběh."
       }
+    },
+    "hierarchy": {
+      "level": "Úroveň",
+      "parent": "Nadřazený modul",
+      "no_parent": "Bez nadřazeného",
+      "add_child": "Přidat podřízený modul",
+      "hidden": "Skrytá úroveň",
+      "hidden_banner": "Úroveň tohoto modulu je v projektu vypnutá. Jeho data zůstávají zachována.",
+      "levels": {
+        "epic": "Epik",
+        "story": "Příběh",
+        "feature": "Funkce"
+      },
+      "inherited": "Zděděno z nadřazené položky: {modules}",
+      "sub_modules": "Podmoduly",
+      "show_descendants": "Zobrazit podřízené položky",
+      "tree": {
+        "title": "Strom",
+        "load_failed": "Pracovní položky se nepodařilo načíst.",
+        "more_items": "Další pracovní položky najdete na stránce modulu.",
+        "hidden_modules": "Skryté moduly"
+      }
     }
   }
 }

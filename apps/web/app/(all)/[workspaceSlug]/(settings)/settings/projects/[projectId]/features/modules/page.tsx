@@ -14,6 +14,7 @@ import { PageHead } from "@/components/core/page-title";
 import { SettingsContentWrapper } from "@/components/settings/content-wrapper";
 import { SettingsHeading } from "@/components/settings/heading";
 import { ProjectSettingsFeatureControlItem } from "@/components/settings/project/content/feature-control-item";
+import { ProjectModuleLevelSettings } from "@/components/settings/project/content/module-levels";
 // hooks
 import { useProject } from "@/hooks/store/use-project";
 import { useUserPermissions } from "@/hooks/store/user";
@@ -56,6 +57,7 @@ function FeaturesModulesSettingsPage({ params }: Route.ComponentProps) {
             value={!!currentProjectDetails?.module_view}
             workspaceSlug={workspaceSlug}
           />
+          <ProjectModuleLevelSettings workspaceSlug={workspaceSlug} projectId={projectId} />
         </div>
       </section>
     </SettingsContentWrapper>

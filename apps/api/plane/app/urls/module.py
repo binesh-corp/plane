@@ -7,6 +7,9 @@ from django.urls import path
 
 from plane.app.views import (
     ModuleViewSet,
+    ModuleLevelSummaryEndpoint,
+    ModuleHierarchyProgressEndpoint,
+    IssueEffectiveModulesEndpoint,
     ModuleIssueViewSet,
     ModuleLinkViewSet,
     ModuleFavoriteViewSet,
@@ -16,6 +19,21 @@ from plane.app.views import (
 
 
 urlpatterns = [
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/modules/hierarchy-progress/",
+        ModuleHierarchyProgressEndpoint.as_view(),
+        name="project-module-hierarchy-progress",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/effective-modules/",
+        IssueEffectiveModulesEndpoint.as_view(),
+        name="issue-effective-modules",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/modules/level-summary/",
+        ModuleLevelSummaryEndpoint.as_view(),
+        name="project-module-level-summary",
+    ),
     path(
         "workspaces/<str:slug>/projects/<uuid:project_id>/modules/",
         ModuleViewSet.as_view({"get": "list", "post": "create"}),

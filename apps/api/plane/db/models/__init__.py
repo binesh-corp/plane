@@ -46,7 +46,14 @@ from .issue import (
     IssueVersion,
     IssueDescriptionVersion,
 )
-from .module import Module, ModuleIssue, ModuleLink, ModuleMember, ModuleUserProperties
+from .module import (
+    Module,
+    ModuleIssue,
+    ModuleLevel,
+    ModuleLink,
+    ModuleMember,
+    ModuleUserProperties,
+)
 from .notification import (
     NOTIFICATION_CHANNEL_BALE,
     NOTIFICATION_CHANNEL_CHOICES,

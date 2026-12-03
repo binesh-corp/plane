@@ -156,6 +156,9 @@ from .issue.version import IssueVersionEndpoint, WorkItemDescriptionVersionEndpo
 
 from .module.base import (
     ModuleViewSet,
+    ModuleLevelSummaryEndpoint,
+    ModuleHierarchyProgressEndpoint,
+    IssueEffectiveModulesEndpoint,
     ModuleLinkViewSet,
     ModuleFavoriteViewSet,
     ModuleUserPropertiesEndpoint,

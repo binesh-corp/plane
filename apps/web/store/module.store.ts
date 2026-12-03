@@ -8,7 +8,9 @@ import { update, concat, set, sortBy } from "lodash-es";
 import { action, computed, observable, makeObservable, runInAction } from "mobx";
 import { computedFn } from "mobx-utils";
 // types
-import type { IModule, ILinkDetails, TModulePlotType } from "@plane/types";
+import type { IModule, ILinkDetails, TModulePlotType, TModuleLevel, TModuleRollup } from "@plane/types";
+import { BillingService } from "@plane/services";
+import { ALL_MODULE_LEVELS, getProjectModuleLevels } from "@plane/utils";
 import type { DistributionUpdates } from "@plane/utils";
 import { updateDistribution, orderModules, shouldFilterModule } from "@plane/utils";
 // helpers
@@ -19,10 +21,25 @@ import { ProjectService } from "@/services/project";
 // store
 import type { CoreRootStore } from "./root.store";
 
+const SHOW_DESCENDANTS_KEY = "module_show_descendants";
+
 export interface IModuleStore {
   //Loaders
   loader: boolean;
   fetchedMap: Record<string, boolean>;
+  hierarchyAccessMap: Record<string, boolean>;
+  getModuleLevels: (projectId: string) => TModuleLevel[];
+  getVisibleModuleLevels: (projectId: string) => TModuleLevel[];
+  getAllProjectModules: (projectId: string) => IModule[];
+  isModuleHidden: (moduleId: string) => boolean;
+  progressMap: Record<string, TModuleRollup>;
+  showDescendants: boolean;
+  /** A module with its rolled-up numbers in place of the direct ones, where the plan includes them. */
+  getModuleWithProgress: (moduleId: string) => IModule | null;
+  hasHierarchyPlan: (workspaceSlug: string) => boolean;
+  ensureHierarchyAccess: (workspaceSlug: string) => Promise<boolean>;
+  setShowDescendants: (value: boolean) => void;
+  fetchHierarchyProgress: (workspaceSlug: string, projectId: string) => Promise<void>;
   plotType: Record<string, TModulePlotType>;
   // observables
   moduleMap: Record<string, IModule>;
@@ -86,6 +103,12 @@ export class ModulesStore implements IModuleStore {
   plotType: Record<string, TModulePlotType> = {};
   //loaders
   fetchedMap: Record<string, boolean> = {};
+  /** By workspace slug: whether the plan includes the module hierarchy. Unknown counts as included. */
+  hierarchyAccessMap: Record<string, boolean> = {};
+  progressMap: Record<string, TModuleRollup> = {};
+  /** Whether a module's work item list also holds what its sub-modules and sub-work items bring. */
+  showDescendants: boolean =
+    typeof window === "undefined" || window.localStorage.getItem(SHOW_DESCENDANTS_KEY) !== "false";
   // root store
   rootStore;
   // services
@@ -100,6 +123,11 @@ export class ModulesStore implements IModuleStore {
       moduleMap: observable,
       plotType: observable.ref,
       fetchedMap: observable,
+      hierarchyAccessMap: observable,
+      progressMap: observable,
+      showDescendants: observable.ref,
+      setShowDescendants: action,
+      fetchHierarchyProgress: action,
       // computed
       projectModuleIds: computed,
       projectArchivedModuleIds: computed,
@@ -137,7 +165,9 @@ export class ModulesStore implements IModuleStore {
   get projectModuleIds() {
     const projectId = this.rootStore.router.projectId;
     if (!projectId || !this.fetchedMap[projectId]) return null;
-    let projectModules = Object.values(this.moduleMap).filter((m) => m.project_id === projectId && !m?.archived_at);
+    let projectModules = Object.values(this.moduleMap).filter(
+      (m) => m.project_id === projectId && !m?.archived_at && !this.isModuleHidden(m.id)
+    );
     projectModules = sortBy(projectModules, [(m) => m.sort_order]);
     const projectModuleIds = projectModules.map((m) => m.id);
     return projectModuleIds || null;
@@ -149,7 +179,9 @@ export class ModulesStore implements IModuleStore {
   get projectArchivedModuleIds() {
     const projectId = this.rootStore.router.projectId;
     if (!projectId || !this.fetchedMap[projectId]) return null;
-    let archivedModules = Object.values(this.moduleMap).filter((m) => m.project_id === projectId && !!m?.archived_at);
+    let archivedModules = Object.values(this.moduleMap).filter(
+      (m) => m.project_id === projectId && !!m?.archived_at && !this.isModuleHidden(m.id)
+    );
     archivedModules = sortBy(archivedModules, [(m) => m.sort_order]);
     const projectModuleIds = archivedModules.map((m) => m.id);
     return projectModuleIds || null;
@@ -177,6 +209,7 @@ export class ModulesStore implements IModuleStore {
       (m) =>
         m.project_id === projectId &&
         !m.archived_at &&
+        !this.isModuleHidden(m.id) &&
         m.name.toLowerCase().includes(searchQuery.toLowerCase()) &&
         shouldFilterModule(m, displayFilters ?? {}, filters ?? {})
     );
@@ -199,6 +232,7 @@ export class ModulesStore implements IModuleStore {
       (m) =>
         m.project_id === projectId &&
         !!m.archived_at &&
+        !this.isModuleHidden(m.id) &&
         m.name.toLowerCase().includes(searchQuery.toLowerCase()) &&
         shouldFilterModule(m, displayFilters ?? {}, filters ?? {})
     );
@@ -221,14 +255,85 @@ export class ModulesStore implements IModuleStore {
    */
   getModuleNameById = computedFn((moduleId: string) => this.moduleMap?.[moduleId]?.name);
 
+  /** Every loaded module of the project, hidden and archived ones included, in manual order. */
+  getAllProjectModules = computedFn((projectId: string) =>
+    sortBy(
+      Object.values(this.moduleMap).filter((m) => m.project_id === projectId),
+      [(m) => m.sort_order]
+    )
+  );
+
+  private hasHierarchyAccess = () => this.hierarchyAccessMap[this.rootStore.router.workspaceSlug ?? ""] !== false;
+
+  /** Levels a module of the project may be written at: only the flat default without the plan. */
+  getModuleLevels = computedFn((projectId: string): TModuleLevel[] =>
+    this.hasHierarchyAccess()
+      ? getProjectModuleLevels(this.rootStore.projectRoot.project.getProjectById(projectId))
+      : ["feature"]
+  );
+
+  /** Levels shown in the project. Without the plan, or before the project loads, nothing is hidden. */
+  getVisibleModuleLevels = computedFn((projectId: string): TModuleLevel[] => {
+    const project = this.rootStore.projectRoot.project.getProjectById(projectId);
+    return project && this.hasHierarchyAccess() ? getProjectModuleLevels(project) : ALL_MODULE_LEVELS;
+  });
+
+  isModuleHidden = computedFn((moduleId: string) => {
+    const module = this.moduleMap[moduleId];
+    return !!module?.level && !this.getVisibleModuleLevels(module.project_id).includes(module.level);
+  });
+
+  private fetchHierarchyAccess = async (workspaceSlug: string) => {
+    try {
+      const { results } = await BillingService.workspaceFeatureFlags(workspaceSlug);
+      const flag = results.find((row) => row.code === "module_hierarchy");
+      runInAction(() => {
+        set(this.hierarchyAccessMap, [workspaceSlug], !flag || (flag.has_access && flag.is_enabled));
+      });
+    } catch (error) {
+      console.error("Failed to fetch the module hierarchy access", error);
+    }
+  };
+
+  getModuleWithProgress = computedFn((moduleId: string) => {
+    const module = this.getModuleById(moduleId);
+    const rollup = this.progressMap[moduleId];
+    return module && rollup ? { ...module, ...rollup } : module;
+  });
+
+  hasHierarchyPlan = (workspaceSlug: string) => this.hierarchyAccessMap[workspaceSlug] === true;
+
+  ensureHierarchyAccess = async (workspaceSlug: string) => {
+    if (this.hierarchyAccessMap[workspaceSlug] === undefined) await this.fetchHierarchyAccess(workspaceSlug);
+    return this.hasHierarchyPlan(workspaceSlug);
+  };
+
+  setShowDescendants = (value: boolean) => {
+    this.showDescendants = value;
+    window.localStorage.setItem(SHOW_DESCENDANTS_KEY, String(value));
+  };
+
+  fetchHierarchyProgress = async (workspaceSlug: string, projectId: string) => {
+    if (!(await this.ensureHierarchyAccess(workspaceSlug))) return;
+    try {
+      const progress = await this.moduleService.getHierarchyProgress(workspaceSlug, projectId);
+      runInAction(() => {
+        Object.entries(progress).forEach(([moduleId, rollup]) => set(this.progressMap, [moduleId], rollup));
+      });
+    } catch (error) {
+      console.error("Failed to fetch the module hierarchy progress", error);
+    }
+  };
+
   /**
    * @description returns list of module details of the project id passed as argument
    * @param projectId
    */
   getProjectModuleDetails = computedFn((projectId: string) => {
     if (!this.fetchedMap[projectId]) return null;
-    let projectModules = Object.values(this.moduleMap).filter((m) => m.project_id === projectId && !m.archived_at);
-    projectModules = sortBy(projectModules, [(m) => m.sort_order]);
+    const projectModules = this.getAllProjectModules(projectId).filter(
+      (m) => !m.archived_at && !this.isModuleHidden(m.id)
+    );
     return projectModules;
   });
 
@@ -268,8 +373,9 @@ export class ModulesStore implements IModuleStore {
    * @param workspaceSlug
    * @returns IModule[]
    */
-  fetchWorkspaceModules = async (workspaceSlug: string) =>
-    await this.moduleService.getWorkspaceModules(workspaceSlug).then((response) => {
+  fetchWorkspaceModules = async (workspaceSlug: string) => {
+    void this.fetchHierarchyAccess(workspaceSlug);
+    return await this.moduleService.getWorkspaceModules(workspaceSlug).then((response) => {
       runInAction(() => {
         response.forEach((module) => {
           set(this.moduleMap, [module.id], { ...this.moduleMap[module.id], ...module });
@@ -282,6 +388,7 @@ export class ModulesStore implements IModuleStore {
       });
       return response;
     });
+  };
 
   /**
    * @description fetch all modules
@@ -292,6 +399,7 @@ export class ModulesStore implements IModuleStore {
   fetchModules = async (workspaceSlug: string, projectId: string) => {
     try {
       this.loader = true;
+      void this.fetchHierarchyAccess(workspaceSlug).then(() => this.fetchHierarchyProgress(workspaceSlug, projectId));
       await this.moduleService.getModules(workspaceSlug, projectId).then((response) => {
         runInAction(() => {
           response.forEach((module) => {
@@ -397,13 +505,22 @@ export class ModulesStore implements IModuleStore {
    * @param moduleId
    * @returns IModule
    */
-  fetchModuleDetails = async (workspaceSlug: string, projectId: string, moduleId: string) =>
-    await this.moduleService.getModuleDetails(workspaceSlug, projectId, moduleId).then((response) => {
-      runInAction(() => {
-        set(this.moduleMap, [moduleId], response);
-      });
-      return response;
+  fetchModuleDetails = async (workspaceSlug: string, projectId: string, moduleId: string) => {
+    const includeDescendants = await this.ensureHierarchyAccess(workspaceSlug);
+    const { rollup, ...module } = await this.moduleService.getModuleDetails(
+      workspaceSlug,
+      projectId,
+      moduleId,
+      includeDescendants
+    );
+    runInAction(() => {
+      set(this.moduleMap, [moduleId], module);
+      if (rollup) set(this.progressMap, [moduleId], rollup);
     });
+    // a change here moves the numbers of every module above it
+    if (includeDescendants) void this.fetchHierarchyProgress(workspaceSlug, projectId);
+    return module;
+  };
 
   /**
    * @description creates a new module
@@ -435,6 +552,7 @@ export class ModulesStore implements IModuleStore {
         set(this.moduleMap, [moduleId], { ...originalModuleDetails, ...data });
       });
       const response = await this.moduleService.patchModule(workspaceSlug, projectId, moduleId, data);
+      if ("parent_id" in data) void this.fetchHierarchyProgress(workspaceSlug, projectId);
       return response;
     } catch (error) {
       console.error("Failed to update module in module store", error);
@@ -456,9 +574,13 @@ export class ModulesStore implements IModuleStore {
     if (!moduleDetails) return;
     await this.moduleService.deleteModule(workspaceSlug, projectId, moduleId).then(() => {
       runInAction(() => {
+        Object.values(this.moduleMap)
+          .filter((m) => m.parent_id === moduleId)
+          .forEach((child) => set(this.moduleMap, [child.id, "parent_id"], moduleDetails.parent_id));
         delete this.moduleMap[moduleId];
         if (this.rootStore.favorite.entityMap[moduleId]) this.rootStore.favorite.removeFavoriteFromStore(moduleId);
       });
+      return null;
     });
   };
 
@@ -476,15 +598,11 @@ export class ModulesStore implements IModuleStore {
     moduleId: string,
     data: Partial<ILinkDetails>
   ) => {
-    try {
-      const moduleLink = await this.moduleService.createModuleLink(workspaceSlug, projectId, moduleId, data);
-      runInAction(() => {
-        update(this.moduleMap, [moduleId, "link_module"], (moduleLinks = []) => concat(moduleLinks, moduleLink));
-      });
-      return moduleLink;
-    } catch (error) {
-      throw error;
-    }
+    const moduleLink = await this.moduleService.createModuleLink(workspaceSlug, projectId, moduleId, data);
+    runInAction(() => {
+      update(this.moduleMap, [moduleId, "link_module"], (moduleLinks = []) => concat(moduleLinks, moduleLink));
+    });
+    return moduleLink;
   };
 
   /**
@@ -530,17 +648,13 @@ export class ModulesStore implements IModuleStore {
    * @param linkId
    */
   deleteModuleLink = async (workspaceSlug: string, projectId: string, moduleId: string, linkId: string) => {
-    try {
-      const moduleLink = await this.moduleService.deleteModuleLink(workspaceSlug, projectId, moduleId, linkId);
-      runInAction(() => {
-        update(this.moduleMap, [moduleId, "link_module"], (moduleLinks = []) =>
-          moduleLinks.filter((link: ILinkDetails) => link.id !== linkId)
-        );
-      });
-      return moduleLink;
-    } catch (error) {
-      throw error;
-    }
+    const moduleLink = await this.moduleService.deleteModuleLink(workspaceSlug, projectId, moduleId, linkId);
+    runInAction(() => {
+      update(this.moduleMap, [moduleId, "link_module"], (moduleLinks = []) =>
+        moduleLinks.filter((link: ILinkDetails) => link.id !== linkId)
+      );
+    });
+    return moduleLink;
   };
 
   /**
@@ -611,6 +725,7 @@ export class ModulesStore implements IModuleStore {
           set(this.moduleMap, [moduleId, "archived_at"], response.archived_at);
           if (this.rootStore.favorite.entityMap[moduleId]) this.rootStore.favorite.removeFavoriteFromStore(moduleId);
         });
+        return null;
       })
       .catch((error) => {
         console.error("Failed to archive module in module store", error);
@@ -633,6 +748,7 @@ export class ModulesStore implements IModuleStore {
         runInAction(() => {
           set(this.moduleMap, [moduleId, "archived_at"], null);
         });
+        return null;
       })
       .catch((error) => {
         console.error("Failed to restore module in module store", error);
