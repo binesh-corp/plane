@@ -23,6 +23,7 @@ import { useUser } from "@/hooks/store/user";
 import useReloadConfirmations from "@/hooks/use-reload-confirmation";
 // plane web components
 import { IssueTypeSwitcher } from "@/components/issues/issue-type-switcher";
+import { IssueTimeTracking } from "@/components/time-tracking/issue-time-tracking";
 // plane web hooks
 // services
 import { WorkItemVersionService } from "@/services/issue";
@@ -98,25 +99,32 @@ export const PeekOverviewIssueDetails = observer(function PeekOverviewIssueDetai
 
   return (
     <div className="space-y-4">
-      <div className="flex min-h-7 items-center justify-between gap-2">
-        <div className="flex min-h-6 min-w-0 flex-1 items-center gap-1.5 text-body-xs-medium">
-          {issue.parent_id && (
-            <>
-              <IssueParentDetail
-                workspaceSlug={workspaceSlug}
-                projectId={issue.project_id}
-                issueId={issueId}
-                issue={issue}
-                issueOperations={issueOperations}
-              />
-              <span className="text-tertiary" aria-hidden>
-                /
-              </span>
-            </>
-          )}
-          <IssueTypeSwitcher issueId={issueId} disabled={isArchived || disabled} />
-        </div>
-      </div>
+      <IssueTimeTracking
+        workspaceSlug={workspaceSlug}
+        projectId={issue.project_id}
+        issueId={issueId}
+        disabled={disabled || isArchived}
+        leading={
+          <div className="flex min-h-6 min-w-0 items-center gap-1.5 text-body-xs-medium">
+            {issue.parent_id && (
+              <>
+                <IssueParentDetail
+                  workspaceSlug={workspaceSlug}
+                  projectId={issue.project_id}
+                  issueId={issueId}
+                  issue={issue}
+                  issueOperations={issueOperations}
+                />
+                <span className="text-tertiary" aria-hidden>
+                  /
+                </span>
+              </>
+            )}
+            <IssueTypeSwitcher issueId={issueId} disabled={isArchived || disabled} />
+          </div>
+        }
+      />
+
       <IssueTitleInput
         workspaceSlug={workspaceSlug}
         projectId={issue.project_id}

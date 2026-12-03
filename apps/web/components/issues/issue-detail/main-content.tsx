@@ -114,28 +114,32 @@ export const IssueMainContent = observer(function IssueMainContent(props: Props)
     <>
       <div className="flex flex-col gap-4 pb-6">
         <div className="flex flex-col gap-5">
-          <div className="flex h-6 items-center justify-between gap-4">
-            <div className="flex min-h-6 min-w-0 flex-1 items-center gap-1.5 text-body-xs-medium">
-              {issue.parent_id && (
-                <>
-                  <IssueParentDetail
-                    workspaceSlug={workspaceSlug}
-                    projectId={projectId}
-                    issueId={issueId}
-                    issue={issue}
-                    issueOperations={issueOperations}
-                  />
-                  <span className="text-tertiary" aria-hidden>
-                    /
-                  </span>
-                </>
-              )}
-              <IssueTypeSwitcher issueId={issueId} disabled={isArchived || !isEditable} />
-            </div>
-            <div className="flex shrink-0 items-center gap-3">
-              <NameDescriptionUpdateStatus isSubmitting={isSubmitting} />
-            </div>
-          </div>
+          <IssueTimeTracking
+            workspaceSlug={workspaceSlug}
+            projectId={projectId}
+            issueId={issueId}
+            disabled={!isEditable || isArchived}
+            leading={
+              <div className="flex min-h-6 min-w-0 items-center gap-1.5 text-body-xs-medium">
+                {issue.parent_id && (
+                  <>
+                    <IssueParentDetail
+                      workspaceSlug={workspaceSlug}
+                      projectId={projectId}
+                      issueId={issueId}
+                      issue={issue}
+                      issueOperations={issueOperations}
+                    />
+                    <span className="text-tertiary" aria-hidden>
+                      /
+                    </span>
+                  </>
+                )}
+                <IssueTypeSwitcher issueId={issueId} disabled={isArchived || !isEditable} />
+                <NameDescriptionUpdateStatus isSubmitting={isSubmitting} />
+              </div>
+            }
+          />
 
           <IssueTitleInput
             workspaceSlug={workspaceSlug}
@@ -246,13 +250,6 @@ export const IssueMainContent = observer(function IssueMainContent(props: Props)
           )}
         </div>
       </div>
-
-      <IssueTimeTracking
-        workspaceSlug={workspaceSlug}
-        projectId={projectId}
-        issueId={issueId}
-        disabled={!isEditable || isArchived}
-      />
 
       <IssueDetailWidgets
         workspaceSlug={workspaceSlug}

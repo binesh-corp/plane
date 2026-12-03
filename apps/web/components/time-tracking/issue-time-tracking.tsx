@@ -203,17 +203,19 @@ type Props = {
   projectId: string;
   issueId: string;
   disabled?: boolean;
+  /** The work item's identifier, which shares the header row. */
+  leading?: React.ReactNode;
 };
 
 export function IssueTimeTracking(props: Props) {
-  const { workspaceSlug, projectId, issueId, disabled = false } = props;
+  const { workspaceSlug, projectId, issueId, disabled = false, leading } = props;
   // translation
   const { t } = useTranslation();
   // states
   const [data, setData] = useState<TIssueWorklogsResponse | null>(null);
   const [hasLoadError, setHasLoadError] = useState(false);
   const [activeView, setActiveView] = useState<TTimeTrackingDefaultView>("grouped_by_date");
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   const [dialog, setDialog] = useState<"manual" | "stop" | null>(null);
   const [entryToDelete, setEntryToDelete] = useState<string | null>(null);
   const [note, setNote] = useState("");
@@ -313,13 +315,16 @@ export function IssueTimeTracking(props: Props) {
   );
 
   return (
-    <div className="border-t border-subtle pt-4">
+    <div className={isOpen ? "border-b border-subtle pb-4" : undefined}>
       <EntityDetailWidgetSection
+        leading={leading}
+        keepActions
+        className="pb-0"
         title={t("time_tracking")}
         isOpen={isOpen}
         onToggle={() => setIsOpen((previous) => !previous)}
         titleAccessory={
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-3">
             <Badge variant="neutral" size="sm" label={formatDuration(totalSeconds)} />
             {runningTimer && (
               <Badge
