@@ -10,10 +10,13 @@ import Link from "next/link";
 // plane imports
 import { MODULE_LEVELS, MODULE_STATUS } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
+import { EstimateOutline } from "@makeplane/propel/icons";
+import { EEstimateSystem } from "@plane/types";
 import type { IModule } from "@plane/types";
 import { buildModuleTree, renderFormattedDate } from "@plane/utils";
 import type { TModuleTreeNode } from "@plane/utils";
 // hooks
+import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useMember } from "@/hooks/store/use-member";
 import { useModule } from "@/hooks/store/use-module";
 // local imports
@@ -115,8 +118,20 @@ const ModuleRow = observer(function ModuleRow(props: TModuleRowProps) {
   const { t } = useTranslation();
   const { getModuleWithProgress } = useModule();
   const { getUserDetails } = useMember();
+  const { areEstimateEnabledByProjectId, currentActiveEstimateIdByProjectId, estimateById } = useProjectEstimates();
   const module = getModuleWithProgress(moduleId);
   if (!module) return null;
+
+  // points are only summed for a points estimate, which is the primary one whenever the project has it
+  const estimateId = module.project_id ? currentActiveEstimateIdByProjectId(module.project_id) : undefined;
+  const showPoints =
+    !!module.project_id &&
+    areEstimateEnabledByProjectId(module.project_id) &&
+    !!estimateId &&
+    estimateById(estimateId)?.type === EEstimateSystem.POINTS;
+  const [donePoints, totalPoints] = [module.completed_estimate_points, module.total_estimate_points].map(
+    (value) => Math.round((value ?? 0) * 100) / 100
+  );
 
   const level = MODULE_LEVELS.find((option) => option.value === module.level);
   const status = MODULE_STATUS.find((option) => option.value === module.status);
@@ -143,6 +158,15 @@ const ModuleRow = observer(function ModuleRow(props: TModuleRowProps) {
         {status && <span className="hidden md:inline">{t(status.i18n_label)}</span>}
         {module.lead_id && <span className="hidden lg:inline">{getUserDetails(module.lead_id)?.display_name}</span>}
         {dates.some(Boolean) && <span className="hidden lg:inline">{dates.map((d) => d ?? "…").join(" – ")}</span>}
+        {showPoints && (
+          <span
+            className="flex w-16 items-center justify-end gap-1 tabular-nums"
+            title={t("project_settings.estimates.systems.points.label")}
+          >
+            <EstimateOutline aria-label={t("project_settings.estimates.systems.points.label")} className="size-3.5" />
+            {donePoints}/{totalPoints}
+          </span>
+        )}
         <div className="h-1.5 w-20 overflow-hidden rounded-full bg-surface-2">
           <div className="h-full bg-success-primary" style={{ width: `${percent}%` }} />
         </div>
