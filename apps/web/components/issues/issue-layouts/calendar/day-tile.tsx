@@ -175,13 +175,13 @@ export const CalendarDayTile = observer(function CalendarDayTile(props: Props) {
               : "font-medium" // if week layout, highlight all days
           } ${isWeekend ? "bg-layer-1" : "bg-layer-transparent"} `}
         >
-          {date.date.getDate() === 1 && <span>{monthName(adapter, date.date.getMonth() + 1, "short")}</span>}
+          {dateParts.day === 1 && <span>{monthName(adapter, dateParts.month, "short")}</span>}
           {isToday ? (
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent-primary text-on-color">
-              {date.date.getDate()}
+              {dateParts.day}
             </span>
           ) : (
-            <>{date.date.getDate()}</>
+            <>{dateParts.day}</>
           )}
         </div>
 
@@ -231,7 +231,7 @@ export const CalendarDayTile = observer(function CalendarDayTile(props: Props) {
               "bg-accent-primary/10 text-accent-primary": isToday && !isSelectedDate,
             })}
           >
-            {date.date.getDate()}
+            {dateParts.day}
           </span>
         </button>
       </div>

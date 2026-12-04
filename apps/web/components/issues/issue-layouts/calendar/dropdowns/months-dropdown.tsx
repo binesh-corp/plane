@@ -104,7 +104,7 @@ export const CalendarMonthsDropdown = observer(function CalendarMonthsDropdown(p
             <IconButton
               variant="ghost"
               size="xs"
-              aria-label={`${t("prev")} ${activeMonthDate.getFullYear() - 1}`}
+              aria-label={`${t("prev")} ${activeMonthParts.year - 1}`}
               icon={<ChevronLeftOutline height={14} width={14} />}
               onClick={() => {
                 handleDateChange(
@@ -112,11 +112,11 @@ export const CalendarMonthsDropdown = observer(function CalendarMonthsDropdown(p
                 );
               }}
             />
-            <span className="text-caption-sm-regular">{activeMonthDate.getFullYear()}</span>
+            <span className="text-caption-sm-regular">{activeMonthParts.year}</span>
             <IconButton
               variant="ghost"
               size="xs"
-              aria-label={`${t("next")} ${activeMonthDate.getFullYear() + 1}`}
+              aria-label={`${t("next")} ${activeMonthParts.year + 1}`}
               icon={<ChevronRightOutline height={14} width={14} />}
               onClick={() => {
                 handleDateChange(
@@ -131,8 +131,8 @@ export const CalendarMonthsDropdown = observer(function CalendarMonthsDropdown(p
                 key={index}
                 size="xs"
                 label={monthName(adapter, index + 1, "short")}
-                aria-label={`${monthName(adapter, index + 1)} ${activeMonthDate.getFullYear()}`}
-                pressed={activeMonthDate.getMonth() === index}
+                aria-label={`${monthName(adapter, index + 1)} ${activeMonthParts.year}`}
+                pressed={activeMonthParts.month === index + 1}
                 onClick={() => {
                   // The adapter's months are 1-based, which is what `fromParts` takes — the `+ 1`
                   // on this 0-based index is not an off-by-one fix, it is the translation between

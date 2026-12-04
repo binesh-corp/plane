@@ -55,9 +55,7 @@ const MobileSelectedDateTitle = ({ date }: { date: Date }) => {
   const adapter = getCalendarAdapter(resolveCalendarSystem(userProfile?.calendar_system));
   const parts = adapter.toParts(date);
 
-  return (
-    <p className="p-4 text-18 font-semibold">{`${parts.day} ${monthName(adapter, parts.month)}, ${parts.year}`}</p>
-  );
+  return <p className="p-4 text-h5-semibold">{`${parts.day} ${monthName(adapter, parts.month)}, ${parts.year}`}</p>;
 };
 
 type Props = {
@@ -90,8 +88,6 @@ type Props = {
 };
 
 export const CalendarChart = observer(function CalendarChart(props: Props) {
-  const { data: userProfile } = useUserProfile();
-  const adapter = getCalendarAdapter(resolveCalendarSystem(userProfile?.calendar_system));
   const {
     issuesFilterStore,
     issues,
@@ -227,12 +223,7 @@ export const CalendarChart = observer(function CalendarChart(props: Props) {
 
             {/* mobile view */}
             <div className="md:hidden">
-              <p className="p-4 text-h5-semibold">
-                {`${selectedDate.getDate()} ${monthName(
-                  adapter,
-                  selectedDate.getMonth() + 1
-                )}, ${selectedDate.getFullYear()}`}
-              </p>
+              <MobileSelectedDateTitle date={selectedDate} />
               <CalendarIssueBlocks
                 date={selectedDate}
                 issueIdList={issueIdList}
@@ -256,12 +247,7 @@ export const CalendarChart = observer(function CalendarChart(props: Props) {
 
         {/* mobile view */}
         <div className="md:hidden">
-          <p className="p-4 text-h5-semibold">
-            {`${selectedDate.getDate()} ${monthName(
-              adapter,
-              selectedDate.getMonth() + 1
-            )}, ${selectedDate.getFullYear()}`}
-          </p>
+          <MobileSelectedDateTitle date={selectedDate} />
           <CalendarIssueBlocks
             date={selectedDate}
             issueIdList={issueIdList}
