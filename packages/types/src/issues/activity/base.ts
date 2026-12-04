@@ -7,6 +7,7 @@
 export * from "./issue_activity";
 export * from "./issue_comment";
 export * from "./issue_comment_reaction";
+export * from "./issue_log";
 
 import type { TIssuePriorities } from "../../issues";
 
@@ -80,6 +81,11 @@ export type TIssueActivityComment =
   | {
       id: string;
       activity_type: "WORKLOG";
+      created_at?: string;
+    }
+  | {
+      id: string;
+      activity_type: "LOG";
       created_at?: string;
     }
   | {

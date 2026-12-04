@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "heeft dit werkitem geopend",
+      "timer_started": "heeft een timer gestart",
+      "timer_resumed": "heeft een timer hervat",
+      "timer_paused": "heeft een timer gepauzeerd",
+      "timer_cancelled": "heeft een timer geannuleerd",
+      "subscribed": "heeft zich op dit werkitem geabonneerd",
+      "unsubscribed": "heeft het abonnement op dit werkitem opgezegd",
+      "subscriber_added": "heeft {name} als abonnee toegevoegd",
+      "subscriber_removed": "heeft {name} uit de abonnees verwijderd",
+      "reaction_added": "heeft de reactie {value} toegevoegd",
+      "reaction_removed": "heeft de reactie {value} verwijderd",
+      "vote_added": "heeft op dit werkitem gestemd",
+      "vote_removed": "heeft een stem verwijderd",
+      "comment_edited": "heeft een opmerking bewerkt",
+      "comment_deleted": "heeft een opmerking verwijderd",
+      "draft_updated": "heeft het concept bijgewerkt"
+    },
+    "history_change": {
+      "worklog_created": "heeft {value} geregistreerd",
+      "worklog_updated": "heeft de geregistreerde tijd gewijzigd van {old} naar {new}",
+      "worklog_deleted": "heeft een tijdregistratie van {value} verwijderd",
+      "worklog_description": "heeft de notitie van een tijdregistratie bijgewerkt",
+      "estimate_value_set": "heeft de schatting {name} ingesteld op {value}",
+      "estimate_value_removed": "heeft de schatting {name} verwijderd ({value})",
+      "spend_set": "heeft het verbruik {name} ingesteld op {value}",
+      "spend_removed": "heeft het verbruik {name} verwijderd ({value})",
+      "technical_notes": "heeft de technische notities bijgewerkt",
+      "agent_instructions": "heeft de agentinstructies bijgewerkt"
+    },
     "label": "{count, plural, one {Werkitem} other {Werkitems}}",
     "all": "Alle werkitems",
     "edit": "Werkitem bewerken",

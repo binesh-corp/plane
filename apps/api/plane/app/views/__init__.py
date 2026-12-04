@@ -130,6 +130,7 @@ from .issue.base import (
 )
 
 from .issue.activity import IssueActivityEndpoint
+from .issue.log import IssueLogEndpoint, IssueViewLogEndpoint
 
 from .issue.archive import IssueArchiveViewSet, BulkArchiveIssuesEndpoint
 

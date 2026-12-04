@@ -32,11 +32,28 @@ from plane.db.models import (
     WorkspaceMember,
     ProjectTimeTrackingSetting,
     IssueWorklog,
+    IssueLogEvent,
 )
 from plane.db.models.project import ROLE
 from plane.billing.services.entitlements import running_timer_indicator_rejection, time_tracking_rejection
 from plane.utils.running_timers import running_timers_visible_to
 from plane.utils.single_timer import lock_timers_of, running_timer_elsewhere
+from plane.utils.work_item_history import record_change, record_log
+
+
+def _record_logged_time(worklog, actor, verb, old=None, new=None, field="worklog"):
+    """Logged time changes what was spent on the work item, so it is part of its activity."""
+    record_change(
+        worklog.issue,
+        actor.pk,
+        field,
+        verb,
+        f"{verb} a time log",
+        old=old,
+        new=new,
+        old_id=worklog.pk,
+        new_id=worklog.pk,
+    )
 
 
 def _check_can_log_time(user, issue, setting, is_admin=False):
@@ -305,6 +322,7 @@ class IssueWorklogEndpoint(BaseAPIView):
             description=description,
             is_running=False,
         )
+        _record_logged_time(worklog, request.user, "created", new=worklog.duration_seconds)
 
         serializer = IssueWorklogSerializer(worklog)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
@@ -337,11 +355,23 @@ class IssueWorklogDetailEndpoint(BaseAPIView):
         if not (is_owner or is_admin):
             return Response({"error": "اجازه ویرایش این لاگ را ندارید."}, status=status.HTTP_403_FORBIDDEN)
 
+        old_duration, old_description = worklog.duration_seconds, worklog.description or ""
         if "duration_seconds" in request.data:
             worklog.duration_seconds = max(0, int(request.data["duration_seconds"]))
         if "description" in request.data:
             worklog.description = str(request.data["description"])
         worklog.save()
+        if worklog.duration_seconds != old_duration:
+            _record_logged_time(worklog, request.user, "updated", old=old_duration, new=worklog.duration_seconds)
+        if (worklog.description or "") != old_description:
+            _record_logged_time(
+                worklog,
+                request.user,
+                "updated",
+                old=old_description,
+                new=worklog.description or "",
+                field="worklog_description",
+            )
 
         serializer = IssueWorklogSerializer(worklog)
         return Response(serializer.data, status=status.HTTP_200_OK)
@@ -368,6 +398,10 @@ class IssueWorklogDetailEndpoint(BaseAPIView):
         if not (is_owner or is_admin):
             return Response({"error": "اجازه حذف این لاگ را ندارید."}, status=status.HTTP_403_FORBIDDEN)
 
+        duration = worklog.duration_seconds
+        if worklog.is_running and worklog.started_at:
+            duration += max(0, int((timezone.now() - worklog.started_at).total_seconds()))
+        _record_logged_time(worklog, request.user, "deleted", old=duration)
         worklog.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -451,6 +485,7 @@ class IssueTimerStartEndpoint(BaseAPIView):
             existing_on_issue.is_paused = False
             existing_on_issue.started_at = now
             existing_on_issue.save(update_fields=["is_running", "is_paused", "started_at"])
+            record_log(issue, request.user.pk, IssueLogEvent.TIMER_RESUMED)
             return Response(
                 {
                     "message": "تایمر با موفقیت ادامه یافت.",
@@ -476,6 +511,7 @@ class IssueTimerStartEndpoint(BaseAPIView):
             duration_seconds=0,
             description=request.data.get("description", ""),
         )
+        record_log(issue, request.user.pk, IssueLogEvent.TIMER_STARTED)
 
         return Response(
             {
@@ -532,6 +568,7 @@ class IssueTimerPauseEndpoint(BaseAPIView):
         worklog.is_paused = True
         worklog.started_at = None
         worklog.save(update_fields=["duration_seconds", "is_running", "is_paused", "started_at"])
+        record_log(worklog.issue, request.user.pk, IssueLogEvent.TIMER_PAUSED)
 
         return Response(
             {
@@ -580,6 +617,8 @@ class IssueTimerStopEndpoint(BaseAPIView):
             worklog.description = str(description)
 
         worklog.save()
+        # stopping is what turns a timer into logged time
+        _record_logged_time(worklog, request.user, "created", new=worklog.duration_seconds)
 
         serializer = IssueWorklogSerializer(worklog)
         return Response(serializer.data, status=status.HTTP_200_OK)
@@ -604,6 +643,7 @@ class IssueTimerCancelEndpoint(BaseAPIView):
         if not worklog:
             return Response({"error": "تایمر فعالی یافت نشد."}, status=status.HTTP_404_NOT_FOUND)
 
+        record_log(worklog.issue, request.user.pk, IssueLogEvent.TIMER_CANCELLED)
         worklog.delete()
         return Response({"message": "تایمر با موفقیت لغو و حذف شد."}, status=status.HTTP_200_OK)
 

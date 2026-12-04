@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "відкрив(ла) цей робочий елемент",
+      "timer_started": "запустив(ла) таймер",
+      "timer_resumed": "відновив(ла) таймер",
+      "timer_paused": "призупинив(ла) таймер",
+      "timer_cancelled": "скасував(ла) таймер",
+      "subscribed": "підписався(лася) на цей робочий елемент",
+      "unsubscribed": "відписався(лася) від цього робочого елемента",
+      "subscriber_added": "додав(ла) {name} до підписників",
+      "subscriber_removed": "вилучив(ла) {name} з підписників",
+      "reaction_added": "додав(ла) реакцію {value}",
+      "reaction_removed": "вилучив(ла) реакцію {value}",
+      "vote_added": "проголосував(ла) за цей робочий елемент",
+      "vote_removed": "відкликав(ла) голос",
+      "comment_edited": "змінив(ла) коментар",
+      "comment_deleted": "видалив(ла) коментар",
+      "draft_updated": "оновив(ла) чернетку"
+    },
+    "history_change": {
+      "worklog_created": "записав(ла) {value}",
+      "worklog_updated": "змінив(ла) облікований час з {old} на {new}",
+      "worklog_deleted": "видалив(ла) запис часу {value}",
+      "worklog_description": "оновив(ла) нотатку до запису часу",
+      "estimate_value_set": "задав(ла) оцінку {name}: {value}",
+      "estimate_value_removed": "вилучив(ла) оцінку {name} ({value})",
+      "spend_set": "задав(ла) витрати {name}: {value}",
+      "spend_removed": "вилучив(ла) витрати {name} ({value})",
+      "technical_notes": "оновив(ла) технічні нотатки",
+      "agent_instructions": "оновив(ла) інструкції для агента"
+    },
     "label": "{count, plural, one {Робоча одиниця} few {Робочі одиниці} other {Робочих одиниць}}",
     "all": "Усі робочі одиниці",
     "edit": "Редагувати робочу одиницю",

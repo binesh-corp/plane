@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "abrió este elemento de trabajo",
+      "timer_started": "inició un temporizador",
+      "timer_resumed": "reanudó un temporizador",
+      "timer_paused": "pausó un temporizador",
+      "timer_cancelled": "canceló un temporizador",
+      "subscribed": "se suscribió a este elemento de trabajo",
+      "unsubscribed": "canceló la suscripción a este elemento de trabajo",
+      "subscriber_added": "añadió a {name} como suscriptor",
+      "subscriber_removed": "eliminó a {name} de los suscriptores",
+      "reaction_added": "añadió la reacción {value}",
+      "reaction_removed": "eliminó la reacción {value}",
+      "vote_added": "votó en este elemento de trabajo",
+      "vote_removed": "eliminó un voto",
+      "comment_edited": "editó un comentario",
+      "comment_deleted": "eliminó un comentario",
+      "draft_updated": "actualizó el borrador"
+    },
+    "history_change": {
+      "worklog_created": "registró {value}",
+      "worklog_updated": "cambió el tiempo registrado de {old} a {new}",
+      "worklog_deleted": "eliminó un registro de tiempo de {value}",
+      "worklog_description": "actualizó la nota de un registro de tiempo",
+      "estimate_value_set": "estableció la estimación {name} en {value}",
+      "estimate_value_removed": "eliminó la estimación {name} ({value})",
+      "spend_set": "estableció el consumo {name} en {value}",
+      "spend_removed": "eliminó el consumo {name} ({value})",
+      "technical_notes": "actualizó las notas técnicas",
+      "agent_instructions": "actualizó las instrucciones del agente"
+    },
     "label": "{count, plural, one {Elemento de trabajo} other {Elementos de trabajo}}",
     "all": "Todos los elementos de trabajo",
     "edit": "Editar elemento de trabajo",

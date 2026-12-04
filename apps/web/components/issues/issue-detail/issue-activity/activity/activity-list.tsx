@@ -30,6 +30,7 @@ import {
   IssueAttachmentActivity,
   IssueArchivedAtActivity,
   IssueInboxActivity,
+  IssueWorkItemChangeActivity,
 } from "./actions";
 
 type TIssueActivityItem = {
@@ -66,6 +67,8 @@ export const IssueActivityItem = observer(function IssueActivityItem(props: TIss
       return <IssuePriorityActivity {...componentDefaultProps} showIssue={false} />;
     case "estimate_points":
     case "estimate_categories":
+    case "estimate_time":
+    case "estimate_cost":
     case "estimate_point" /* This case is to handle all the older recorded activities for estimates. Field changed from  "estimate_point" -> `estimate_${estimate_type}`*/:
       return <IssueEstimateActivity {...componentDefaultProps} showIssue={false} />;
     case "parent":
@@ -91,6 +94,13 @@ export const IssueActivityItem = observer(function IssueActivityItem(props: TIss
     case "intake":
     case "inbox":
       return <IssueInboxActivity {...componentDefaultProps} />;
+    case "worklog":
+    case "worklog_description":
+    case "estimate_value":
+    case "spend":
+    case "technical_notes":
+    case "agent_instructions":
+      return <IssueWorkItemChangeActivity {...componentDefaultProps} />;
     default:
       return null;
   }

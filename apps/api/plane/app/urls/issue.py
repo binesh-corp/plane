@@ -12,6 +12,8 @@ from plane.app.views import (
     IssueAttachmentEndpoint,
     CommentReactionViewSet,
     IssueActivityEndpoint,
+    IssueLogEndpoint,
+    IssueViewLogEndpoint,
     IssueArchiveViewSet,
     IssueCommentViewSet,
     IssueListEndpoint,
@@ -150,6 +152,16 @@ urlpatterns = [
         "workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/history/",
         IssueActivityEndpoint.as_view(),
         name="project-issue-history",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/logs/",
+        IssueLogEndpoint.as_view(),
+        name="project-issue-logs",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/issues/<uuid:issue_id>/logs/view/",
+        IssueViewLogEndpoint.as_view(),
+        name="project-issue-log-view",
     ),
     ## Issue Activity
     ## IssueComments

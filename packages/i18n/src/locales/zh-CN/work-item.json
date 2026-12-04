@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "打开了此工作项",
+      "timer_started": "启动了计时器",
+      "timer_resumed": "继续了计时器",
+      "timer_paused": "暂停了计时器",
+      "timer_cancelled": "取消了计时器",
+      "subscribed": "订阅了此工作项",
+      "unsubscribed": "取消订阅了此工作项",
+      "subscriber_added": "将{name}添加为订阅者",
+      "subscriber_removed": "将{name}从订阅者中移除",
+      "reaction_added": "添加了表情回应 {value}",
+      "reaction_removed": "移除了表情回应 {value}",
+      "vote_added": "为此工作项投了票",
+      "vote_removed": "撤销了投票",
+      "comment_edited": "编辑了评论",
+      "comment_deleted": "删除了评论",
+      "draft_updated": "更新了草稿"
+    },
+    "history_change": {
+      "worklog_created": "记录了 {value}",
+      "worklog_updated": "将记录时间从 {old} 改为 {new}",
+      "worklog_deleted": "删除了一条 {value} 的时间记录",
+      "worklog_description": "更新了时间记录备注",
+      "estimate_value_set": "将{name}估算设为 {value}",
+      "estimate_value_removed": "移除了{name}估算（{value}）",
+      "spend_set": "将{name}消耗设为 {value}",
+      "spend_removed": "移除了{name}消耗（{value}）",
+      "technical_notes": "更新了技术备注",
+      "agent_instructions": "更新了智能体指令"
+    },
     "label": "{count, plural, one {工作项} other {工作项}}",
     "all": "所有工作项",
     "edit": "编辑工作项",

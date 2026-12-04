@@ -15,6 +15,7 @@ from plane.db.models.estimate import EstimateType
 from plane.utils.estimate_rollup import issue_rollup, summed_value_rejection
 from plane.utils.estimate_spend import parse_spend
 from plane.utils.member_rates import auto_cost_spend, can_see_auto_cost
+from plane.utils.work_item_history import record_estimate_change
 
 
 def _find_issue(slug, project_id, issue_id):
@@ -28,6 +29,16 @@ def _hidden_from_guest(request, project_id, issue):
         project_id=project_id, member=request.user, role=ROLE.GUEST.value, is_active=True
     ).exists()
     return is_guest and not project.guest_view_all_features and issue.created_by_id != request.user.id
+
+
+def _stored_value(model, issue_id, estimate_id):
+    """What is stored for one estimate of a work item, as the text its activity shows."""
+    row = model.objects.filter(issue_id=issue_id, estimate_id=estimate_id).select_related("estimate_point").first()
+    if row is None:
+        return None
+    if row.estimate_point is not None:
+        return row.estimate_point.value
+    return getattr(row, "amount", None)
 
 
 def _auto_spend_row(user, issue, typed_estimate_ids):
@@ -75,7 +86,9 @@ class IssueEstimateValueEndpoint(BaseAPIView):
 
         point_id = request.data.get("estimate_point_id")
         if not point_id:
+            old = _stored_value(IssueEstimateValue, issue_id, estimate_id)
             IssueEstimateValue.objects.filter(issue_id=issue_id, estimate_id=estimate_id).delete(soft=False)
+            record_estimate_change(issue, request.user.pk, "estimate_value", estimate.pk, old, None)
             return Response(status=status.HTTP_204_NO_CONTENT)
 
         summed = summed_value_rejection(issue, estimate)
@@ -87,11 +100,13 @@ class IssueEstimateValueEndpoint(BaseAPIView):
         point = EstimatePoint.objects.filter(pk=point_id, estimate_id=estimate_id).first()
         if point is None:
             return Response({"error": "Estimate point not found"}, status=status.HTTP_400_BAD_REQUEST)
+        old = _stored_value(IssueEstimateValue, issue_id, estimate_id)
         IssueEstimateValue.objects.update_or_create(
             issue_id=issue_id,
             estimate_id=estimate_id,
             defaults={"estimate_point": point, "project_id": project_id, "workspace_id": project.workspace_id},
         )
+        record_estimate_change(issue, request.user.pk, "estimate_value", estimate.pk, old, point.value)
         return Response({"estimate_id": estimate_id, "estimate_point_id": point.pk}, status=status.HTTP_200_OK)
 
 
@@ -124,7 +139,9 @@ class IssueSpendValueEndpoint(BaseAPIView):
 
         fields = parse_spend(estimate, request.data)
         if fields is None:
+            old = _stored_value(IssueSpendValue, issue_id, estimate_id)
             IssueSpendValue.objects.filter(issue_id=issue_id, estimate_id=estimate_id).delete(soft=False)
+            record_estimate_change(issue, request.user.pk, "spend", estimate.pk, old, None)
             return Response(status=status.HTTP_204_NO_CONTENT)
 
         summed = summed_value_rejection(issue, estimate)
@@ -134,10 +151,14 @@ class IssueSpendValueEndpoint(BaseAPIView):
         rejection = estimate_spend_rejection(project.workspace)
         if rejection is not None:
             return Response(rejection, status=status.HTTP_403_FORBIDDEN)
+        old = _stored_value(IssueSpendValue, issue_id, estimate_id)
         row, _created = IssueSpendValue.objects.update_or_create(
             issue_id=issue_id,
             estimate_id=estimate_id,
             defaults={**fields, "project_id": project_id, "workspace_id": project.workspace_id},
+        )
+        record_estimate_change(
+            issue, request.user.pk, "spend", estimate.pk, old, _stored_value(IssueSpendValue, issue_id, estimate_id)
         )
         return Response(
             {"estimate_id": row.estimate_id, "estimate_point_id": row.estimate_point_id, "amount": row.amount},

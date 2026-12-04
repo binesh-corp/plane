@@ -5,12 +5,13 @@
  */
 
 import { observer } from "mobx-react";
+import { orderBy } from "lodash-es";
 // plane imports
 import { EmptyStateCompact } from "@plane/blocks/empty-state";
 import type { E_SORT_ORDER, TActivityFilters } from "@plane/constants";
 import { BASE_ACTIVITY_FILTER_TYPES, EActivityFilterType, filterActivityOnSelectedFilters } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
-import type { TCommentsOperations } from "@plane/types";
+import type { TCommentsOperations, TIssueActivityComment, TIssueLog } from "@plane/types";
 // components
 import { CommentCard } from "@/components/comments/card/root";
 // hooks
@@ -18,6 +19,7 @@ import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // local imports
 import { IssueActivityItem } from "./activity/activity-list";
 import { IssueActivityLoader } from "./loader";
+import { IssueLogItem } from "./log-item";
 
 type TIssueActivityCommentRoot = {
   workspaceSlug: string;
@@ -29,6 +31,8 @@ type TIssueActivityCommentRoot = {
   showAccessSpecifier?: boolean;
   disabled?: boolean;
   sortOrder: E_SORT_ORDER;
+  /** The work item's log; absent when the workspace has none. */
+  logs?: TIssueLog[];
 };
 
 export const IssueActivityCommentRoot = observer(function IssueActivityCommentRoot(props: TIssueActivityCommentRoot) {
@@ -42,6 +46,7 @@ export const IssueActivityCommentRoot = observer(function IssueActivityCommentRo
     projectId,
     disabled,
     sortOrder,
+    logs,
   } = props;
   // translation
   const { t } = useTranslation();
@@ -55,15 +60,32 @@ export const IssueActivityCommentRoot = observer(function IssueActivityCommentRo
 
   if (!activityAndComments) return <IssueActivityLoader />;
 
-  const filteredActivityAndComments = filterActivityOnSelectedFilters(activityAndComments, selectedFilters);
+  const logById = new Map((logs ?? []).map((log) => [log.id, log]));
+  const logItems: TIssueActivityComment[] = (logs ?? []).map((log) => ({
+    id: log.id,
+    activity_type: EActivityFilterType.LOG,
+    created_at: log.created_at,
+  }));
+  const filteredActivityAndComments = orderBy(
+    filterActivityOnSelectedFilters([...activityAndComments, ...logItems], selectedFilters),
+    (item) => new Date(item.created_at || 0),
+    sortOrder
+  );
 
   if (filteredActivityAndComments.length <= 0) {
     const isCommentsOnly = selectedFilters.every((filter) => filter === EActivityFilterType.COMMENT);
+    const isLogOnly = selectedFilters.every((filter) => filter === EActivityFilterType.LOG);
     return (
       <div className="py-6">
         <EmptyStateCompact
           assetKey={isCommentsOnly ? "comment" : "activity"}
-          title={t(isCommentsOnly ? "activity_empty_state.no_comments" : "activity_empty_state.no_activity")}
+          title={t(
+            isCommentsOnly
+              ? "activity_empty_state.no_comments"
+              : isLogOnly
+                ? "activity_empty_state.no_history"
+                : "activity_empty_state.no_activity"
+          )}
         />
       </div>
     );
@@ -77,6 +99,8 @@ export const IssueActivityCommentRoot = observer(function IssueActivityCommentRo
     <div>
       {filteredActivityAndComments.map((activityComment, index) => {
         const comment = getCommentById(activityComment.id);
+        const log = activityComment.activity_type === "LOG" ? logById.get(activityComment.id) : undefined;
+        if (log) return <IssueLogItem key={log.id} log={log} ends={getEnds(index)} />;
         return activityComment.activity_type === "COMMENT" ? (
           <CommentCard
             key={activityComment.id}

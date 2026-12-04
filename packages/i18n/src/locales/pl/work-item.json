@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "otworzył(a) ten element pracy",
+      "timer_started": "uruchomił(a) licznik czasu",
+      "timer_resumed": "wznowił(a) licznik czasu",
+      "timer_paused": "wstrzymał(a) licznik czasu",
+      "timer_cancelled": "anulował(a) licznik czasu",
+      "subscribed": "zasubskrybował(a) ten element pracy",
+      "unsubscribed": "anulował(a) subskrypcję tego elementu pracy",
+      "subscriber_added": "dodał(a) {name} do subskrybentów",
+      "subscriber_removed": "usunął/usunęła {name} z subskrybentów",
+      "reaction_added": "dodał(a) reakcję {value}",
+      "reaction_removed": "usunął/usunęła reakcję {value}",
+      "vote_added": "zagłosował(a) na ten element pracy",
+      "vote_removed": "usunął/usunęła głos",
+      "comment_edited": "edytował(a) komentarz",
+      "comment_deleted": "usunął/usunęła komentarz",
+      "draft_updated": "zaktualizował(a) wersję roboczą"
+    },
+    "history_change": {
+      "worklog_created": "zarejestrował(a) {value}",
+      "worklog_updated": "zmienił(a) zarejestrowany czas z {old} na {new}",
+      "worklog_deleted": "usunął/usunęła wpis czasu {value}",
+      "worklog_description": "zaktualizował(a) notatkę wpisu czasu",
+      "estimate_value_set": "ustawił(a) szacunek {name} na {value}",
+      "estimate_value_removed": "usunął/usunęła szacunek {name} ({value})",
+      "spend_set": "ustawił(a) zużycie {name} na {value}",
+      "spend_removed": "usunął/usunęła zużycie {name} ({value})",
+      "technical_notes": "zaktualizował(a) notatki techniczne",
+      "agent_instructions": "zaktualizował(a) instrukcje dla agenta"
+    },
     "label": "{count, plural, one {Element pracy} few {Elementy pracy} other {Elementów pracy}}",
     "all": "Wszystkie elementy pracy",
     "edit": "Edytuj element pracy",

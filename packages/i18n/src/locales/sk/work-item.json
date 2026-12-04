@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "otvoril(a) túto pracovnú položku",
+      "timer_started": "spustil(a) časovač",
+      "timer_resumed": "obnovil(a) časovač",
+      "timer_paused": "pozastavil(a) časovač",
+      "timer_cancelled": "zrušil(a) časovač",
+      "subscribed": "začal(a) odoberať túto pracovnú položku",
+      "unsubscribed": "prestal(a) odoberať túto pracovnú položku",
+      "subscriber_added": "pridal(a) používateľa {name} medzi odberateľov",
+      "subscriber_removed": "odstránil(a) používateľa {name} z odberateľov",
+      "reaction_added": "pridal(a) reakciu {value}",
+      "reaction_removed": "odstránil(a) reakciu {value}",
+      "vote_added": "hlasoval(a) za túto pracovnú položku",
+      "vote_removed": "odstránil(a) hlas",
+      "comment_edited": "upravil(a) komentár",
+      "comment_deleted": "odstránil(a) komentár",
+      "draft_updated": "aktualizoval(a) koncept"
+    },
+    "history_change": {
+      "worklog_created": "zaznamenal(a) {value}",
+      "worklog_updated": "zmenil(a) zaznamenaný čas z {old} na {new}",
+      "worklog_deleted": "odstránil(a) časový záznam {value}",
+      "worklog_description": "aktualizoval(a) poznámku časového záznamu",
+      "estimate_value_set": "nastavil(a) odhad {name} na {value}",
+      "estimate_value_removed": "odstránil(a) odhad {name} ({value})",
+      "spend_set": "nastavil(a) vynaložené {name} na {value}",
+      "spend_removed": "odstránil(a) vynaložené {name} ({value})",
+      "technical_notes": "aktualizoval(a) technické poznámky",
+      "agent_instructions": "aktualizoval(a) pokyny pre agenta"
+    },
     "label": "{count, plural, one {Pracovná položka} few {Pracovné položky} other {Pracovných položiek}}",
     "all": "Všetky pracovné položky",
     "edit": "Upraviť pracovnú položku",

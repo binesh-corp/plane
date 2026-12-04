@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "отвори този работен елемент",
+      "timer_started": "стартира таймер",
+      "timer_resumed": "продължи таймер",
+      "timer_paused": "постави таймер на пауза",
+      "timer_cancelled": "отмени таймер",
+      "subscribed": "се абонира за този работен елемент",
+      "unsubscribed": "се отписа от този работен елемент",
+      "subscriber_added": "добави {name} като абонат",
+      "subscriber_removed": "премахна {name} от абонатите",
+      "reaction_added": "добави реакцията {value}",
+      "reaction_removed": "премахна реакцията {value}",
+      "vote_added": "гласува за този работен елемент",
+      "vote_removed": "премахна глас",
+      "comment_edited": "редактира коментар",
+      "comment_deleted": "изтри коментар",
+      "draft_updated": "обнови черновата"
+    },
+    "history_change": {
+      "worklog_created": "отчете {value}",
+      "worklog_updated": "промени отчетеното време от {old} на {new}",
+      "worklog_deleted": "изтри запис за време от {value}",
+      "worklog_description": "обнови бележка към запис за време",
+      "estimate_value_set": "зададе оценка {name} на {value}",
+      "estimate_value_removed": "премахна оценка {name} ({value})",
+      "spend_set": "зададе изразходвано {name} на {value}",
+      "spend_removed": "премахна изразходвано {name} ({value})",
+      "technical_notes": "обнови техническите бележки",
+      "agent_instructions": "обнови инструкциите за агента"
+    },
     "label": "{count, plural, one {Работен елемент} other {Работни елементи}}",
     "all": "Всички работни елементи",
     "edit": "Редактирай работния елемент",

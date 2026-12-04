@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "ha aperto questo elemento di lavoro",
+      "timer_started": "ha avviato un timer",
+      "timer_resumed": "ha ripreso un timer",
+      "timer_paused": "ha messo in pausa un timer",
+      "timer_cancelled": "ha annullato un timer",
+      "subscribed": "si è iscritto a questo elemento di lavoro",
+      "unsubscribed": "ha annullato l'iscrizione a questo elemento di lavoro",
+      "subscriber_added": "ha aggiunto {name} agli iscritti",
+      "subscriber_removed": "ha rimosso {name} dagli iscritti",
+      "reaction_added": "ha aggiunto la reazione {value}",
+      "reaction_removed": "ha rimosso la reazione {value}",
+      "vote_added": "ha votato questo elemento di lavoro",
+      "vote_removed": "ha rimosso un voto",
+      "comment_edited": "ha modificato un commento",
+      "comment_deleted": "ha eliminato un commento",
+      "draft_updated": "ha aggiornato la bozza"
+    },
+    "history_change": {
+      "worklog_created": "ha registrato {value}",
+      "worklog_updated": "ha cambiato il tempo registrato da {old} a {new}",
+      "worklog_deleted": "ha eliminato una registrazione di tempo di {value}",
+      "worklog_description": "ha aggiornato la nota di una registrazione di tempo",
+      "estimate_value_set": "ha impostato la stima {name} a {value}",
+      "estimate_value_removed": "ha rimosso la stima {name} ({value})",
+      "spend_set": "ha impostato il consumo {name} a {value}",
+      "spend_removed": "ha rimosso il consumo {name} ({value})",
+      "technical_notes": "ha aggiornato le note tecniche",
+      "agent_instructions": "ha aggiornato le istruzioni per l'agente"
+    },
     "label": "{count, plural, one {Elemento di lavoro} other {Elementi di lavoro}}",
     "all": "Tutti gli elementi di lavoro",
     "edit": "Modifica elemento di lavoro",

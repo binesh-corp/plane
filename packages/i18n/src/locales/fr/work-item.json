@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "a ouvert cet élément de travail",
+      "timer_started": "a démarré un minuteur",
+      "timer_resumed": "a repris un minuteur",
+      "timer_paused": "a mis un minuteur en pause",
+      "timer_cancelled": "a annulé un minuteur",
+      "subscribed": "s'est abonné à cet élément de travail",
+      "unsubscribed": "s'est désabonné de cet élément de travail",
+      "subscriber_added": "a ajouté {name} aux abonnés",
+      "subscriber_removed": "a retiré {name} des abonnés",
+      "reaction_added": "a ajouté la réaction {value}",
+      "reaction_removed": "a retiré la réaction {value}",
+      "vote_added": "a voté pour cet élément de travail",
+      "vote_removed": "a retiré un vote",
+      "comment_edited": "a modifié un commentaire",
+      "comment_deleted": "a supprimé un commentaire",
+      "draft_updated": "a mis à jour le brouillon"
+    },
+    "history_change": {
+      "worklog_created": "a saisi {value}",
+      "worklog_updated": "a changé le temps saisi de {old} à {new}",
+      "worklog_deleted": "a supprimé une saisie de temps de {value}",
+      "worklog_description": "a mis à jour la note d'une saisie de temps",
+      "estimate_value_set": "a défini l'estimation {name} sur {value}",
+      "estimate_value_removed": "a retiré l'estimation {name} ({value})",
+      "spend_set": "a défini la consommation {name} sur {value}",
+      "spend_removed": "a retiré la consommation {name} ({value})",
+      "technical_notes": "a mis à jour les notes techniques",
+      "agent_instructions": "a mis à jour les instructions de l'agent"
+    },
     "label": "{count, plural, one {Élément de travail} other {Éléments de travail}}",
     "all": "Tous les éléments de travail",
     "edit": "Modifier l’élément de travail",

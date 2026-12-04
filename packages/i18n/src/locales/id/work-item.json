@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "membuka item kerja ini",
+      "timer_started": "memulai timer",
+      "timer_resumed": "melanjutkan timer",
+      "timer_paused": "menjeda timer",
+      "timer_cancelled": "membatalkan timer",
+      "subscribed": "berlangganan item kerja ini",
+      "unsubscribed": "berhenti berlangganan item kerja ini",
+      "subscriber_added": "menambahkan {name} sebagai pelanggan",
+      "subscriber_removed": "menghapus {name} dari pelanggan",
+      "reaction_added": "menambahkan reaksi {value}",
+      "reaction_removed": "menghapus reaksi {value}",
+      "vote_added": "memberikan suara pada item kerja ini",
+      "vote_removed": "menghapus suara",
+      "comment_edited": "mengedit komentar",
+      "comment_deleted": "menghapus komentar",
+      "draft_updated": "memperbarui draf"
+    },
+    "history_change": {
+      "worklog_created": "mencatat {value}",
+      "worklog_updated": "mengubah waktu tercatat dari {old} menjadi {new}",
+      "worklog_deleted": "menghapus catatan waktu {value}",
+      "worklog_description": "memperbarui keterangan catatan waktu",
+      "estimate_value_set": "menetapkan estimasi {name} menjadi {value}",
+      "estimate_value_removed": "menghapus estimasi {name} ({value})",
+      "spend_set": "menetapkan pemakaian {name} menjadi {value}",
+      "spend_removed": "menghapus pemakaian {name} ({value})",
+      "technical_notes": "memperbarui catatan teknis",
+      "agent_instructions": "memperbarui instruksi agen"
+    },
     "label": "{count, plural, one {Item Kerja} other {Item Kerja}}",
     "all": "Semua Item Kerja",
     "edit": "Edit item kerja",

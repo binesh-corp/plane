@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "abriu este item de trabalho",
+      "timer_started": "iniciou um cronômetro",
+      "timer_resumed": "retomou um cronômetro",
+      "timer_paused": "pausou um cronômetro",
+      "timer_cancelled": "cancelou um cronômetro",
+      "subscribed": "inscreveu-se neste item de trabalho",
+      "unsubscribed": "cancelou a inscrição neste item de trabalho",
+      "subscriber_added": "adicionou {name} aos inscritos",
+      "subscriber_removed": "removeu {name} dos inscritos",
+      "reaction_added": "adicionou a reação {value}",
+      "reaction_removed": "removeu a reação {value}",
+      "vote_added": "votou neste item de trabalho",
+      "vote_removed": "removeu um voto",
+      "comment_edited": "editou um comentário",
+      "comment_deleted": "excluiu um comentário",
+      "draft_updated": "atualizou o rascunho"
+    },
+    "history_change": {
+      "worklog_created": "registrou {value}",
+      "worklog_updated": "alterou o tempo registrado de {old} para {new}",
+      "worklog_deleted": "excluiu um registro de tempo de {value}",
+      "worklog_description": "atualizou a nota de um registro de tempo",
+      "estimate_value_set": "definiu a estimativa {name} como {value}",
+      "estimate_value_removed": "removeu a estimativa {name} ({value})",
+      "spend_set": "definiu o consumo {name} como {value}",
+      "spend_removed": "removeu o consumo {name} ({value})",
+      "technical_notes": "atualizou as notas técnicas",
+      "agent_instructions": "atualizou as instruções do agente"
+    },
     "label": "{count, plural, one {Item de trabalho} other {Itens de trabalho}}",
     "all": "Todos os Itens de trabalho",
     "edit": "Editar item de trabalho",

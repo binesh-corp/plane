@@ -4,8 +4,9 @@
 
 """A user has at most one running timer, whatever the project or workspace."""
 
-from plane.db.models import IssueWorklog, ProjectMember, User
+from plane.db.models import IssueLogEvent, IssueWorklog, ProjectMember, User
 from plane.db.models.project import ROLE
+from plane.utils.work_item_history import record_log
 
 
 def lock_timers_of(user):
@@ -46,6 +47,7 @@ def running_timer_elsewhere(user, issue, now):
             worklog.is_paused = True
             worklog.started_at = None
             worklog.save(update_fields=["duration_seconds", "is_running", "is_paused", "started_at"])
+            record_log(worklog.issue, user.pk, IssueLogEvent.TIMER_PAUSED)
             continue
         return {
             "workspace_slug": worklog.workspace.slug,

@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "a deschis acest element de lucru",
+      "timer_started": "a pornit un cronometru",
+      "timer_resumed": "a reluat un cronometru",
+      "timer_paused": "a pus un cronometru în pauză",
+      "timer_cancelled": "a anulat un cronometru",
+      "subscribed": "s-a abonat la acest element de lucru",
+      "unsubscribed": "s-a dezabonat de la acest element de lucru",
+      "subscriber_added": "a adăugat pe {name} la abonați",
+      "subscriber_removed": "a eliminat pe {name} dintre abonați",
+      "reaction_added": "a adăugat reacția {value}",
+      "reaction_removed": "a eliminat reacția {value}",
+      "vote_added": "a votat acest element de lucru",
+      "vote_removed": "a eliminat un vot",
+      "comment_edited": "a editat un comentariu",
+      "comment_deleted": "a șters un comentariu",
+      "draft_updated": "a actualizat ciorna"
+    },
+    "history_change": {
+      "worklog_created": "a înregistrat {value}",
+      "worklog_updated": "a schimbat timpul înregistrat din {old} în {new}",
+      "worklog_deleted": "a șters o înregistrare de timp de {value}",
+      "worklog_description": "a actualizat nota unei înregistrări de timp",
+      "estimate_value_set": "a setat estimarea {name} la {value}",
+      "estimate_value_removed": "a eliminat estimarea {name} ({value})",
+      "spend_set": "a setat consumul {name} la {value}",
+      "spend_removed": "a eliminat consumul {name} ({value})",
+      "technical_notes": "a actualizat notele tehnice",
+      "agent_instructions": "a actualizat instrucțiunile agentului"
+    },
     "label": "{count, plural, one {Activitate} other {Activități}}",
     "all": "Toate activitățile",
     "edit": "Editează activitatea",

@@ -10,8 +10,12 @@ Only the leaves below it count. Categories cannot be added up, so they stay a ch
 # Python imports
 from decimal import Decimal, InvalidOperation
 
+# Third party imports
+from crum import get_current_user
+
 # Module imports
 from plane.billing.services.entitlements import estimate_rollup_enabled
+from plane.utils.work_item_history import record_estimate_change
 from plane.db.models import Estimate, Issue, IssueEstimateValue, IssueSpendValue
 from plane.db.models.estimate import EstimateType
 from plane.utils.member_rates import auto_cost_spend, can_see_auto_cost
@@ -45,11 +49,20 @@ def clear_own_values(issue_id) -> None:
     issue = Issue.objects.filter(pk=issue_id).select_related("workspace", "estimate_point__estimate").first()
     if issue is None or not has_sub_items(issue_id) or not estimate_rollup_enabled(issue.workspace):
         return
-    if issue.estimate_point is not None and issue.estimate_point.estimate.type in SUMMED_TYPES:
+    # whoever added the sub-work item is the one who cleared these
+    user = get_current_user()
+    actor_id = user.pk if user is not None and user.is_authenticated else None
+    point = issue.estimate_point
+    if point is not None and point.estimate.type in SUMMED_TYPES:
         # an update, so that clearing does not run the save hooks of the parent
         Issue.objects.filter(pk=issue_id).update(estimate_point=None)
-    for model in (IssueEstimateValue, IssueSpendValue):
-        model.objects.filter(issue_id=issue_id, estimate__type__in=SUMMED_TYPES).delete(soft=False)
+        record_estimate_change(issue, actor_id, f"estimate_{point.estimate.type}", point.estimate_id, point.value, None)
+    for model, field in ((IssueEstimateValue, "estimate_value"), (IssueSpendValue, "spend")):
+        rows = model.objects.filter(issue_id=issue_id, estimate__type__in=SUMMED_TYPES)
+        for row in rows.select_related("estimate_point"):
+            old = row.estimate_point.value if row.estimate_point is not None else getattr(row, "amount", None)
+            record_estimate_change(issue, actor_id, field, row.estimate_id, old, None)
+        rows.delete(soft=False)
 
 
 def _leaf_ids(issue) -> list:

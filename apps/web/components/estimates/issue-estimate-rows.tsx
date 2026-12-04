@@ -65,6 +65,7 @@ export const IssueEstimateRows = observer(function IssueEstimateRows(props: Prop
   const {
     issue: { getIssueById },
     subIssues: { subIssuesByIssueId },
+    fetchActivities,
   } = useIssueDetail();
   const canSum = useCanSumEstimates(workspaceSlug);
   const subCount = getIssueById(issueId)?.sub_issues_count ?? 0;
@@ -93,6 +94,7 @@ export const IssueEstimateRows = observer(function IssueEstimateRows(props: Prop
     } catch {
       showError();
     }
+    void fetchActivities(workspaceSlug, projectId, issueId, "mutate");
     await mutateSpend();
   };
 
@@ -107,6 +109,7 @@ export const IssueEstimateRows = observer(function IssueEstimateRows(props: Prop
     } catch {
       showError();
     }
+    void fetchActivities(workspaceSlug, projectId, issueId, "mutate");
     await mutate();
   };
 

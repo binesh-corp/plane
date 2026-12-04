@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "открыл(а) этот рабочий элемент",
+      "timer_started": "запустил(а) таймер",
+      "timer_resumed": "возобновил(а) таймер",
+      "timer_paused": "приостановил(а) таймер",
+      "timer_cancelled": "отменил(а) таймер",
+      "subscribed": "подписался(ась) на этот рабочий элемент",
+      "unsubscribed": "отписался(ась) от этого рабочего элемента",
+      "subscriber_added": "добавил(а) {name} в подписчики",
+      "subscriber_removed": "удалил(а) {name} из подписчиков",
+      "reaction_added": "добавил(а) реакцию {value}",
+      "reaction_removed": "удалил(а) реакцию {value}",
+      "vote_added": "проголосовал(а) за этот рабочий элемент",
+      "vote_removed": "отозвал(а) голос",
+      "comment_edited": "изменил(а) комментарий",
+      "comment_deleted": "удалил(а) комментарий",
+      "draft_updated": "обновил(а) черновик"
+    },
+    "history_change": {
+      "worklog_created": "записал(а) {value}",
+      "worklog_updated": "изменил(а) учтённое время с {old} на {new}",
+      "worklog_deleted": "удалил(а) запись времени {value}",
+      "worklog_description": "обновил(а) заметку к записи времени",
+      "estimate_value_set": "задал(а) оценку {name}: {value}",
+      "estimate_value_removed": "удалил(а) оценку {name} ({value})",
+      "spend_set": "задал(а) расход {name}: {value}",
+      "spend_removed": "удалил(а) расход {name} ({value})",
+      "technical_notes": "обновил(а) технические заметки",
+      "agent_instructions": "обновил(а) инструкции для агента"
+    },
     "label": "{count, plural, one {Рабочий элемент} other {Рабочие элементы}}",
     "all": "Все рабочие элементы",
     "edit": "Редактировать рабочий элемент",

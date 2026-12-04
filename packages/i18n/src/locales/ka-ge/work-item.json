@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "გახსნა ეს სამუშაო ელემენტი",
+      "timer_started": "ჩართო ტაიმერი",
+      "timer_resumed": "განაახლა ტაიმერი",
+      "timer_paused": "დააპაუზა ტაიმერი",
+      "timer_cancelled": "გააუქმა ტაიმერი",
+      "subscribed": "გამოიწერა ეს სამუშაო ელემენტი",
+      "unsubscribed": "გააუქმა ამ სამუშაო ელემენტის გამოწერა",
+      "subscriber_added": "დაამატა {name} გამომწერებში",
+      "subscriber_removed": "წაშალა {name} გამომწერებიდან",
+      "reaction_added": "დაამატა რეაქცია {value}",
+      "reaction_removed": "წაშალა რეაქცია {value}",
+      "vote_added": "ხმა მისცა ამ სამუშაო ელემენტს",
+      "vote_removed": "წაშალა ხმა",
+      "comment_edited": "შეასწორა კომენტარი",
+      "comment_deleted": "წაშალა კომენტარი",
+      "draft_updated": "განაახლა მონახაზი"
+    },
+    "history_change": {
+      "worklog_created": "აღრიცხა {value}",
+      "worklog_updated": "შეცვალა აღრიცხული დრო {old}-დან {new}-მდე",
+      "worklog_deleted": "წაშალა დროის ჩანაწერი {value}",
+      "worklog_description": "განაახლა დროის ჩანაწერის შენიშვნა",
+      "estimate_value_set": "დააყენა შეფასება {name}: {value}",
+      "estimate_value_removed": "წაშალა შეფასება {name} ({value})",
+      "spend_set": "დააყენა დახარჯული {name}: {value}",
+      "spend_removed": "წაშალა დახარჯული {name} ({value})",
+      "technical_notes": "განაახლა ტექნიკური შენიშვნები",
+      "agent_instructions": "განაახლა აგენტის ინსტრუქციები"
+    },
     "label": "{count, plural, one {სამუშაო ელემენტი} other {სამუშაო ელემენტები}}",
     "all": "ყველა სამუშაო ელემენტი",
     "edit": "სამუშაო ელემენტის რედაქტირება",

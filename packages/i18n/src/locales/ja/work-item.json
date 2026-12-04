@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "この作業項目を開きました",
+      "timer_started": "タイマーを開始しました",
+      "timer_resumed": "タイマーを再開しました",
+      "timer_paused": "タイマーを一時停止しました",
+      "timer_cancelled": "タイマーをキャンセルしました",
+      "subscribed": "この作業項目の購読を開始しました",
+      "unsubscribed": "この作業項目の購読を解除しました",
+      "subscriber_added": "{name}を購読者に追加しました",
+      "subscriber_removed": "{name}を購読者から削除しました",
+      "reaction_added": "リアクション{value}を追加しました",
+      "reaction_removed": "リアクション{value}を削除しました",
+      "vote_added": "この作業項目に投票しました",
+      "vote_removed": "投票を取り消しました",
+      "comment_edited": "コメントを編集しました",
+      "comment_deleted": "コメントを削除しました",
+      "draft_updated": "下書きを更新しました"
+    },
+    "history_change": {
+      "worklog_created": "{value}を記録しました",
+      "worklog_updated": "記録時間を{old}から{new}に変更しました",
+      "worklog_deleted": "{value}の時間記録を削除しました",
+      "worklog_description": "時間記録のメモを更新しました",
+      "estimate_value_set": "{name}の見積もりを{value}に設定しました",
+      "estimate_value_removed": "{name}の見積もりを削除しました（{value}）",
+      "spend_set": "{name}の消費量を{value}に設定しました",
+      "spend_removed": "{name}の消費量を削除しました（{value}）",
+      "technical_notes": "技術メモを更新しました",
+      "agent_instructions": "エージェントへの指示を更新しました"
+    },
     "label": "{count, plural, one {作業項目} other {作業項目}}",
     "all": "すべての作業項目",
     "edit": "作業項目を編集",

@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "đã mở hạng mục công việc này",
+      "timer_started": "đã bắt đầu bộ đếm giờ",
+      "timer_resumed": "đã tiếp tục bộ đếm giờ",
+      "timer_paused": "đã tạm dừng bộ đếm giờ",
+      "timer_cancelled": "đã hủy bộ đếm giờ",
+      "subscribed": "đã đăng ký theo dõi hạng mục công việc này",
+      "unsubscribed": "đã hủy theo dõi hạng mục công việc này",
+      "subscriber_added": "đã thêm {name} vào người theo dõi",
+      "subscriber_removed": "đã xóa {name} khỏi người theo dõi",
+      "reaction_added": "đã thêm biểu cảm {value}",
+      "reaction_removed": "đã xóa biểu cảm {value}",
+      "vote_added": "đã bình chọn cho hạng mục công việc này",
+      "vote_removed": "đã bỏ một bình chọn",
+      "comment_edited": "đã sửa một bình luận",
+      "comment_deleted": "đã xóa một bình luận",
+      "draft_updated": "đã cập nhật bản nháp"
+    },
+    "history_change": {
+      "worklog_created": "đã ghi {value}",
+      "worklog_updated": "đã đổi thời gian đã ghi từ {old} thành {new}",
+      "worklog_deleted": "đã xóa bản ghi thời gian {value}",
+      "worklog_description": "đã cập nhật ghi chú của bản ghi thời gian",
+      "estimate_value_set": "đã đặt ước tính {name} thành {value}",
+      "estimate_value_removed": "đã xóa ước tính {name} ({value})",
+      "spend_set": "đã đặt mức tiêu hao {name} thành {value}",
+      "spend_removed": "đã xóa mức tiêu hao {name} ({value})",
+      "technical_notes": "đã cập nhật ghi chú kỹ thuật",
+      "agent_instructions": "đã cập nhật hướng dẫn cho tác nhân"
+    },
     "label": "{count, plural, one {mục công việc} other {mục công việc}}",
     "all": "Tất cả mục công việc",
     "edit": "Chỉnh sửa mục công việc",

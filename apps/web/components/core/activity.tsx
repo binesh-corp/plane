@@ -34,6 +34,7 @@ import type { IIssueActivity } from "@plane/types";
 import { renderFormattedDate, generateWorkItemLink, capitalizeFirstLetter } from "@plane/utils";
 import type { CalendarSystem } from "@plane/blocks/property-select";
 // helpers
+import { WorkItemChangeMessage } from "@/components/issues/issue-detail/issue-activity/change-message";
 import { useLabel } from "@/hooks/store/use-label";
 import { useUserProfile } from "@/hooks/store/user";
 import { usePlatformOS } from "@/hooks/use-platform-os";
@@ -753,6 +754,27 @@ const activityDetails: {
     ),
     icon: <IntakeOutline className="size-3 text-secondary" aria-hidden="true" />,
   },
+  ...Object.fromEntries(
+    ["worklog", "worklog_description", "estimate_value", "spend", "technical_notes", "agent_instructions"].map(
+      (field) => [
+        field,
+        {
+          message: (activity: IIssueActivity, showIssue: boolean) => (
+            <>
+              <WorkItemChangeMessage change={activity} />
+              {showIssue && (
+                <>
+                  {" "}
+                  <IssueLink activity={activity} />
+                </>
+              )}
+            </>
+          ),
+          icon: <EstimateOutline className="size-3 text-secondary" aria-hidden="true" />,
+        },
+      ]
+    )
+  ),
 };
 
 export function ActivityIcon({ activity }: { activity: IIssueActivity }) {
