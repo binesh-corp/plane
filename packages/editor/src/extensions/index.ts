@@ -4,6 +4,7 @@
  * See the LICENSE file for details.
  */
 
+export * from "./references";
 export * from "./callout";
 export * from "./code";
 export * from "./code-inline";

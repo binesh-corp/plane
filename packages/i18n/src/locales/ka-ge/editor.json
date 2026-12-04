@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "სამუშაო ელემენტები",
+    "modules": "მოდულები",
+    "labels": "იარლიყები",
+    "create_label": "იარლიყის „{name}“ შექმნა",
+    "loading": "იტვირთება…",
+    "no_results": "შედეგები არ არის",
+    "create_failed": {
+      "title": "იარლიყის შექმნა ვერ მოხერხდა",
+      "description": "რაღაც შეცდომა მოხდა. სცადეთ თავიდან."
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Drop files here or click to upload"

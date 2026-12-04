@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "Робочі одиниці",
+    "modules": "Модулі",
+    "labels": "Мітки",
+    "create_label": "Створити мітку «{name}»",
+    "loading": "Завантаження…",
+    "no_results": "Нічого не знайдено",
+    "create_failed": {
+      "title": "Не вдалося створити мітку",
+      "description": "Щось пішло не так. Спробуйте ще раз."
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Перетягніть для завантаження зовнішніх файлів"

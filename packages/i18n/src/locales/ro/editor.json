@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "Activități",
+    "modules": "Module",
+    "labels": "Etichete",
+    "create_label": "Creează eticheta „{name}”",
+    "loading": "Se încarcă…",
+    "no_results": "Niciun rezultat",
+    "create_failed": {
+      "title": "Eticheta nu a putut fi creată",
+      "description": "Ceva nu a funcționat. Încercați din nou."
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Trageți și plasați pentru a încărca fișiere externe"

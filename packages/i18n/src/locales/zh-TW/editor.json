@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "工作事項",
+    "modules": "模組",
+    "labels": "標籤",
+    "create_label": "建立標籤「{name}」",
+    "loading": "載入中…",
+    "no_results": "沒有結果",
+    "create_failed": {
+      "title": "無法建立標籤",
+      "description": "發生錯誤，請再試一次。"
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "拖拽上傳外部檔案"

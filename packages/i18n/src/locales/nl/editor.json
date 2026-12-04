@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "Werkitems",
+    "modules": "Modules",
+    "labels": "Labels",
+    "create_label": "Label ‘{name}’ aanmaken",
+    "loading": "Laden…",
+    "no_results": "Geen resultaten",
+    "create_failed": {
+      "title": "Label kon niet worden aangemaakt",
+      "description": "Er is iets misgegaan. Probeer het opnieuw."
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Sleep bestanden hierheen of klik om te uploaden"

@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "İş Öğeleri",
+    "modules": "Modüller",
+    "labels": "Etiketler",
+    "create_label": "\"{name}\" etiketini oluştur",
+    "loading": "Yükleniyor…",
+    "no_results": "Sonuç yok",
+    "create_failed": {
+      "title": "Etiket oluşturulamadı",
+      "description": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Harici dosyaları yüklemek için sürükle ve bırak"

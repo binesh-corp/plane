@@ -5,7 +5,12 @@
 from django.urls import path
 
 
-from plane.app.views import GlobalSearchEndpoint, IssueSearchEndpoint, SearchEndpoint
+from plane.app.views import (
+    EditorReferenceSearchEndpoint,
+    GlobalSearchEndpoint,
+    IssueSearchEndpoint,
+    SearchEndpoint,
+)
 
 
 urlpatterns = [
@@ -23,5 +28,10 @@ urlpatterns = [
         "workspaces/<str:slug>/entity-search/",
         SearchEndpoint.as_view(),
         name="entity-search",
+    ),
+    path(
+        "workspaces/<str:slug>/editor-references/",
+        EditorReferenceSearchEndpoint.as_view(),
+        name="editor-reference-search",
     ),
 ]

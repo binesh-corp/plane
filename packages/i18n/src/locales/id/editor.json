@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "Item kerja",
+    "modules": "Modul",
+    "labels": "Label",
+    "create_label": "Buat label \"{name}\"",
+    "loading": "Memuat…",
+    "no_results": "Tidak ada hasil",
+    "create_failed": {
+      "title": "Gagal membuat label",
+      "description": "Terjadi kesalahan. Silakan coba lagi."
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Seret dan lepas untuk mengunggah file eksternal"

@@ -18,6 +18,7 @@ import type { IEditorProps, TEditorAsset, TFileHandler } from "@/types";
 
 type TActiveDropbarExtensions =
   | CORE_EXTENSIONS.MENTION
+  | CORE_EXTENSIONS.REFERENCES
   | CORE_EXTENSIONS.EMOJI
   | CORE_EXTENSIONS.SLASH_COMMANDS
   | CORE_EXTENSIONS.TABLE
@@ -116,9 +117,9 @@ export const UtilityExtension = (props: Props) => {
               uniqueAssets.add(args.asset);
             }
           } else if ("idToRemove" in args) {
-            const asset = this.storage.assetsList.find((asset) => asset.id === args.idToRemove);
-            if (asset) {
-              uniqueAssets.delete(asset);
+            const removed = this.storage.assetsList.find((asset) => asset.id === args.idToRemove);
+            if (removed) {
+              uniqueAssets.delete(removed);
             }
           }
           this.storage.assetsList = Array.from(uniqueAssets);

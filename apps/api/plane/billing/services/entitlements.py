@@ -53,6 +53,8 @@ ESTIMATE_ROLLUP_FLAG_CODE = "estimate_rollup"
 RUNNING_TIMER_INDICATOR_FLAG_CODE = "running_timer_indicator"
 MEMBER_HOURLY_RATE_FLAG_CODE = "member_hourly_rate"
 WORK_ITEM_LOG_FLAG_CODE = "work_item_log"
+EDITOR_REFERENCES_FLAG_CODE = "editor_references"
+EDITOR_REFERENCES_NOT_IN_PLAN_MESSAGE = "ارجاع سریع در کامنت‌ها (! و #) در پلن این ورک‌اسپیس فعال نیست."
 WORK_ITEM_LOG_NOT_IN_PLAN_MESSAGE = "گزارش سوابق تسک (Log) در پلن این ورک‌اسپیس فعال نیست."
 MEMBER_HOURLY_RATE_NOT_IN_PLAN_MESSAGE = "تعیین نرخ ساعتی اعضا در پلن این ورک‌اسپیس فعال نیست."
 RUNNING_TIMER_INDICATOR_NOT_IN_PLAN_MESSAGE = "نمایش تایمرهای فعال روی تسک‌ها در پلن این ورک‌اسپیس فعال نیست."
@@ -508,6 +510,10 @@ def member_hourly_rate_rejection(workspace) -> Optional[Dict[str, Any]]:
 
 def work_item_log_rejection(workspace) -> Optional[Dict[str, Any]]:
     return feature_gate_rejection(workspace, WORK_ITEM_LOG_FLAG_CODE, message=WORK_ITEM_LOG_NOT_IN_PLAN_MESSAGE)
+
+
+def editor_references_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(workspace, EDITOR_REFERENCES_FLAG_CODE, message=EDITOR_REFERENCES_NOT_IN_PLAN_MESSAGE)
 
 
 def running_timer_indicator_rejection(workspace) -> Optional[Dict[str, Any]]:

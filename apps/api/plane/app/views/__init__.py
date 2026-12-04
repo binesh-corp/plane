@@ -182,6 +182,7 @@ from .page.version import PageVersionEndpoint
 
 from .search.base import GlobalSearchEndpoint, SearchEndpoint
 from .search.issue import IssueSearchEndpoint
+from .search.reference import EditorReferenceSearchEndpoint
 
 
 from .external.base import (

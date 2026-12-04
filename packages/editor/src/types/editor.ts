@@ -32,6 +32,7 @@ import type {
   TFileHandler,
   TMentionHandler,
   TRealtimeConfig,
+  TReferenceHandler,
   TServerHandler,
   TUserDetails,
   TExtendedEditorRefApi,
@@ -191,7 +192,9 @@ export type IEditorProps = {
   workItemIdentifier?: string | null;
 };
 
-export type ILiteTextEditorProps = IEditorProps;
+export type ILiteTextEditorProps = IEditorProps & {
+  referenceHandler?: TReferenceHandler;
+};
 
 export type IRichTextEditorProps = IEditorProps & {
   dragDropEnabled?: boolean;

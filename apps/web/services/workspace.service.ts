@@ -20,6 +20,7 @@ import type {
   TIssuesResponse,
   TLink,
   TSearchResponse,
+  TEditorReferenceResponse,
   TSearchEntityRequestPayload,
   TWidgetEntityData,
   TActivityEntityData,
@@ -321,6 +322,17 @@ export class WorkspaceService extends APIService {
 
   async deleteWorkspaceLink(workspaceSlug: string, linkId: string): Promise<void> {
     return this.delete(`/api/workspaces/${workspaceSlug}/quick-links/${linkId}/`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async searchEditorReferences(
+    workspaceSlug: string,
+    params: { type: "item" | "label"; query: string; project_id?: string }
+  ): Promise<TEditorReferenceResponse> {
+    return this.get(`/api/workspaces/${workspaceSlug}/editor-references/`, { params })
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;

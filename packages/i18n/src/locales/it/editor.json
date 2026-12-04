@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "Elementi di lavoro",
+    "modules": "Moduli",
+    "labels": "Etichette",
+    "create_label": "Crea l’etichetta «{name}»",
+    "loading": "Caricamento…",
+    "no_results": "Nessun risultato",
+    "create_failed": {
+      "title": "Impossibile creare l’etichetta",
+      "description": "Qualcosa è andato storto. Riprovi."
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Trascina e rilascia per caricare file esterni"

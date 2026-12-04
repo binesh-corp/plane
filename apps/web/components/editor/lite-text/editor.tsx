@@ -17,7 +17,7 @@ import { cn, isCommentEmpty } from "@plane/utils";
 import { EditorMentionsRoot } from "@/components/editor/embeds/mentions";
 import { IssueCommentToolbar } from "@/components/editor/lite-text/toolbar";
 // hooks
-import { useContentTextDirection, useEditorConfig, useEditorMention } from "@/hooks/editor";
+import { useContentTextDirection, useEditorConfig, useEditorMention, useEditorReferences } from "@/hooks/editor";
 import { useMember } from "@/hooks/store/use-member";
 import { useParseEditorContent } from "@/hooks/use-parse-editor-content";
 // plane web hooks
@@ -115,6 +115,8 @@ export const LiteTextEditor = React.forwardRef(function LiteTextEditor(
         issue_id,
       }),
   });
+  // `!` and `#`
+  const referenceHandler = useEditorReferences({ workspaceSlug, projectId });
   // editor config
   const { getEditorFileHandlers } = useEditorConfig();
   // derived values
@@ -167,6 +169,7 @@ export const LiteTextEditor = React.forwardRef(function LiteTextEditor(
               }),
             }}
             placeholder={placeholder}
+            referenceHandler={referenceHandler}
             showPlaceholderOnEmpty={showPlaceholderOnEmpty}
             containerClassName={cn(containerClassName, "relative", {
               "p-2": !editable,
