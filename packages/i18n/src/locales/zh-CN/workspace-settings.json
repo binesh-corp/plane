@@ -67,7 +67,25 @@
         },
         "leave_input_label": "输入此工作区的名称以继续。",
         "description": "管理对此工作区的访问权限。",
-        "leave_title": "离开工作区？"
+        "leave_title": "离开工作区？",
+        "hourly_rate": {
+          "title": "时薪",
+          "set": "设置时薪",
+          "not_set": "未设置",
+          "modal_title": "{name} 的时薪",
+          "modal_description": "已记录的时间按记录当天生效的时薪计价。",
+          "amount": "每小时金额",
+          "currency": "货币",
+          "effective_from": "生效日期",
+          "save": "保存时薪",
+          "history": "时薪历史",
+          "empty": "尚未设置时薪。",
+          "current": "当前",
+          "remove": "删除时薪",
+          "clear_all": "清除全部时薪",
+          "confirm_clear": "确认全部清除",
+          "error": "无法保存时薪。"
+        }
       },
       "billing_and_plans": {
         "heading": "账单与计划",

@@ -67,7 +67,25 @@
         },
         "leave_input_label": "Escribe el nombre de este espacio de trabajo para continuar.",
         "description": "Gestiona el acceso a este espacio de trabajo.",
-        "leave_title": "¿Abandonar el espacio de trabajo?"
+        "leave_title": "¿Abandonar el espacio de trabajo?",
+        "hourly_rate": {
+          "title": "Tarifa por hora",
+          "set": "Definir tarifa",
+          "not_set": "Sin definir",
+          "modal_title": "Tarifa por hora de {name}",
+          "modal_description": "El tiempo registrado se valora con la tarifa vigente el día en que se registró.",
+          "amount": "Importe por hora",
+          "currency": "Moneda",
+          "effective_from": "Vigente desde",
+          "save": "Guardar tarifa",
+          "history": "Historial de tarifas",
+          "empty": "No se ha definido ninguna tarifa.",
+          "current": "Actual",
+          "remove": "Eliminar tarifa",
+          "clear_all": "Borrar todas las tarifas",
+          "confirm_clear": "Confirmar el borrado de todas",
+          "error": "No se pudo guardar la tarifa."
+        }
       },
       "billing_and_plans": {
         "heading": "Facturación y Planes",

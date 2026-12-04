@@ -336,7 +336,9 @@
       "downvotes_count": "{count, plural, one {비추천 #개} other {비추천 #개}}",
       "no_upvotes": "아직 추천이 없습니다",
       "no_downvotes": "아직 비추천이 없습니다"
-    }
+    },
+    "spend_auto": "기록된 시간으로 계산됨: {amount}",
+    "spend_uncovered": "미포함: 이 통화의 시간당 단가가 없는 기록 시간 {hours}시간"
   },
   "sub_work_item": {
     "update": {

@@ -78,6 +78,7 @@ from .workspace.user import (
     UserIssueCompletedGraphEndpoint,
 )
 from .workspace.estimate import WorkspaceEstimatesEndpoint
+from .workspace.member_rate import WorkspaceMemberRateEndpoint, WorkspaceMemberRateListEndpoint
 from .workspace.module import WorkspaceModulesEndpoint
 from .workspace.cycle import WorkspaceCyclesEndpoint
 from .workspace.quick_link import QuickLinkViewSet

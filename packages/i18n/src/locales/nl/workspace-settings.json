@@ -67,7 +67,25 @@
         },
         "leave_input_label": "Typ de naam van deze werkruimte om door te gaan.",
         "description": "Beheer de toegang tot deze werkruimte.",
-        "leave_title": "Werkruimte verlaten?"
+        "leave_title": "Werkruimte verlaten?",
+        "hourly_rate": {
+          "title": "Uurtarief",
+          "set": "Tarief instellen",
+          "not_set": "Niet ingesteld",
+          "modal_title": "Uurtarief van {name}",
+          "modal_description": "Geregistreerde tijd wordt berekend met het tarief dat gold op de dag van registratie.",
+          "amount": "Bedrag per uur",
+          "currency": "Valuta",
+          "effective_from": "Geldig vanaf",
+          "save": "Tarief opslaan",
+          "history": "Tariefgeschiedenis",
+          "empty": "Er is geen tarief ingesteld.",
+          "current": "Huidig",
+          "remove": "Tarief verwijderen",
+          "clear_all": "Alle tarieven wissen",
+          "confirm_clear": "Wissen van alles bevestigen",
+          "error": "Het tarief kon niet worden opgeslagen."
+        }
       },
       "billing_and_plans": {
         "heading": "Facturering & plannen",

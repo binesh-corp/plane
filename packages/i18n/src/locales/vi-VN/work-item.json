@@ -336,7 +336,9 @@
       "downvotes_count": "{count, plural, one {# phiếu chống} other {# phiếu chống}}",
       "no_upvotes": "Chưa có phiếu thuận nào",
       "no_downvotes": "Chưa có phiếu chống nào"
-    }
+    },
+    "spend_auto": "Tính từ thời gian đã ghi: {amount}",
+    "spend_uncovered": "Chưa tính: {hours} giờ đã ghi không có đơn giá theo giờ bằng loại tiền này"
   },
   "sub_work_item": {
     "update": {

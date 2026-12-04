@@ -15,6 +15,7 @@ import { DataTable } from "@/components/common/data-table";
 import { MembersLayoutLoader } from "@/components/ui/loader/layouts/members-layout-loader";
 import { ConfirmWorkspaceMemberRemove } from "@/components/workspace/confirm-workspace-member-remove";
 import type { RowData } from "@/components/workspace/settings/member-columns";
+import { MemberRateModal } from "@/components/workspace/settings/member-rate/modal";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { useWorkspace } from "@/hooks/store/use-workspace";
@@ -29,7 +30,16 @@ type Props = {
 
 export const WorkspaceMembersListItem = observer(function WorkspaceMembersListItem(props: Props) {
   const { memberDetails } = props;
-  const { columns, workspaceSlug, removeMemberModal, setRemoveMemberModal } = useMemberColumns();
+  const {
+    columns,
+    workspaceSlug,
+    removeMemberModal,
+    setRemoveMemberModal,
+    hourlyRates,
+    mutateHourlyRates,
+    rateModalMember,
+    setRateModalMember,
+  } = useMemberColumns();
   // router
   const router = useAppRouter();
   // store hooks
@@ -103,6 +113,17 @@ export const WorkspaceMembersListItem = observer(function WorkspaceMembersListIt
             display_name: removeMemberModal.member.display_name || "",
           }}
           onSubmit={() => handleRemove(removeMemberModal.member.id)}
+        />
+      )}
+      {rateModalMember && hourlyRates && workspaceSlug && (
+        <MemberRateModal
+          workspaceSlug={workspaceSlug.toString()}
+          memberId={rateModalMember.member.id}
+          memberName={rateModalMember.member.display_name || rateModalMember.member.email || ""}
+          rates={hourlyRates.rates.filter((rate) => rate.member_id === rateModalMember.member.id)}
+          canEdit={hourlyRates.can_edit}
+          onClose={() => setRateModalMember(null)}
+          onChanged={() => mutateHourlyRates()}
         />
       )}
       <DataTable<RowData>

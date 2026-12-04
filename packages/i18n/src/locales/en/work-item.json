@@ -336,7 +336,9 @@
       "downvotes_count": "{count, plural, one {# downvote} other {# downvotes}}",
       "no_upvotes": "No upvotes yet",
       "no_downvotes": "No downvotes yet"
-    }
+    },
+    "spend_auto": "Calculated from logged time: {amount}",
+    "spend_uncovered": "Not included: {hours} h of logged time with no hourly rate in this currency"
   },
   "sub_work_item": {
     "update": {

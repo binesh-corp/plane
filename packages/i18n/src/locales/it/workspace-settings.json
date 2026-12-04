@@ -67,7 +67,25 @@
         },
         "leave_input_label": "Digita il nome di questo spazio di lavoro per continuare.",
         "description": "Gestisci l'accesso a questo spazio di lavoro.",
-        "leave_title": "Lasciare lo spazio di lavoro?"
+        "leave_title": "Lasciare lo spazio di lavoro?",
+        "hourly_rate": {
+          "title": "Tariffa oraria",
+          "set": "Imposta tariffa",
+          "not_set": "Non impostata",
+          "modal_title": "Tariffa oraria di {name}",
+          "modal_description": "Il tempo registrato viene valorizzato con la tariffa in vigore nel giorno della registrazione.",
+          "amount": "Importo orario",
+          "currency": "Valuta",
+          "effective_from": "In vigore dal",
+          "save": "Salva tariffa",
+          "history": "Cronologia delle tariffe",
+          "empty": "Non è stata impostata alcuna tariffa.",
+          "current": "Attuale",
+          "remove": "Rimuovi tariffa",
+          "clear_all": "Cancella tutte le tariffe",
+          "confirm_clear": "Conferma la cancellazione di tutte",
+          "error": "Impossibile salvare la tariffa."
+        }
       },
       "billing_and_plans": {
         "heading": "Fatturazione e piani",

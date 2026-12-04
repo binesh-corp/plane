@@ -132,6 +132,10 @@ export const IssueEstimateRows = observer(function IssueEstimateRows(props: Prop
         const sums = rollup?.values.find((row) => row.estimate_id === estimateId);
         const sumText = (value: string | null | undefined) =>
           value == null ? undefined : formatEstimateValue(value, estimate);
+        // cost worked out from logged time: shown as a hint, a typed value replaces it
+        const auto = isSummed ? sums : spend;
+        const autoAmount = isSummed ? sums?.spend : spend?.amount;
+        const uncoveredHours = Math.round(((auto?.uncovered_seconds ?? 0) / 3600) * 100) / 100;
 
         return (
           <div key={estimateId} className={cn(ROW_GRID, columns, "min-h-8")}>
@@ -173,8 +177,9 @@ export const IssueEstimateRows = observer(function IssueEstimateRows(props: Prop
                 ) : type === EEstimateSystem.TIME || type === EEstimateSystem.COST ? (
                   <SpendAmountInput
                     // the field keeps its own draft, so a new stored value remounts it
-                    key={`${estimateId}-${spend?.amount ?? ""}`}
-                    value={spend?.amount ?? ""}
+                    key={`${estimateId}-${spend?.is_auto ? "" : (spend?.amount ?? "")}`}
+                    value={spend?.is_auto ? "" : String(spend?.amount ?? "")}
+                    placeholder={spend?.is_auto && spend.amount != null ? String(Number(spend.amount)) : undefined}
                     suffix={formatEstimateValue("1", estimate).replace(/^1\s?/, "")}
                     label={`${t("issue.spend")} ${label}`}
                     disabled={disabled || !spendValues}
@@ -195,6 +200,16 @@ export const IssueEstimateRows = observer(function IssueEstimateRows(props: Prop
                     placeholder={t("common.none")}
                     tooltip={{ heading: `${t("issue.spend")} ${label}` }}
                   />
+                )}
+              </div>
+            )}
+            {canTrackSpend && auto?.is_auto && (
+              <div className="col-span-full flex flex-col text-caption-sm-regular text-placeholder">
+                {autoAmount != null && (
+                  <span>{t("issue.spend_auto", { amount: formatEstimateValue(String(autoAmount), estimate) })}</span>
+                )}
+                {uncoveredHours > 0 && (
+                  <span className="text-warning-primary">{t("issue.spend_uncovered", { hours: uncoveredHours })}</span>
                 )}
               </div>
             )}

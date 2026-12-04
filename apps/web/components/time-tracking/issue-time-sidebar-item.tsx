@@ -6,6 +6,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import { Play, Pause, Square, History } from "lucide-react";
+import { useSWRConfig } from "swr";
 import { cn } from "@plane/utils";
 import type { TIssueWorklogsResponse } from "@plane/types";
 import { timeTrackingService } from "@/services/time-tracking.service";
@@ -103,6 +104,12 @@ export const IssueTimeSidebarItem: React.FC<Props> = ({
   const baseCompletedSeconds = data?.completed_duration_seconds ?? data?.total_duration_seconds ?? 0;
   const currentSessionSeconds = runningTimer?.elapsed_seconds ?? 0;
   const totalDisplaySeconds = baseCompletedSeconds + currentSessionSeconds;
+
+  // cost worked out from logged time changes with it
+  const { mutate } = useSWRConfig();
+  useEffect(() => {
+    void mutate(`ISSUE_SPEND_VALUES_${issueId}`);
+  }, [baseCompletedSeconds, issueId, mutate]);
 
   return (
     <div className="flex w-full items-center justify-between gap-2">

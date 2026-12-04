@@ -336,7 +336,9 @@
       "downvotes_count": "{count, plural, one {# voto contro} many {# voti contro} other {# voti contro}}",
       "no_upvotes": "Ancora nessun voto a favore",
       "no_downvotes": "Ancora nessun voto contro"
-    }
+    },
+    "spend_auto": "Calcolato dal tempo registrato: {amount}",
+    "spend_uncovered": "Non incluso: {hours} h di tempo registrato senza tariffa oraria in questa valuta"
   },
   "sub_work_item": {
     "update": {

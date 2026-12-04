@@ -336,7 +336,9 @@
       "downvotes_count": "{count, plural, one {# vot negativ} few {# voturi negative} other {# de voturi negative}}",
       "no_upvotes": "Încă nu există voturi pozitive",
       "no_downvotes": "Încă nu există voturi negative"
-    }
+    },
+    "spend_auto": "Calculat din timpul înregistrat: {amount}",
+    "spend_uncovered": "Neinclus: {hours} h de timp înregistrat fără tarif orar în această monedă"
   },
   "sub_work_item": {
     "update": {

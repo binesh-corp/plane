@@ -67,7 +67,25 @@
         },
         "leave_input_label": "Ketik nama ruang kerja ini untuk melanjutkan.",
         "description": "Kelola akses ke ruang kerja ini.",
-        "leave_title": "Tinggalkan ruang kerja?"
+        "leave_title": "Tinggalkan ruang kerja?",
+        "hourly_rate": {
+          "title": "Tarif per jam",
+          "set": "Atur tarif",
+          "not_set": "Belum diatur",
+          "modal_title": "Tarif per jam {name}",
+          "modal_description": "Waktu yang dicatat dihitung dengan tarif yang berlaku pada hari pencatatannya.",
+          "amount": "Jumlah per jam",
+          "currency": "Mata uang",
+          "effective_from": "Berlaku mulai",
+          "save": "Simpan tarif",
+          "history": "Riwayat tarif",
+          "empty": "Belum ada tarif yang diatur.",
+          "current": "Saat ini",
+          "remove": "Hapus tarif",
+          "clear_all": "Kosongkan semua tarif",
+          "confirm_clear": "Konfirmasi pengosongan semua",
+          "error": "Tarif tidak dapat disimpan."
+        }
       },
       "billing_and_plans": {
         "heading": "Penagihan & Rencana",

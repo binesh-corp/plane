@@ -336,7 +336,9 @@
       "downvotes_count": "{count, plural, one {# 张反对票} other {# 张反对票}}",
       "no_upvotes": "暂无赞成票",
       "no_downvotes": "暂无反对票"
-    }
+    },
+    "spend_auto": "根据已记录时间计算：{amount}",
+    "spend_uncovered": "未计入：{hours} 小时的已记录时间没有此货币的时薪"
   },
   "sub_work_item": {
     "update": {

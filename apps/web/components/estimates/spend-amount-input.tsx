@@ -14,6 +14,8 @@ type Props = {
   /** Unit or currency shown after the number. */
   suffix: string;
   label: string;
+  /** Shown while nothing is typed, e.g. an amount worked out elsewhere. */
+  placeholder?: string;
   disabled: boolean;
   onSave: (amount: string) => void;
 };
@@ -22,7 +24,7 @@ const trimZeros = (value: string) => (value ? String(Number(value)) : "");
 
 /** A typed spend amount, saved when the field loses focus or on Enter. Remount it when the stored value changes. */
 export function SpendAmountInput(props: Props) {
-  const { value, suffix, label, disabled, onSave } = props;
+  const { value, suffix, label, placeholder = "0", disabled, onSave } = props;
   const [draft, setDraft] = useState(trimZeros(value));
 
   const commit = () => {
@@ -44,7 +46,7 @@ export function SpendAmountInput(props: Props) {
             min={0}
             step="any"
             aria-label={label}
-            placeholder="0"
+            placeholder={placeholder}
             disabled={disabled}
             value={draft}
             onChange={(event) => setDraft(event.target.value)}

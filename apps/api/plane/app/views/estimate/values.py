@@ -11,8 +11,10 @@ from ..base import BaseAPIView
 from plane.app.permissions import ROLE, allow_permission
 from plane.billing.services.entitlements import estimate_spend_rejection, multiple_estimates_rejection
 from plane.db.models import Estimate, EstimatePoint, Issue, IssueEstimateValue, IssueSpendValue, Project, ProjectMember
+from plane.db.models.estimate import EstimateType
 from plane.utils.estimate_rollup import issue_rollup, summed_value_rejection
 from plane.utils.estimate_spend import parse_spend
+from plane.utils.member_rates import auto_cost_spend, can_see_auto_cost
 
 
 def _find_issue(slug, project_id, issue_id):
@@ -26,6 +28,22 @@ def _hidden_from_guest(request, project_id, issue):
         project_id=project_id, member=request.user, role=ROLE.GUEST.value, is_active=True
     ).exists()
     return is_guest and not project.guest_view_all_features and issue.created_by_id != request.user.id
+
+
+def _auto_spend_row(user, issue, typed_estimate_ids):
+    """The cost row worked out from logged time and rates, or None when there is none to show.
+
+    A spend typed in by hand wins, and a parent takes its cost from its sub-work items.
+    """
+    estimate = Estimate.objects.filter(project_id=issue.project_id, type=EstimateType.COST, last_used=True).first()
+    if estimate is None or estimate.pk in typed_estimate_ids or not can_see_auto_cost(user, issue.project):
+        return None
+    if summed_value_rejection(issue, estimate) is not None:
+        return None
+    total = auto_cost_spend(estimate, issue.workspace, [issue.pk]).get(issue.pk)
+    if total is None:
+        return None
+    return {"estimate_id": estimate.pk, "estimate_point_id": None, "is_auto": True, **total}
 
 
 class IssueEstimateValueEndpoint(BaseAPIView):
@@ -87,8 +105,13 @@ class IssueSpendValueEndpoint(BaseAPIView):
             return Response({"error": "Work item not found"}, status=status.HTTP_404_NOT_FOUND)
         if _hidden_from_guest(request, project_id, issue):
             return Response({"error": "You don't have the required permissions."}, status=status.HTTP_403_FORBIDDEN)
-        rows = IssueSpendValue.objects.filter(issue_id=issue_id).values("estimate_id", "estimate_point_id", "amount")
-        return Response(list(rows), status=status.HTTP_200_OK)
+        rows = list(
+            IssueSpendValue.objects.filter(issue_id=issue_id).values("estimate_id", "estimate_point_id", "amount")
+        )
+        auto = _auto_spend_row(request.user, issue, {row["estimate_id"] for row in rows})
+        if auto is not None:
+            rows.append(auto)
+        return Response(rows, status=status.HTTP_200_OK)
 
     @allow_permission([ROLE.ADMIN, ROLE.MEMBER])
     def put(self, request, slug, project_id, issue_id, estimate_id):
@@ -132,4 +155,4 @@ class IssueEstimateRollupEndpoint(BaseAPIView):
             return Response({"error": "Work item not found"}, status=status.HTTP_404_NOT_FOUND)
         if _hidden_from_guest(request, project_id, issue):
             return Response({"error": "You don't have the required permissions."}, status=status.HTTP_403_FORBIDDEN)
-        return Response(issue_rollup(issue), status=status.HTTP_200_OK)
+        return Response(issue_rollup(issue, viewer=request.user), status=status.HTTP_200_OK)

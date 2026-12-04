@@ -14,6 +14,7 @@ from decimal import Decimal, InvalidOperation
 from plane.billing.services.entitlements import estimate_rollup_enabled
 from plane.db.models import Estimate, Issue, IssueEstimateValue, IssueSpendValue
 from plane.db.models.estimate import EstimateType
+from plane.utils.member_rates import auto_cost_spend, can_see_auto_cost
 
 SUMMED_TYPES = (EstimateType.POINTS, EstimateType.TIME, EstimateType.COST)
 SUMMED_VALUE_MESSAGE = "A work item with sub-work items takes this value from their sum"
@@ -80,8 +81,22 @@ def _total(values):
     return None if total is None else format(total.normalize(), "f")
 
 
-def issue_rollup(issue) -> dict:
-    """Whether the work item takes its values from below, and the sums per estimate."""
+def _auto_below(issue, leaves, viewer):
+    """The cost estimate, and what logged time costs on the leaves nobody typed a spend for."""
+    estimate = Estimate.objects.filter(project_id=issue.project_id, last_used=True, type=EstimateType.COST).first()
+    if estimate is None or viewer is None or not can_see_auto_cost(viewer, issue.project):
+        return None, {}
+    typed = set(
+        IssueSpendValue.objects.filter(issue_id__in=leaves, estimate=estimate).values_list("issue_id", flat=True)
+    )
+    return estimate, auto_cost_spend(estimate, issue.workspace, [pk for pk in leaves if pk not in typed])
+
+
+def issue_rollup(issue, viewer=None) -> dict:
+    """Whether the work item takes its values from below, and the sums per estimate.
+
+    ``viewer`` decides whether cost worked out from members' rates is part of the sum.
+    """
     if not has_sub_items(issue.pk) or not estimate_rollup_enabled(issue.workspace):
         return {"has_sub_items": False, "values": []}
     leaves = _leaf_ids(issue)
@@ -108,14 +123,20 @@ def issue_rollup(issue) -> dict:
     ).values_list("estimate_id", "amount", "estimate_point__value"):
         spent.setdefault(estimate_id, []).append(amount if amount is not None else value)
 
-    return {
-        "has_sub_items": True,
-        "values": [
-            {
-                "estimate_id": estimate_id,
-                "estimate": _total(value for (owner, _), value in estimated.items() if owner == estimate_id),
-                "spend": _total(spent.get(estimate_id, [])),
-            }
-            for estimate_id in estimates
-        ],
-    }
+    cost, auto = _auto_below(issue, leaves, viewer)
+    priced = [total["amount"] for total in auto.values() if total["amount"] is not None]
+    if priced:
+        spent.setdefault(cost.pk, []).extend(priced)
+
+    values = []
+    for estimate_id in estimates:
+        row = {
+            "estimate_id": estimate_id,
+            "estimate": _total(value for (owner, _), value in estimated.items() if owner == estimate_id),
+            "spend": _total(spent.get(estimate_id, [])),
+        }
+        if auto and estimate_id == cost.pk:
+            row["is_auto"] = True
+            row["uncovered_seconds"] = sum(total["uncovered_seconds"] for total in auto.values())
+        values.append(row)
+    return {"has_sub_items": True, "values": values}

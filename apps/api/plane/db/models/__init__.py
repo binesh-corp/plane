@@ -16,6 +16,7 @@ from .draft import (
     DraftIssueCycle,
 )
 from .estimate import Estimate, EstimatePoint, IssueEstimateValue, IssueSpendValue
+from .member_rate import MemberHourlyRate
 from .exporter import ExporterHistory
 from .importer import Importer
 from .intake import Intake, IntakeIssue

@@ -336,7 +336,9 @@
       "downvotes_count": "{count, plural, one {# olumsuz oy} other {# olumsuz oy}}",
       "no_upvotes": "Henüz olumlu oy yok",
       "no_downvotes": "Henüz olumsuz oy yok"
-    }
+    },
+    "spend_auto": "Kaydedilen süreden hesaplandı: {amount}",
+    "spend_uncovered": "Dahil edilmedi: bu para biriminde saatlik ücreti olmayan {hours} saatlik kayıtlı süre"
   },
   "sub_work_item": {
     "update": {

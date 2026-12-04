@@ -336,7 +336,9 @@
       "downvotes_count": "{count, plural, one {# Runterstimme} other {# Runterstimmen}}",
       "no_upvotes": "Noch keine Hochstimmen",
       "no_downvotes": "Noch keine Runterstimmen"
-    }
+    },
+    "spend_auto": "Aus erfasster Zeit berechnet: {amount}",
+    "spend_uncovered": "Nicht enthalten: {hours} h erfasste Zeit ohne Stundensatz in dieser Währung"
   },
   "sub_work_item": {
     "update": {

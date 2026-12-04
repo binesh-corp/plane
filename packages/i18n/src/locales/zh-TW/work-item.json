@@ -336,7 +336,9 @@
       "downvotes_count": "{count, plural, one {# 張反對票} other {# 張反對票}}",
       "no_upvotes": "尚無贊成票",
       "no_downvotes": "尚無反對票"
-    }
+    },
+    "spend_auto": "依已記錄時間計算：{amount}",
+    "spend_uncovered": "未計入：{hours} 小時的已記錄時間沒有此貨幣的時薪"
   },
   "sub_work_item": {
     "update": {

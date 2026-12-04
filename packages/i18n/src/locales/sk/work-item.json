@@ -336,7 +336,9 @@
       "downvotes_count": "{count, plural, one {# hlas dole} few {# hlasy dole} many {# hlasu dole} other {# hlasov dole}}",
       "no_upvotes": "Zatiaľ žiadne hlasy hore",
       "no_downvotes": "Zatiaľ žiadne hlasy dole"
-    }
+    },
+    "spend_auto": "Vypočítané z vykázaného času: {amount}",
+    "spend_uncovered": "Nezahrnuté: {hours} h vykázaného času bez hodinovej sadzby v tejto mene"
   },
   "sub_work_item": {
     "update": {

@@ -67,7 +67,25 @@
         },
         "leave_input_label": "Type in this workspace's name to continue.",
         "description": "Manage access to this workspace.",
-        "leave_title": "Leave workspace?"
+        "leave_title": "Leave workspace?",
+        "hourly_rate": {
+          "title": "Hourly rate",
+          "set": "Set rate",
+          "not_set": "Not set",
+          "modal_title": "Hourly rate of {name}",
+          "modal_description": "Logged time is priced with the rate in force on the day it was logged.",
+          "amount": "Amount per hour",
+          "currency": "Currency",
+          "effective_from": "Effective from",
+          "save": "Save rate",
+          "history": "Rate history",
+          "empty": "No rate has been set.",
+          "current": "Current",
+          "remove": "Remove rate",
+          "clear_all": "Clear all rates",
+          "confirm_clear": "Confirm clearing all",
+          "error": "The rate could not be saved."
+        }
       },
       "billing_and_plans": {
         "heading": "Billing & Plans",
