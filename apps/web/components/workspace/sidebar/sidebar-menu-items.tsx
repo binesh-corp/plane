@@ -77,7 +77,15 @@ export const SidebarMenuItems = observer(function SidebarMenuItems() {
     personalItems.sort((a, b) => a.sort_order - b.sort_order);
 
     // Merge static items with sorted personal items
-    return [...items, ...personalItems];
+    const merged = [...items, ...personalItems];
+    // Settings sits right under Stickies, or closes the list when Stickies is hidden
+    const stickiesIndex = merged.findIndex((item) => item.key === "stickies");
+    merged.splice(
+      stickiesIndex === -1 ? merged.length : stickiesIndex + 1,
+      0,
+      WORKSPACE_SIDEBAR_STATIC_NAVIGATION_ITEMS["settings"]
+    );
+    return merged;
   }, [personalPreferences]);
 
   const sortedNavigationItems = useMemo(
