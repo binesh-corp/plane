@@ -76,7 +76,9 @@
         "choose_estimate_system": "Elegir un sistema de estimación",
         "enter_estimate_point": "Ingresar estimación",
         "step": "Paso {step} de {total}",
-        "label": "Crear estimación"
+        "label": "Crear estimación",
+        "currency": "Moneda",
+        "time_unit": "Unidad de tiempo"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "Categorías",
-          "t_shirt_sizes": "Tallas de camiseta",
+          "t_shirt_sizes": "Tallas",
           "easy_to_hard": "Fácil a difícil",
           "custom": "Personalizado"
         },
         "time": {
-          "label": "Tiempo",
-          "hours": "Horas"
+          "label": "Tiempo"
+        },
+        "cost": {
+          "label": "Coste",
+          "basic": "Básico"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Cambiar sistema de estimaciones",
       "current": "Sistema de estimaciones actual",
-      "select": "Seleccionar un sistema de estimaciones"
+      "select": "Seleccionar un sistema de estimaciones",
+      "currencies": {
+        "IRR": "Millón de riales",
+        "USD": "Dólar estadounidense",
+        "EUR": "Euro",
+        "CNY": "Yuan",
+        "RUB": "Rublo",
+        "AED": "Dírham"
+      },
+      "time_units": {
+        "hour": "Horas",
+        "day": "Días",
+        "week": "Semanas",
+        "month": "Meses"
+      }
     },
     "automations": {
       "label": "Automatizaciones",
@@ -341,7 +360,19 @@
         "short_title": "Módulos",
         "description": "Organiza el trabajo en subproyectos con líderes y responsables dedicados.",
         "toggle_title": "Habilitar módulos",
-        "toggle_description": "Los miembros del proyecto podrán crear y editar módulos."
+        "toggle_description": "Los miembros del proyecto podrán crear y editar módulos.",
+        "hierarchy": {
+          "title": "Niveles de jerarquía",
+          "description": "Elija los niveles que usa este proyecto. Los elementos de trabajo pueden vincularse a cualquier nivel activado.",
+          "work_item": "Elemento de trabajo",
+          "sub_work_item": "Sub-elemento de trabajo",
+          "last_level": "Al menos un nivel debe permanecer activado.",
+          "not_in_plan": "La jerarquía de módulos no está incluida en el plan de su espacio de trabajo.",
+          "disable_title": "¿Desactivar {level}?",
+          "disable_body": "Módulos de este nivel que se ocultarán: {modules, plural, one {# módulo} many {# módulos} other {# módulos}}. Permanecen vinculados: {children, plural, one {# módulo secundario} many {# módulos secundarios} other {# módulos secundarios}} y {items, plural, one {# elemento de trabajo} many {# elementos de trabajo} other {# elementos de trabajo}}. No se elimina nada; al volver a activar el nivel se restaura todo.",
+          "disable_confirm": "Desactivar",
+          "update_failed": "No se pudo actualizar el nivel."
+        }
       },
       "views": {
         "title": "Vistas",

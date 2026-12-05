@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "открыл(а) этот рабочий элемент",
+      "timer_started": "запустил(а) таймер",
+      "timer_resumed": "возобновил(а) таймер",
+      "timer_paused": "приостановил(а) таймер",
+      "timer_cancelled": "отменил(а) таймер",
+      "subscribed": "подписался(ась) на этот рабочий элемент",
+      "unsubscribed": "отписался(ась) от этого рабочего элемента",
+      "subscriber_added": "добавил(а) {name} в подписчики",
+      "subscriber_removed": "удалил(а) {name} из подписчиков",
+      "reaction_added": "добавил(а) реакцию {value}",
+      "reaction_removed": "удалил(а) реакцию {value}",
+      "vote_added": "проголосовал(а) за этот рабочий элемент",
+      "vote_removed": "отозвал(а) голос",
+      "comment_edited": "изменил(а) комментарий",
+      "comment_deleted": "удалил(а) комментарий",
+      "draft_updated": "обновил(а) черновик"
+    },
+    "history_change": {
+      "worklog_created": "записал(а) {value}",
+      "worklog_updated": "изменил(а) учтённое время с {old} на {new}",
+      "worklog_deleted": "удалил(а) запись времени {value}",
+      "worklog_description": "обновил(а) заметку к записи времени",
+      "estimate_value_set": "задал(а) оценку {name}: {value}",
+      "estimate_value_removed": "удалил(а) оценку {name} ({value})",
+      "spend_set": "задал(а) расход {name}: {value}",
+      "spend_removed": "удалил(а) расход {name} ({value})",
+      "technical_notes": "обновил(а) технические заметки",
+      "agent_instructions": "обновил(а) инструкции для агента"
+    },
     "label": "{count, plural, one {Рабочий элемент} other {Рабочие элементы}}",
     "all": "Все рабочие элементы",
     "edit": "Редактировать рабочий элемент",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "Этот рабочий элемент архивирован. Восстановите его, чтобы внести изменения.",
     "updated_time_ago": "Обновлено {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Технические заметки",
+        "placeholder": "Добавьте технические детали, архитектуру, API"
+      },
+      "agent_instructions": {
+        "label": "Инструкции для агента",
+        "placeholder": "Правила, которые агент должен соблюдать в этом рабочем элементе"
+      }
+    },
+    "time_log": {
+      "start": "Запустить таймер",
+      "resume": "Продолжить",
+      "pause": "Пауза",
+      "stop": "Остановить",
+      "log_time": "Записать время",
+      "running": "Идёт",
+      "paused": "На паузе",
+      "by_date": "По дате",
+      "by_member": "По участнику",
+      "all_entries": "Все записи",
+      "empty": "Время ещё не записано.",
+      "delete_entry": "Удалить запись времени",
+      "delete_confirm": "Вы уверены, что хотите удалить эту запись времени?",
+      "no_note": "Без заметки",
+      "stop_title": "Сохранить сеанс таймера",
+      "active_timers": "Активные таймеры",
+      "discard": "Сбросить таймер",
+      "discard_confirm": "Время этого сеанса не будет сохранено.",
+      "tracked_by": "Идёт учёт времени: {names}",
+      "switch_title": "Запущен другой таймер",
+      "switch_message": "Таймер задачи {workItem} ещё идёт; остановите его, чтобы учитывать время по этой задаче.",
+      "switch_confirm": "Остановить и запустить",
+      "session_duration": "Длительность сеанса",
+      "note": "Заметка (необязательно)",
+      "note_placeholder": "Опишите выполненную работу",
+      "manual_title": "Записать время вручную",
+      "hours": "Часы",
+      "minutes": "Минуты",
+      "action_error": "Не удалось обновить учёт времени. Повторите попытку.",
+      "load_error": "Не удалось загрузить записи времени."
+    },
+    "estimate_rollup_hint": "Сумма по подзадачам",
+    "estimate_and_spend": "Оценка и затраты",
+    "spend": "Затрачено",
     "description_load_failed": "Не удалось загрузить описание.",
     "assignee_count": "{count, plural, one {# назначенный} few {# назначенных} many {# назначенных} other {# назначенного}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {# голос против} few {# голоса против} many {# голосов против} other {# голоса против}}",
       "no_upvotes": "Пока нет голосов за",
       "no_downvotes": "Пока нет голосов против"
-    }
+    },
+    "spend_auto": "Рассчитано по учтённому времени: {amount}",
+    "spend_uncovered": "Не учтено: {hours} ч записанного времени без почасовой ставки в этой валюте"
   },
   "sub_work_item": {
     "update": {

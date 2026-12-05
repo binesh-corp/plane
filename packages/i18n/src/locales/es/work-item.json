@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "abrió este elemento de trabajo",
+      "timer_started": "inició un temporizador",
+      "timer_resumed": "reanudó un temporizador",
+      "timer_paused": "pausó un temporizador",
+      "timer_cancelled": "canceló un temporizador",
+      "subscribed": "se suscribió a este elemento de trabajo",
+      "unsubscribed": "canceló la suscripción a este elemento de trabajo",
+      "subscriber_added": "añadió a {name} como suscriptor",
+      "subscriber_removed": "eliminó a {name} de los suscriptores",
+      "reaction_added": "añadió la reacción {value}",
+      "reaction_removed": "eliminó la reacción {value}",
+      "vote_added": "votó en este elemento de trabajo",
+      "vote_removed": "eliminó un voto",
+      "comment_edited": "editó un comentario",
+      "comment_deleted": "eliminó un comentario",
+      "draft_updated": "actualizó el borrador"
+    },
+    "history_change": {
+      "worklog_created": "registró {value}",
+      "worklog_updated": "cambió el tiempo registrado de {old} a {new}",
+      "worklog_deleted": "eliminó un registro de tiempo de {value}",
+      "worklog_description": "actualizó la nota de un registro de tiempo",
+      "estimate_value_set": "estableció la estimación {name} en {value}",
+      "estimate_value_removed": "eliminó la estimación {name} ({value})",
+      "spend_set": "estableció el consumo {name} en {value}",
+      "spend_removed": "eliminó el consumo {name} ({value})",
+      "technical_notes": "actualizó las notas técnicas",
+      "agent_instructions": "actualizó las instrucciones del agente"
+    },
     "label": "{count, plural, one {Elemento de trabajo} other {Elementos de trabajo}}",
     "all": "Todos los elementos de trabajo",
     "edit": "Editar elemento de trabajo",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "Este elemento de trabajo está archivado. Restáurelo para hacer cambios.",
     "updated_time_ago": "Actualizado {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Notas técnicas",
+        "placeholder": "Añade detalles técnicos, arquitectura, APIs"
+      },
+      "agent_instructions": {
+        "label": "Instrucciones para el agente",
+        "placeholder": "Reglas que el agente debe seguir en este elemento de trabajo"
+      }
+    },
+    "time_log": {
+      "start": "Iniciar temporizador",
+      "resume": "Reanudar",
+      "pause": "Pausar",
+      "stop": "Detener",
+      "log_time": "Registrar tiempo",
+      "running": "En marcha",
+      "paused": "En pausa",
+      "by_date": "Por fecha",
+      "by_member": "Por miembro",
+      "all_entries": "Todos los registros",
+      "empty": "Aún no se ha registrado tiempo.",
+      "delete_entry": "Eliminar registro de tiempo",
+      "delete_confirm": "¿Seguro que quieres eliminar este registro de tiempo?",
+      "no_note": "Sin nota",
+      "stop_title": "Guardar sesión del temporizador",
+      "active_timers": "Temporizadores activos",
+      "discard": "Descartar temporizador",
+      "discard_confirm": "El tiempo de esta sesión no se guardará.",
+      "tracked_by": "Registrando tiempo: {names}",
+      "switch_title": "Hay otro temporizador en marcha",
+      "switch_message": "El temporizador de {workItem} sigue en marcha; detenlo para empezar a registrar tiempo en este elemento de trabajo.",
+      "switch_confirm": "Detener e iniciar",
+      "session_duration": "Duración de la sesión",
+      "note": "Nota (opcional)",
+      "note_placeholder": "Describe el trabajo realizado",
+      "manual_title": "Registrar tiempo manualmente",
+      "hours": "Horas",
+      "minutes": "Minutos",
+      "action_error": "No se pudo actualizar el seguimiento de tiempo. Inténtalo de nuevo.",
+      "load_error": "No se pudieron cargar los registros de tiempo."
+    },
+    "estimate_rollup_hint": "Suma de los subelementos de trabajo",
+    "estimate_and_spend": "Estimación y gasto",
+    "spend": "Gasto",
     "description_load_failed": "No se pudo cargar la descripción.",
     "assignee_count": "{count, plural, one {# asignado} other {# asignados}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {# voto en contra} other {# votos en contra}}",
       "no_upvotes": "Aún no hay votos a favor",
       "no_downvotes": "Aún no hay votos en contra"
-    }
+    },
+    "spend_auto": "Calculado a partir del tiempo registrado: {amount}",
+    "spend_uncovered": "No incluido: {hours} h de tiempo registrado sin tarifa por hora en esta moneda"
   },
   "sub_work_item": {
     "update": {

@@ -67,7 +67,25 @@
         },
         "leave_input_label": "Geben Sie zum Fortfahren den Namen dieses Arbeitsbereichs ein.",
         "description": "Verwalten Sie den Zugriff auf diesen Arbeitsbereich.",
-        "leave_title": "Arbeitsbereich verlassen?"
+        "leave_title": "Arbeitsbereich verlassen?",
+        "hourly_rate": {
+          "title": "Stundensatz",
+          "set": "Satz festlegen",
+          "not_set": "Nicht festgelegt",
+          "modal_title": "Stundensatz von {name}",
+          "modal_description": "Erfasste Zeit wird mit dem am Erfassungstag gültigen Satz bewertet.",
+          "amount": "Betrag pro Stunde",
+          "currency": "Währung",
+          "effective_from": "Gültig ab",
+          "save": "Satz speichern",
+          "history": "Verlauf der Sätze",
+          "empty": "Es wurde kein Satz festgelegt.",
+          "current": "Aktuell",
+          "remove": "Satz entfernen",
+          "clear_all": "Alle Sätze löschen",
+          "confirm_clear": "Löschen aller bestätigen",
+          "error": "Der Satz konnte nicht gespeichert werden."
+        }
       },
       "billing_and_plans": {
         "heading": "Abrechnung und Pläne",

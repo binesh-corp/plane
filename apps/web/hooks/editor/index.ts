@@ -6,4 +6,5 @@
 
 export * from "./use-editor-config";
 export * from "./use-editor-mention";
+export * from "./use-editor-references";
 export * from "./use-content-text-direction";

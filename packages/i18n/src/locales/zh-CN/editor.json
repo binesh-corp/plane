@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "工作项",
+    "modules": "模块",
+    "labels": "标签",
+    "create_label": "创建标签“{name}”",
+    "loading": "加载中…",
+    "no_results": "无结果",
+    "create_failed": {
+      "title": "无法创建标签",
+      "description": "出现问题，请重试。"
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "拖拽上传外部文件"

@@ -138,7 +138,7 @@ function FeaturesTimeTrackingSettingsPage({ params }: Props) {
       <section dir="rtl" className="w-full text-start">
         <SettingsHeading
           title="ثبت و ردگیری زمان (Time Tracking)"
-          description="پیکربندی ثبت زمان کاری، تایمر زنده تسک‌ها، قوانین هم‌پوشانی و فواصل استراحت برای اعضای این پروژه."
+          description="پیکربندی ثبت زمان کاری، تایمر زنده تسک‌ها و فواصل استراحت برای اعضای این پروژه."
         />
 
         {isLoading ? (
@@ -161,52 +161,7 @@ function FeaturesTimeTrackingSettingsPage({ params }: Props) {
 
             {settings.is_enabled && (
               <>
-                {/* 2. Task overlap & exceptions */}
-                <SettingsBoxedControlItem
-                  title="هم‌پوشانی تسک‌ها (Task Overlap)"
-                  description="آیا یک کاربر مجاز است هم‌زمان روی بیش از یک تسک تایمر فعال داشته باشد؟"
-                  control={
-                    <Switch
-                      size="sm"
-                      checked={settings.allow_overlap}
-                      onCheckedChange={(checked) => handleUpdate({ allow_overlap: checked })}
-                      aria-label="هم‌پوشانی تسک‌ها"
-                    />
-                  }
-                />
-
-                {!settings.allow_overlap && (
-                  <div className={SUB_PANEL_CLASSNAME}>
-                    <div className="flex flex-col gap-1">
-                      <h4 className="text-body-sm-medium text-primary">استثنائات هم‌پوشانی</h4>
-                      <p className="text-caption-md-regular text-tertiary">
-                        اعضای انتخاب‌شده حتی در صورت ممنوعیت هم‌پوشانی، می‌توانند هم‌زمان روی چند تسک تایم بزنند.
-                      </p>
-                    </div>
-                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      {projectMemberIds.map((memberId) => {
-                        const user = getUserDetails(memberId);
-                        const isExempt = settings.overlap_allowed_members.includes(memberId);
-                        return (
-                          <Checkbox
-                            key={memberId}
-                            label={user?.display_name || user?.email || memberId}
-                            stretch="full"
-                            checked={isExempt}
-                            onCheckedChange={(checked) => {
-                              const newMembers = checked
-                                ? [...settings.overlap_allowed_members, memberId]
-                                : settings.overlap_allowed_members.filter((id) => id !== memberId);
-                              handleUpdate({ overlap_allowed_members: newMembers });
-                            }}
-                          />
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {/* 3. Break announcements / focus intervals */}
+                {/* 2. Break announcements / focus intervals */}
                 <SettingsBoxedControlItem
                   title="اعلام زمان‌های استراحت (دوره‌های تمرکز و آنتراکت)"
                   description="ارسال اعلان و هشدار در ویجت شناور کاربر پس از گذشت مدت مشخصی از کار پیوسته."
@@ -223,8 +178,11 @@ function FeaturesTimeTrackingSettingsPage({ params }: Props) {
                 {settings.breaks_enabled && (
                   <div className={cn(SUB_PANEL_CLASSNAME, "sm:grid sm:grid-cols-2 sm:gap-4")}>
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-body-xs-medium text-secondary">مدت زمان تمرکز (دقیقه)</label>
+                      <label htmlFor="focus-duration" className="text-body-xs-medium text-secondary">
+                        مدت زمان تمرکز (دقیقه)
+                      </label>
                       <Input
+                        id="focus-duration"
                         size="lg"
                         type="number"
                         min="1"
@@ -248,8 +206,11 @@ function FeaturesTimeTrackingSettingsPage({ params }: Props) {
                     </div>
 
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-body-xs-medium text-secondary">مدت زمان آنتراکت و استراحت (دقیقه)</label>
+                      <label htmlFor="break-duration" className="text-body-xs-medium text-secondary">
+                        مدت زمان آنتراکت و استراحت (دقیقه)
+                      </label>
                       <Input
+                        id="break-duration"
                         size="lg"
                         type="number"
                         min="1"
@@ -272,7 +233,7 @@ function FeaturesTimeTrackingSettingsPage({ params }: Props) {
                   </div>
                 )}
 
-                {/* 4. Logging permissions */}
+                {/* 3. Logging permissions */}
                 <div className={SUB_PANEL_CLASSNAME}>
                   <div className="flex flex-col gap-1">
                     <h4 className="text-body-sm-medium text-primary">دسترسی و مجوز ثبت زمان روی تسک‌ها</h4>
@@ -320,7 +281,7 @@ function FeaturesTimeTrackingSettingsPage({ params }: Props) {
                   )}
                 </div>
 
-                {/* 5. Default report view */}
+                {/* 4. Default report view */}
                 <div className={SUB_PANEL_CLASSNAME}>
                   <div className="flex flex-col gap-1">
                     <h4 className="text-body-sm-medium text-primary">روش نمایش پیش‌فرض گزارش تایم روی تسک‌ها</h4>

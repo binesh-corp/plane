@@ -274,6 +274,8 @@ class ModuleArchiveUnarchiveEndpoint(BaseAPIView):
                 "member_ids",
                 "view_props",
                 "sort_order",
+                "level",
+                "parent_id",
                 "external_source",
                 "external_id",
                 # computed fields

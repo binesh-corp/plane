@@ -75,7 +75,7 @@ export const EstimatePointUpdate = observer(function EstimatePointUpdate(props: 
   const handleEstimateInputValue = (value: string) => {
     if (value.length <= MAX_ESTIMATE_POINT_INPUT_LENGTH) {
       setEstimateInputValue(() => value);
-      handleEstimatePointError && handleEstimatePointError(value, undefined);
+      handleEstimatePointError?.(value, undefined);
     }
   };
 
@@ -84,7 +84,7 @@ export const EstimatePointUpdate = observer(function EstimatePointUpdate(props: 
 
     if (!workspaceSlug || !projectId) return;
 
-    handleEstimatePointError && handleEstimatePointError(estimateInputValue || "", undefined, "delete");
+    handleEstimatePointError?.(estimateInputValue || "", undefined, "delete");
 
     if (estimateInputValue) {
       const currentEstimateType: EEstimateSystem | undefined = estimateType;
@@ -98,7 +98,10 @@ export const EstimatePointUpdate = observer(function EstimatePointUpdate(props: 
         false;
 
       if (!isRepeated) {
-        if (currentEstimateType && [EEstimateSystem.TIME, EEstimateSystem.POINTS].includes(currentEstimateType)) {
+        if (
+          currentEstimateType &&
+          [EEstimateSystem.TIME, EEstimateSystem.POINTS, EEstimateSystem.COST].includes(currentEstimateType)
+        ) {
           if (estimateInputValue && !isNaN(Number(estimateInputValue))) {
             if (Number(estimateInputValue) <= 0) {
               if (handleEstimatePointError)
@@ -159,7 +162,7 @@ export const EstimatePointUpdate = observer(function EstimatePointUpdate(props: 
           if (handleEstimatePointError)
             handleEstimatePointError(
               estimateInputValue,
-              [EEstimateSystem.POINTS, EEstimateSystem.TIME].includes(estimateType)
+              [EEstimateSystem.POINTS, EEstimateSystem.TIME, EEstimateSystem.COST].includes(estimateType)
                 ? t("project_settings.estimates.validation.numeric")
                 : t("project_settings.estimates.validation.character")
             );

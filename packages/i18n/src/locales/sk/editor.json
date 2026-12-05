@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "Pracovné položky",
+    "modules": "Moduly",
+    "labels": "Štítky",
+    "create_label": "Vytvoriť štítok „{name}“",
+    "loading": "Načítava sa…",
+    "no_results": "Žiadne výsledky",
+    "create_failed": {
+      "title": "Štítok sa nepodarilo vytvoriť",
+      "description": "Niečo sa pokazilo. Skúste to znova."
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Pretiahni a pusť pre nahranie externých súborov"

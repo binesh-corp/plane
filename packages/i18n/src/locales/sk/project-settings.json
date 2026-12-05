@@ -76,7 +76,9 @@
         "choose_estimate_system": "Vybrať systém odhadov",
         "enter_estimate_point": "Zadať bod odhadu",
         "step": "Krok {step} z {total}",
-        "label": "Vytvoriť odhad"
+        "label": "Vytvoriť odhad",
+        "currency": "Mena",
+        "time_unit": "Jednotka času"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "Kategórie",
-          "t_shirt_sizes": "Veľkosti tričiek",
+          "t_shirt_sizes": "Veľkosti",
           "easy_to_hard": "Od jednoduchého po náročné",
           "custom": "Vlastné"
         },
         "time": {
-          "label": "Čas",
-          "hours": "Hodiny"
+          "label": "Čas"
+        },
+        "cost": {
+          "label": "Náklady",
+          "basic": "Základné"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Prepnúť systém odhadov",
       "current": "Aktuálny systém odhadov",
-      "select": "Vyberte systém odhadov"
+      "select": "Vyberte systém odhadov",
+      "currencies": {
+        "IRR": "Milión rialov",
+        "USD": "Americký dolár",
+        "EUR": "Euro",
+        "CNY": "Jüan",
+        "RUB": "Rubeľ",
+        "AED": "Dirham"
+      },
+      "time_units": {
+        "hour": "Hodiny",
+        "day": "Dni",
+        "week": "Týždne",
+        "month": "Mesiace"
+      }
     },
     "automations": {
       "label": "Automatizácie",
@@ -341,7 +360,19 @@
         "short_title": "Moduly",
         "description": "Organizujte prácu do podprojektov s vyčlenenými vedúcimi a priradenými osobami.",
         "toggle_title": "Povoliť moduly",
-        "toggle_description": "Členovia projektu budú môcť vytvárať a upravovať moduly."
+        "toggle_description": "Členovia projektu budú môcť vytvárať a upravovať moduly.",
+        "hierarchy": {
+          "title": "Úrovne hierarchie",
+          "description": "Vyberte, ktoré úrovne projekt používa. Pracovné položky možno priradiť k ľubovoľnej zapnutej úrovni.",
+          "work_item": "Pracovná položka",
+          "sub_work_item": "Podriadená pracovná položka",
+          "last_level": "Aspoň jedna úroveň musí zostať zapnutá.",
+          "not_in_plan": "Hierarchia modulov nie je súčasťou plánu vášho pracovného priestoru.",
+          "disable_title": "Vypnúť úroveň {level}?",
+          "disable_body": "Skryté moduly tejto úrovne: {modules, plural, one {# modul} few {# moduly} many {# modulu} other {# modulov}}. Zostávajú priradené: {children, plural, one {# podriadený modul} few {# podriadené moduly} many {# podriadeného modulu} other {# podriadených modulov}} a {items, plural, one {# pracovná položka} few {# pracovné položky} many {# pracovnej položky} other {# pracovných položiek}}. Nič sa nevymaže; opätovným zapnutím sa všetko obnoví.",
+          "disable_confirm": "Vypnúť",
+          "update_failed": "Úroveň sa nepodarilo aktualizovať."
+        }
       },
       "views": {
         "title": "Zobrazenia",

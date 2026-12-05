@@ -10,6 +10,8 @@ from plane.app.views import (
     WorkSpaceViewSet,
     WorkspaceJoinEndpoint,
     WorkSpaceMemberViewSet,
+    WorkspaceMemberRateEndpoint,
+    WorkspaceMemberRateListEndpoint,
     WorkspaceInvitationsViewset,
     WorkspaceMemberUserEndpoint,
     WorkspaceMemberUserViewsEndpoint,
@@ -103,6 +105,21 @@ urlpatterns = [
         "workspaces/<str:slug>/members/leave/",
         WorkSpaceMemberViewSet.as_view({"post": "leave"}),
         name="leave-workspace-members",
+    ),
+    path(
+        "workspaces/<str:slug>/member-rates/",
+        WorkspaceMemberRateListEndpoint.as_view(),
+        name="workspace-member-rates",
+    ),
+    path(
+        "workspaces/<str:slug>/member-rates/<uuid:member_id>/",
+        WorkspaceMemberRateEndpoint.as_view(),
+        name="workspace-member-rate",
+    ),
+    path(
+        "workspaces/<str:slug>/member-rates/<uuid:member_id>/<uuid:pk>/",
+        WorkspaceMemberRateEndpoint.as_view(),
+        name="workspace-member-rate-detail",
     ),
     path(
         "users/last-visited-workspace/",

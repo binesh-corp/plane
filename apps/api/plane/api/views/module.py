@@ -44,6 +44,7 @@ from .base import BaseAPIView
 from .issue import guest_cannot_view_issue, is_restricted_guest
 from plane.bgtasks.webhook_task import model_activity
 from plane.utils.host import base_host
+from plane.utils.module_hierarchy import module_tree_lock, move_children_up, save_in_tree
 from plane.utils.order_queryset import ISSUE_ORDER_BY_ALLOWLIST, MODULE_ORDER_BY_ALLOWLIST, sanitize_order_by
 from plane.utils.openapi import (
     module_docs,
@@ -227,7 +228,7 @@ class ModuleListCreateAPIEndpoint(BaseAPIView):
                     },
                     status=status.HTTP_409_CONFLICT,
                 )
-            serializer.save()
+            save_in_tree(serializer, project_id)
             # Send the model activity
             model_activity.delay(
                 model_name="module",
@@ -484,7 +485,7 @@ class ModuleDetailAPIEndpoint(BaseAPIView):
                     },
                     status=status.HTTP_409_CONFLICT,
                 )
-            serializer.save()
+            save_in_tree(serializer, project_id)
 
             # Send the model activity
             model_activity.delay(
@@ -576,7 +577,9 @@ class ModuleDetailAPIEndpoint(BaseAPIView):
             epoch=int(timezone.now().timestamp()),
             origin=base_host(request=request, is_app=True),
         )
-        module.delete()
+        with module_tree_lock(project_id):
+            move_children_up(module)
+            module.delete()
         # Delete the module issues
         ModuleIssue.objects.filter(module=pk, project_id=project_id).delete()
         # Delete the user favorite module

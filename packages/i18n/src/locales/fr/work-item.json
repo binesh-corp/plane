@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "a ouvert cet élément de travail",
+      "timer_started": "a démarré un minuteur",
+      "timer_resumed": "a repris un minuteur",
+      "timer_paused": "a mis un minuteur en pause",
+      "timer_cancelled": "a annulé un minuteur",
+      "subscribed": "s'est abonné à cet élément de travail",
+      "unsubscribed": "s'est désabonné de cet élément de travail",
+      "subscriber_added": "a ajouté {name} aux abonnés",
+      "subscriber_removed": "a retiré {name} des abonnés",
+      "reaction_added": "a ajouté la réaction {value}",
+      "reaction_removed": "a retiré la réaction {value}",
+      "vote_added": "a voté pour cet élément de travail",
+      "vote_removed": "a retiré un vote",
+      "comment_edited": "a modifié un commentaire",
+      "comment_deleted": "a supprimé un commentaire",
+      "draft_updated": "a mis à jour le brouillon"
+    },
+    "history_change": {
+      "worklog_created": "a saisi {value}",
+      "worklog_updated": "a changé le temps saisi de {old} à {new}",
+      "worklog_deleted": "a supprimé une saisie de temps de {value}",
+      "worklog_description": "a mis à jour la note d'une saisie de temps",
+      "estimate_value_set": "a défini l'estimation {name} sur {value}",
+      "estimate_value_removed": "a retiré l'estimation {name} ({value})",
+      "spend_set": "a défini la consommation {name} sur {value}",
+      "spend_removed": "a retiré la consommation {name} ({value})",
+      "technical_notes": "a mis à jour les notes techniques",
+      "agent_instructions": "a mis à jour les instructions de l'agent"
+    },
     "label": "{count, plural, one {Élément de travail} other {Éléments de travail}}",
     "all": "Tous les éléments de travail",
     "edit": "Modifier l’élément de travail",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "Cet élément de travail est archivé. Restaurez-le pour le modifier.",
     "updated_time_ago": "Mis à jour {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Notes techniques",
+        "placeholder": "Ajoutez des détails techniques, l’architecture, les API"
+      },
+      "agent_instructions": {
+        "label": "Instructions pour l’agent",
+        "placeholder": "Règles que l’agent doit respecter pour cet élément de travail"
+      }
+    },
+    "time_log": {
+      "start": "Démarrer le minuteur",
+      "resume": "Reprendre",
+      "pause": "Mettre en pause",
+      "stop": "Arrêter",
+      "log_time": "Saisir du temps",
+      "running": "En cours",
+      "paused": "En pause",
+      "by_date": "Par date",
+      "by_member": "Par membre",
+      "all_entries": "Toutes les saisies",
+      "empty": "Aucun temps saisi pour le moment.",
+      "delete_entry": "Supprimer la saisie de temps",
+      "delete_confirm": "Voulez-vous vraiment supprimer cette saisie de temps ?",
+      "no_note": "Aucune note",
+      "stop_title": "Enregistrer la session du minuteur",
+      "active_timers": "Minuteurs actifs",
+      "discard": "Abandonner le minuteur",
+      "discard_confirm": "Le temps de cette session ne sera pas enregistré.",
+      "tracked_by": "Suivi du temps en cours : {names}",
+      "switch_title": "Un autre minuteur est en cours",
+      "switch_message": "Le minuteur de {workItem} tourne encore ; arrêtez-le pour suivre le temps sur cet élément de travail.",
+      "switch_confirm": "Arrêter et démarrer",
+      "session_duration": "Durée de la session",
+      "note": "Note (facultatif)",
+      "note_placeholder": "Décrivez le travail effectué",
+      "manual_title": "Saisir du temps manuellement",
+      "hours": "Heures",
+      "minutes": "Minutes",
+      "action_error": "Impossible de mettre à jour le suivi du temps. Veuillez réessayer.",
+      "load_error": "Impossible de charger les saisies de temps."
+    },
+    "estimate_rollup_hint": "Somme des sous-éléments de travail",
+    "estimate_and_spend": "Estimation et dépense",
+    "spend": "Dépensé",
     "description_load_failed": "Impossible de charger la description.",
     "assignee_count": "{count, plural, one {# acteur} many {# acteurs} other {# acteurs}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {# vote contre} many {# votes contre} other {# votes contre}}",
       "no_upvotes": "Pas encore de vote pour",
       "no_downvotes": "Pas encore de vote contre"
-    }
+    },
+    "spend_auto": "Calculé à partir du temps saisi : {amount}",
+    "spend_uncovered": "Non inclus : {hours} h de temps saisi sans taux horaire dans cette devise"
   },
   "sub_work_item": {
     "update": {

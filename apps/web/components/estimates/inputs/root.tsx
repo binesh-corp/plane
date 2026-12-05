@@ -23,6 +23,8 @@ export function EstimateInputRoot(props: TEstimateInputRootProps) {
 
   switch (estimateType) {
     case EEstimateSystem.POINTS:
+    case EEstimateSystem.COST:
+    case EEstimateSystem.TIME:
       return (
         <EstimateNumberInput
           size={size}
@@ -32,8 +34,6 @@ export function EstimateInputRoot(props: TEstimateInputRootProps) {
       );
     case EEstimateSystem.CATEGORIES:
       return <EstimateTextInput size={size} value={value} handleEstimateInputValue={handleEstimateInputValue} />;
-    case EEstimateSystem.TIME:
-      return <></>;
     default:
       return null;
   }

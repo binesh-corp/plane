@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "отвори този работен елемент",
+      "timer_started": "стартира таймер",
+      "timer_resumed": "продължи таймер",
+      "timer_paused": "постави таймер на пауза",
+      "timer_cancelled": "отмени таймер",
+      "subscribed": "се абонира за този работен елемент",
+      "unsubscribed": "се отписа от този работен елемент",
+      "subscriber_added": "добави {name} като абонат",
+      "subscriber_removed": "премахна {name} от абонатите",
+      "reaction_added": "добави реакцията {value}",
+      "reaction_removed": "премахна реакцията {value}",
+      "vote_added": "гласува за този работен елемент",
+      "vote_removed": "премахна глас",
+      "comment_edited": "редактира коментар",
+      "comment_deleted": "изтри коментар",
+      "draft_updated": "обнови черновата"
+    },
+    "history_change": {
+      "worklog_created": "отчете {value}",
+      "worklog_updated": "промени отчетеното време от {old} на {new}",
+      "worklog_deleted": "изтри запис за време от {value}",
+      "worklog_description": "обнови бележка към запис за време",
+      "estimate_value_set": "зададе оценка {name} на {value}",
+      "estimate_value_removed": "премахна оценка {name} ({value})",
+      "spend_set": "зададе изразходвано {name} на {value}",
+      "spend_removed": "премахна изразходвано {name} ({value})",
+      "technical_notes": "обнови техническите бележки",
+      "agent_instructions": "обнови инструкциите за агента"
+    },
     "label": "{count, plural, one {Работен елемент} other {Работни елементи}}",
     "all": "Всички работни елементи",
     "edit": "Редактирай работния елемент",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "Този работен елемент е архивиран. Възстановете го, за да правите промени.",
     "updated_time_ago": "Обновено {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Технически бележки",
+        "placeholder": "Добавете технически подробности, архитектура, API"
+      },
+      "agent_instructions": {
+        "label": "Инструкции за агента",
+        "placeholder": "Правила, които агентът трябва да спазва за този работен елемент"
+      }
+    },
+    "time_log": {
+      "start": "Стартиране на таймера",
+      "resume": "Продължаване",
+      "pause": "Пауза",
+      "stop": "Спиране",
+      "log_time": "Отчитане на време",
+      "running": "Работи",
+      "paused": "На пауза",
+      "by_date": "По дата",
+      "by_member": "По член",
+      "all_entries": "Всички записи",
+      "empty": "Все още няма отчетено време.",
+      "delete_entry": "Изтриване на запис за време",
+      "delete_confirm": "Сигурни ли сте, че искате да изтриете този запис за време?",
+      "no_note": "Без бележка",
+      "stop_title": "Запазване на сесията на таймера",
+      "active_timers": "Активни таймери",
+      "discard": "Отхвърляне на таймера",
+      "discard_confirm": "Времето от тази сесия няма да бъде запазено.",
+      "tracked_by": "Отчитат време: {names}",
+      "switch_title": "Друг таймер работи",
+      "switch_message": "Таймерът за {workItem} все още работи; спрете го, за да отчитате време за тази задача.",
+      "switch_confirm": "Спри и стартирай",
+      "session_duration": "Продължителност на сесията",
+      "note": "Бележка (по избор)",
+      "note_placeholder": "Опишете свършената работа",
+      "manual_title": "Ръчно отчитане на време",
+      "hours": "Часове",
+      "minutes": "Минути",
+      "action_error": "Отчитането на време не можа да се обнови. Опитайте отново.",
+      "load_error": "Записите за време не можаха да се заредят."
+    },
+    "estimate_rollup_hint": "Сбор от подзадачите",
+    "estimate_and_spend": "Оценка и разход",
+    "spend": "Разход",
     "description_load_failed": "Описанието не можа да се зареди.",
     "assignee_count": "{count, plural, one {# изпълнител} other {# изпълнителя}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {# глас „против“} other {# гласа „против“}}",
       "no_upvotes": "Все още няма гласове „за“",
       "no_downvotes": "Все още няма гласове „против“"
-    }
+    },
+    "spend_auto": "Изчислено от отчетеното време: {amount}",
+    "spend_uncovered": "Не са включени: {hours} ч отчетено време без часова ставка в тази валута"
   },
   "sub_work_item": {
     "update": {

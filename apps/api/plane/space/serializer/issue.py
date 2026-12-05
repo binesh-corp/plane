@@ -178,7 +178,8 @@ class IssueSerializer(BaseSerializer):
 
     class Meta:
         model = Issue
-        fields = "__all__"
+        # Internal work item sections never leave through public boards
+        exclude = ["technical_notes_html", "agent_instructions_html"]
         read_only_fields = [
             "workspace",
             "project",
@@ -260,7 +261,8 @@ class IssueCreateSerializer(BaseSerializer):
 
     class Meta:
         model = Issue
-        fields = "__all__"
+        # Internal work item sections never leave through public boards
+        exclude = ["technical_notes_html", "agent_instructions_html"]
         read_only_fields = [
             "workspace",
             "project",

@@ -7,6 +7,8 @@ from rest_framework import serializers
 
 # Module imports
 from plane.db.models import Estimate, EstimatePoint
+from plane.db.models.estimate import EstimateType
+from plane.utils.estimate_types import validate_estimate_type, validate_time_unit
 from .base import BaseSerializer
 
 
@@ -15,6 +17,19 @@ class EstimateSerializer(BaseSerializer):
         model = Estimate
         fields = "__all__"
         read_only_fields = ["workspace", "project", "deleted_at"]
+
+    def validate(self, attrs):
+        if "type" in attrs or "currency" in attrs:
+            estimate_type = attrs.get("type", getattr(self.instance, "type", EstimateType.CATEGORIES))
+            currency = attrs.get("currency", getattr(self.instance, "currency", ""))
+            project = self.context.get("project") or getattr(self.instance, "project", None)
+            attrs["currency"] = validate_estimate_type(estimate_type, currency, getattr(project, "id", None))
+        if "type" in attrs or "time_unit" in attrs:
+            estimate_type = attrs.get("type", getattr(self.instance, "type", EstimateType.CATEGORIES))
+            attrs["time_unit"] = validate_time_unit(
+                estimate_type, attrs.get("time_unit", getattr(self.instance, "time_unit", ""))
+            )
+        return attrs
 
     def create(self, validated_data):
         validated_data["workspace"] = self.context["workspace"]

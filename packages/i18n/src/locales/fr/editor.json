@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "Éléments de travail",
+    "modules": "Modules",
+    "labels": "Étiquettes",
+    "create_label": "Créer l’étiquette « {name} »",
+    "loading": "Chargement…",
+    "no_results": "Aucun résultat",
+    "create_failed": {
+      "title": "Impossible de créer l’étiquette",
+      "description": "Une erreur s’est produite. Veuillez réessayer."
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Glissez-déposez pour télécharger des fichiers externes"

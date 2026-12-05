@@ -15,7 +15,8 @@ from .draft import (
     DraftIssueModule,
     DraftIssueCycle,
 )
-from .estimate import Estimate, EstimatePoint
+from .estimate import Estimate, EstimatePoint, IssueEstimateValue, IssueSpendValue
+from .member_rate import MemberHourlyRate
 from .exporter import ExporterHistory
 from .importer import Importer
 from .intake import Intake, IntakeIssue
@@ -46,7 +47,14 @@ from .issue import (
     IssueVersion,
     IssueDescriptionVersion,
 )
-from .module import Module, ModuleIssue, ModuleLink, ModuleMember, ModuleUserProperties
+from .module import (
+    Module,
+    ModuleIssue,
+    ModuleLevel,
+    ModuleLink,
+    ModuleMember,
+    ModuleUserProperties,
+)
 from .notification import (
     NOTIFICATION_CHANNEL_BALE,
     NOTIFICATION_CHANNEL_CHOICES,
@@ -115,3 +123,4 @@ from .sticky import Sticky
 from .description import Description, DescriptionVersion
 
 from .time_tracking import ProjectTimeTrackingSetting, IssueWorklog
+from .issue_log import IssueLog, IssueLogEvent

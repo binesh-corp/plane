@@ -193,6 +193,7 @@ export const useMenuItemFactory = (props: MenuItemFactoryProps) => {
     setArchiveIssueModal,
     setDuplicateWorkItemModal,
     handleRemoveFromView,
+    moduleId,
   } = props;
 
   const createEditMenuItem = (customEditAction?: () => void): TContextMenuItem => ({
@@ -255,7 +256,8 @@ export const useMenuItemFactory = (props: MenuItemFactoryProps) => {
     title: "Remove from module",
     icon: CloseCircleOutline,
     action: () => handleOptionalAction(handleRemoveFromView, "Remove from module"),
-    shouldRender: isEditingAllowed,
+    // a work item listed through a sub-module or its parent has no link here to remove
+    shouldRender: isEditingAllowed && (!moduleId || !issue.module_ids || issue.module_ids.includes(moduleId)),
   });
 
   const createArchiveMenuItem = (): TContextMenuItem => ({

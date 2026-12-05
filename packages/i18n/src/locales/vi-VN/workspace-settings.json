@@ -67,7 +67,25 @@
         },
         "leave_input_label": "Nhập tên không gian làm việc này để tiếp tục.",
         "description": "Quản lý quyền truy cập vào không gian làm việc này.",
-        "leave_title": "Rời khỏi không gian làm việc?"
+        "leave_title": "Rời khỏi không gian làm việc?",
+        "hourly_rate": {
+          "title": "Đơn giá theo giờ",
+          "set": "Đặt đơn giá",
+          "not_set": "Chưa đặt",
+          "modal_title": "Đơn giá theo giờ của {name}",
+          "modal_description": "Thời gian đã ghi được tính theo đơn giá có hiệu lực vào ngày ghi.",
+          "amount": "Số tiền mỗi giờ",
+          "currency": "Tiền tệ",
+          "effective_from": "Hiệu lực từ",
+          "save": "Lưu đơn giá",
+          "history": "Lịch sử đơn giá",
+          "empty": "Chưa có đơn giá nào được đặt.",
+          "current": "Hiện tại",
+          "remove": "Xóa đơn giá",
+          "clear_all": "Xóa tất cả đơn giá",
+          "confirm_clear": "Xác nhận xóa tất cả",
+          "error": "Không thể lưu đơn giá."
+        }
       },
       "billing_and_plans": {
         "heading": "Thanh toán và Kế hoạch",

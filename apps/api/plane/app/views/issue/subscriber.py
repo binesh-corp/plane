@@ -11,7 +11,16 @@ from rest_framework.exceptions import ValidationError
 from .. import BaseViewSet
 from plane.app.serializers import IssueSubscriberSerializer, ProjectMemberLiteSerializer
 from plane.app.permissions import ProjectEntityPermission, ProjectLitePermission
-from plane.db.models import Issue, IssueSubscriber, ProjectMember
+from plane.db.models import Issue, IssueLogEvent, IssueSubscriber, ProjectMember
+from plane.utils.work_item_history import record_log
+
+
+def _log_subscription(issue_id, actor, subscriber_id, own_event, other_event):
+    issue = Issue.objects.select_related("workspace").get(pk=issue_id)
+    if str(subscriber_id) == str(actor.pk):
+        record_log(issue, actor.pk, own_event)
+    else:
+        record_log(issue, actor.pk, other_event, target_user_id=subscriber_id)
 
 
 class IssueSubscriberViewSet(BaseViewSet):
@@ -47,6 +56,13 @@ class IssueSubscriberViewSet(BaseViewSet):
             project_id=self.kwargs.get("project_id"),
             issue_id=self.kwargs.get("issue_id"),
         )
+        _log_subscription(
+            self.kwargs.get("issue_id"),
+            self.request.user,
+            serializer.instance.subscriber_id,
+            IssueLogEvent.SUBSCRIBED,
+            IssueLogEvent.SUBSCRIBER_ADDED,
+        )
 
     def get_queryset(self):
         return (
@@ -79,6 +95,9 @@ class IssueSubscriberViewSet(BaseViewSet):
             issue=issue_id,
         )
         issue_subscriber.delete()
+        _log_subscription(
+            issue_id, request.user, subscriber_id, IssueLogEvent.UNSUBSCRIBED, IssueLogEvent.SUBSCRIBER_REMOVED
+        )
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     def subscribe(self, request, slug, project_id, issue_id):
@@ -97,6 +116,9 @@ class IssueSubscriberViewSet(BaseViewSet):
         subscriber = IssueSubscriber.objects.create(
             issue_id=issue_id, subscriber_id=request.user.id, project_id=project_id
         )
+        _log_subscription(
+            issue_id, request.user, request.user.pk, IssueLogEvent.SUBSCRIBED, IssueLogEvent.SUBSCRIBER_ADDED
+        )
         serializer = IssueSubscriberSerializer(subscriber)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
@@ -108,6 +130,9 @@ class IssueSubscriberViewSet(BaseViewSet):
             issue=issue_id,
         )
         issue_subscriber.delete()
+        _log_subscription(
+            issue_id, request.user, request.user.pk, IssueLogEvent.UNSUBSCRIBED, IssueLogEvent.SUBSCRIBER_REMOVED
+        )
         return Response(status=status.HTTP_204_NO_CONTENT)
 
     def subscription_status(self, request, slug, project_id, issue_id):

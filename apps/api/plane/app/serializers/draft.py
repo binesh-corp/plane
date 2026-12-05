@@ -29,6 +29,7 @@ from plane.utils.content_validator import (
     validate_html_content,
     validate_binary_data,
 )
+from plane.utils.work_item_sections import validate_work_item_sections
 from plane.app.permissions import ROLE
 
 
@@ -79,6 +80,8 @@ class DraftIssueCreateSerializer(BaseSerializer):
             and attrs.get("start_date", None) > attrs.get("target_date", None)
         ):
             raise serializers.ValidationError("Start date cannot exceed target date")
+
+        validate_work_item_sections(attrs, self.context.get("project_id"))
 
         # Validate description content for security
         if "description_html" in attrs and attrs["description_html"]:
@@ -358,12 +361,16 @@ class DraftIssueSerializer(BaseSerializer):
             "updated_by",
             "type_id",
             "description_html",
+            "technical_notes_html",
+            "agent_instructions_html",
         ]
         read_only_fields = fields
 
 
 class DraftIssueDetailSerializer(DraftIssueSerializer):
     description_html = serializers.CharField()
+    technical_notes_html = serializers.CharField()
+    agent_instructions_html = serializers.CharField()
 
     class Meta(DraftIssueSerializer.Meta):
         fields = DraftIssueSerializer.Meta.fields + ["description_html"]

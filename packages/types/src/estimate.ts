@@ -20,13 +20,23 @@ export interface IEstimatePoint {
   updated_by: string | undefined;
 }
 
-export type TEstimateSystemKeys = EEstimateSystem.POINTS | EEstimateSystem.CATEGORIES | EEstimateSystem.TIME;
+export type TEstimateSystemKeys =
+  | EEstimateSystem.POINTS
+  | EEstimateSystem.CATEGORIES
+  | EEstimateSystem.TIME
+  | EEstimateSystem.COST;
+
+export type TEstimateTimeUnit = "hour" | "day" | "week" | "month";
+
+export type TEstimateCurrency = "IRR" | "USD" | "EUR" | "CNY" | "RUB" | "AED";
 
 export interface IEstimate {
   id: string | undefined;
   name: string | undefined;
   description: string | undefined;
-  type: TEstimateSystemKeys | undefined; // categories, points, time
+  type: TEstimateSystemKeys | undefined; // categories, points, time, cost
+  currency?: TEstimateCurrency | ""; // cost estimates only
+  time_unit?: TEstimateTimeUnit | ""; // time estimates only
   points: IEstimatePoint[] | undefined;
   workspace: string | undefined;
   project: string | undefined;
@@ -41,6 +51,8 @@ export interface IEstimateFormData {
   estimate?: {
     name?: string;
     type?: string;
+    currency?: TEstimateCurrency | "";
+    time_unit?: TEstimateTimeUnit | "";
     last_used?: boolean;
   };
   estimate_points: {

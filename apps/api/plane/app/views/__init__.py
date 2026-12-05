@@ -78,6 +78,7 @@ from .workspace.user import (
     UserIssueCompletedGraphEndpoint,
 )
 from .workspace.estimate import WorkspaceEstimatesEndpoint
+from .workspace.member_rate import WorkspaceMemberRateEndpoint, WorkspaceMemberRateListEndpoint
 from .workspace.module import WorkspaceModulesEndpoint
 from .workspace.cycle import WorkspaceCyclesEndpoint
 from .workspace.quick_link import QuickLinkViewSet
@@ -129,6 +130,7 @@ from .issue.base import (
 )
 
 from .issue.activity import IssueActivityEndpoint
+from .issue.log import IssueLogEndpoint, IssueViewLogEndpoint
 
 from .issue.archive import IssueArchiveViewSet, BulkArchiveIssuesEndpoint
 
@@ -156,6 +158,9 @@ from .issue.version import IssueVersionEndpoint, WorkItemDescriptionVersionEndpo
 
 from .module.base import (
     ModuleViewSet,
+    ModuleLevelSummaryEndpoint,
+    ModuleHierarchyProgressEndpoint,
+    IssueEffectiveModulesEndpoint,
     ModuleLinkViewSet,
     ModuleFavoriteViewSet,
     ModuleUserPropertiesEndpoint,
@@ -177,6 +182,7 @@ from .page.version import PageVersionEndpoint
 
 from .search.base import GlobalSearchEndpoint, SearchEndpoint
 from .search.issue import IssueSearchEndpoint
+from .search.reference import EditorReferenceSearchEndpoint
 
 
 from .external.base import (
@@ -184,6 +190,7 @@ from .external.base import (
     UnsplashEndpoint,
     WorkspaceGPTIntegrationEndpoint,
 )
+from .estimate.values import IssueEstimateRollupEndpoint, IssueEstimateValueEndpoint, IssueSpendValueEndpoint
 from .estimate.base import (
     ProjectEstimatePointEndpoint,
     BulkEstimatePointEndpoint,
@@ -253,5 +260,6 @@ from .time_tracking import (
     IssueTimerStopEndpoint,
     IssueTimerCancelEndpoint,
     WorkspaceActiveTimerEndpoint,
+    WorkspaceRunningTimersEndpoint,
 )
 

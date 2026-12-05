@@ -111,6 +111,42 @@ def track_description(
             )
 
 
+def _track_section(field, key, comment):
+    """Tracker of one of the extra rich text sections, merging consecutive edits like the description."""
+
+    def track(requested_data, current_instance, issue_id, project_id, workspace_id, actor_id, issue_activities, epoch):
+        if current_instance.get(key) == requested_data.get(key):
+            return
+        last_activity = IssueActivity.objects.filter(issue_id=issue_id).order_by("-created_at").first()
+        if last_activity is not None and last_activity.field == field and actor_id == str(last_activity.actor_id):
+            last_activity.created_at = timezone.now()
+            last_activity.new_value = requested_data.get(key)
+            last_activity.save(update_fields=["created_at", "new_value"])
+            return
+        issue_activities.append(
+            IssueActivity(
+                issue_id=issue_id,
+                actor_id=actor_id,
+                verb="updated",
+                old_value=current_instance.get(key),
+                new_value=requested_data.get(key),
+                field=field,
+                project_id=project_id,
+                workspace_id=workspace_id,
+                comment=comment,
+                epoch=epoch,
+            )
+        )
+
+    return track
+
+
+track_technical_notes = _track_section("technical_notes", "technical_notes_html", "updated the technical notes")
+track_agent_instructions = _track_section(
+    "agent_instructions", "agent_instructions_html", "updated the agent instructions"
+)
+
+
 # Track changes in parent issue
 def track_parent(
     requested_data,
@@ -483,6 +519,10 @@ def track_estimate_points(
         )
         if requested_data.get("estimate_point") is not None and new_estimate is None:
             return
+        # a removed value takes the type of the one it replaces
+        changed = new_estimate or old_estimate
+        if changed is None:
+            return
         issue_activities.append(
             IssueActivity(
                 issue_id=issue_id,
@@ -498,7 +538,7 @@ def track_estimate_points(
                 ),
                 old_value=old_estimate.value if old_estimate else None,
                 new_value=new_estimate.value if new_estimate else None,
-                field="estimate_" + new_estimate.estimate.type,
+                field="estimate_" + changed.estimate.type,
                 project_id=project_id,
                 workspace_id=workspace_id,
                 comment="updated the estimate point to ",
@@ -639,6 +679,8 @@ def update_issue_activity(
         "priority": track_priority,
         "state_id": track_state,
         "description_html": track_description,
+        "technical_notes_html": track_technical_notes,
+        "agent_instructions_html": track_agent_instructions,
         "target_date": track_target_date,
         "start_date": track_start_date,
         "label_ids": track_labels,

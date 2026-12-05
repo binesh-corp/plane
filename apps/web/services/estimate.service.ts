@@ -13,6 +13,29 @@ import type { IEstimate, IEstimateFormData, IEstimatePoint } from "@plane/types"
 // services
 import { APIService } from "@/services/api.service";
 
+/** What a work item with sub-work items takes from them, per summed estimate. */
+export type TIssueEstimateRollup = {
+  has_sub_items: boolean;
+  values: {
+    estimate_id: string;
+    estimate: string | null;
+    spend: string | null;
+    /** The spend includes cost worked out from logged time and members' rates. */
+    is_auto?: boolean;
+    uncovered_seconds?: number;
+  }[];
+};
+
+export type TIssueSpendValue = {
+  estimate_id: string;
+  estimate_point_id: string | null;
+  amount: string | number | null;
+  /** Worked out from logged time and members' rates; nothing is stored for it. Only admins get these rows. */
+  is_auto?: boolean;
+  /** Logged time left out of the amount for want of a rate in the estimate's currency. */
+  uncovered_seconds?: number;
+};
+
 export class EstimateService extends APIService {
   constructor() {
     super(API_BASE_URL);
@@ -25,6 +48,61 @@ export class EstimateService extends APIService {
     } catch (error) {
       throw error;
     }
+  }
+
+  async fetchIssueEstimateValues(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string
+  ): Promise<{ estimate_id: string; estimate_point_id: string }[]> {
+    const { data } = await this.get(
+      `/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/estimate-values/`
+    );
+    return data;
+  }
+
+  async setIssueEstimateValue(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    estimateId: string,
+    estimatePointId: string | null
+  ): Promise<void> {
+    await this.put(
+      `/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/estimate-values/${estimateId}/`,
+      { estimate_point_id: estimatePointId }
+    );
+  }
+
+  async fetchIssueEstimateRollup(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string
+  ): Promise<TIssueEstimateRollup> {
+    const { data } = await this.get(
+      `/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/estimate-rollup/`
+    );
+    return data;
+  }
+
+  async fetchIssueSpendValues(workspaceSlug: string, projectId: string, issueId: string): Promise<TIssueSpendValue[]> {
+    const { data } = await this.get(
+      `/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/spend-values/`
+    );
+    return data;
+  }
+
+  async setIssueSpendValue(
+    workspaceSlug: string,
+    projectId: string,
+    issueId: string,
+    estimateId: string,
+    payload: { estimate_point_id: string | null } | { amount: string }
+  ): Promise<void> {
+    await this.put(
+      `/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/spend-values/${estimateId}/`,
+      payload
+    );
   }
 
   async fetchProjectEstimates(workspaceSlug: string, projectId: string): Promise<IEstimate[] | undefined> {

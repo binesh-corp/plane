@@ -8,6 +8,7 @@ import React from "react";
 import { Play, Pause, Square, Clock } from "lucide-react";
 import { cn } from "@plane/utils";
 import { useTimeTracking } from "@/hooks/use-time-tracking";
+import { useStartTimer } from "./use-start-timer";
 
 const formatTimerClock = (totalSecs: number) => {
   const hrs = Math.floor(totalSecs / 3600);
@@ -34,11 +35,11 @@ export const IssueCardTimerButton: React.FC<Props> = ({
   disabled = false,
   className,
 }) => {
-  const { getRunningTimer, startTimer, pauseTimer, stopTimer } = useTimeTracking(workspaceSlug);
+  const { getRunningTimer, pauseTimer, stopTimer } = useTimeTracking(workspaceSlug);
+  const { startTimer, switchTimerDialog } = useStartTimer(workspaceSlug);
 
   const runningTimer = getRunningTimer(issueId);
   const isTicking = Boolean(runningTimer && runningTimer.is_running && !runningTimer.is_paused);
-  const isPaused = Boolean(runningTimer && runningTimer.is_paused);
   const hasActive = Boolean(runningTimer);
 
   const handleStartOrResume = async (e: React.MouseEvent) => {
@@ -122,22 +123,26 @@ export const IssueCardTimerButton: React.FC<Props> = ({
             </button>
           </>
         )}
+        {switchTimerDialog}
       </div>
     );
   }
 
   return (
-    <button
-      type="button"
-      onClick={handleStartOrResume}
-      title="شروع ثبت زمان برای این تسک"
-      className={cn(
-        "flex h-5 items-center gap-1 rounded-sm border-[0.5px] border-strong px-1.5 py-0.5 text-caption-sm-regular text-placeholder transition hover:border-subtle hover:bg-layer-1 hover:text-primary",
-        className
-      )}
-    >
-      <Clock className="size-3 text-placeholder" />
-      <Play className="size-2.5 fill-current text-success-primary" />
-    </button>
+    <>
+      {switchTimerDialog}
+      <button
+        type="button"
+        onClick={handleStartOrResume}
+        title="شروع ثبت زمان برای این تسک"
+        className={cn(
+          "flex h-5 items-center gap-1 rounded-sm border-[0.5px] border-strong px-1.5 py-0.5 text-caption-sm-regular text-placeholder transition hover:border-subtle hover:bg-layer-1 hover:text-primary",
+          className
+        )}
+      >
+        <Clock className="size-3 text-placeholder" />
+        <Play className="size-2.5 fill-current text-success-primary" />
+      </button>
+    </>
   );
 };

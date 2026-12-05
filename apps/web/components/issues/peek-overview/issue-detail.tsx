@@ -8,12 +8,14 @@
 import { useEffect } from "react";
 import { observer } from "mobx-react";
 // plane imports
+import { useTranslation } from "@plane/i18n";
 import type { EditorRefApi } from "@plane/editor";
 import { EFileAssetType } from "@plane/types";
 import type { TNameDescriptionLoader } from "@plane/types";
 // components
 import { DescriptionVersionsRoot } from "@/components/core/description-versions";
 import { DescriptionInput } from "@/components/editor/rich-text/description-input";
+import { IssueDetailExtraSections } from "@/components/issues/extra-sections/detail-sections";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
@@ -21,6 +23,7 @@ import { useUser } from "@/hooks/store/user";
 import useReloadConfirmations from "@/hooks/use-reload-confirmation";
 // plane web components
 import { IssueTypeSwitcher } from "@/components/issues/issue-type-switcher";
+import { IssueTimeTracking } from "@/components/time-tracking/issue-time-tracking";
 // plane web hooks
 // services
 import { WorkItemVersionService } from "@/services/issue";
@@ -59,6 +62,8 @@ export const PeekOverviewIssueDetails = observer(function PeekOverviewIssueDetai
     isSubmitting,
     setIsSubmitting,
   } = props;
+  // translation
+  const { t } = useTranslation();
   // store hooks
   const { data: currentUser } = useUser();
   const {
@@ -94,25 +99,32 @@ export const PeekOverviewIssueDetails = observer(function PeekOverviewIssueDetai
 
   return (
     <div className="space-y-4">
-      <div className="flex min-h-7 items-center justify-between gap-2">
-        <div className="flex min-h-6 min-w-0 flex-1 items-center gap-1.5 text-body-xs-medium">
-          {issue.parent_id && (
-            <>
-              <IssueParentDetail
-                workspaceSlug={workspaceSlug}
-                projectId={issue.project_id}
-                issueId={issueId}
-                issue={issue}
-                issueOperations={issueOperations}
-              />
-              <span className="text-tertiary" aria-hidden>
-                /
-              </span>
-            </>
-          )}
-          <IssueTypeSwitcher issueId={issueId} disabled={isArchived || disabled} />
-        </div>
-      </div>
+      <IssueTimeTracking
+        workspaceSlug={workspaceSlug}
+        projectId={issue.project_id}
+        issueId={issueId}
+        disabled={disabled || isArchived}
+        leading={
+          <div className="flex min-h-6 min-w-0 items-center gap-1.5 text-body-xs-medium">
+            {issue.parent_id && (
+              <>
+                <IssueParentDetail
+                  workspaceSlug={workspaceSlug}
+                  projectId={issue.project_id}
+                  issueId={issueId}
+                  issue={issue}
+                  issueOperations={issueOperations}
+                />
+                <span className="text-tertiary" aria-hidden>
+                  /
+                </span>
+              </>
+            )}
+            <IssueTypeSwitcher issueId={issueId} disabled={isArchived || disabled} />
+          </div>
+        }
+      />
+
       <IssueTitleInput
         workspaceSlug={workspaceSlug}
         projectId={issue.project_id}
@@ -133,6 +145,8 @@ export const PeekOverviewIssueDetails = observer(function PeekOverviewIssueDetai
         issueOperations={issueOperations}
         disabled={disabled || isArchived}
       />
+
+      <h3 className="text-body-xs-medium text-secondary">{t("description")}</h3>
 
       <DescriptionOverflow>
         <DescriptionInput
@@ -156,6 +170,15 @@ export const PeekOverviewIssueDetails = observer(function PeekOverviewIssueDetai
           workspaceSlug={workspaceSlug}
         />
       </DescriptionOverflow>
+
+      <IssueDetailExtraSections
+        issue={issue}
+        workspaceSlug={workspaceSlug}
+        disabled={disabled || isArchived}
+        containerClassName="-ml-3 border-none"
+        issueOperations={issueOperations}
+        setIsSubmitting={(value) => setIsSubmitting(value)}
+      />
 
       <div className="flex items-center justify-between gap-2">
         {currentUser && (

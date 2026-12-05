@@ -120,9 +120,15 @@ def build_graph_plot(queryset, x_axis, y_axis, segment=None):
     return sort_data(grouped_data, temp_axis)
 
 
-def burndown_plot(queryset, slug, project_id, plot_type, cycle_id=None, module_id=None):
+def burndown_plot(queryset, slug, project_id, plot_type, cycle_id=None, module_id=None, module_issue_ids=None):
+    """``module_issue_ids`` charts a module's rolled-up scope instead of its direct links."""
     # Total Issues in Cycle or Module
-    total_issues = queryset.total_issues
+    total_issues = queryset.total_issues if module_issue_ids is None else len(module_issue_ids)
+    module_filter = (
+        {"issue_module__module_id": module_id, "issue_module__deleted_at__isnull": True}
+        if module_issue_ids is None
+        else {"pk__in": module_issue_ids}
+    )
     # check whether the estimate is a point or not
     estimate_type = Project.objects.filter(
         workspace__slug=slug,
@@ -146,9 +152,8 @@ def burndown_plot(queryset, slug, project_id, plot_type, cycle_id=None, module_i
         issue_estimates = Issue.issue_objects.filter(
             workspace__slug=slug,
             project_id=project_id,
-            issue_module__module_id=module_id,
-            issue_module__deleted_at__isnull=True,
             estimate_point__isnull=False,
+            **module_filter,
         ).values_list("estimate_point__value", flat=True)
 
         issue_estimates = [float(value) for value in issue_estimates]
@@ -209,9 +214,8 @@ def burndown_plot(queryset, slug, project_id, plot_type, cycle_id=None, module_i
                 Issue.issue_objects.filter(
                     workspace__slug=slug,
                     project_id=project_id,
-                    issue_module__module_id=module_id,
-                    issue_module__deleted_at__isnull=True,
                     estimate_point__isnull=False,
+                    **module_filter,
                 )
                 .annotate(date=TruncDate("completed_at"))
                 .values("date")
@@ -223,8 +227,7 @@ def burndown_plot(queryset, slug, project_id, plot_type, cycle_id=None, module_i
                 Issue.issue_objects.filter(
                     workspace__slug=slug,
                     project_id=project_id,
-                    issue_module__module_id=module_id,
-                    issue_module__deleted_at__isnull=True,
+                    **module_filter,
                 )
                 .annotate(date=TruncDate("completed_at"))
                 .values("date")

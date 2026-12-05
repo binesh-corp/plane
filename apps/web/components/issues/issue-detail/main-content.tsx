@@ -18,6 +18,7 @@ import { EFileAssetType, EIssueServiceType } from "@plane/types";
 import { DescriptionVersionsRoot } from "@/components/core/description-versions";
 import { DescriptionInput } from "@/components/editor/rich-text/description-input";
 import { IssueTypeSwitcher } from "@/components/issues/issue-type-switcher";
+import { IssueDetailExtraSections } from "@/components/issues/extra-sections/detail-sections";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
@@ -52,7 +53,15 @@ type Props = {
 };
 
 export const IssueMainContent = observer(function IssueMainContent(props: Props) {
-  const { workspaceSlug, projectId, issueId, issueOperations, isEditable, isArchived, isTitleEditable } = props;
+  const {
+    workspaceSlug,
+    projectId,
+    issueId,
+    issueOperations,
+    isEditable,
+    isArchived,
+    isTitleEditable: _isTitleEditable,
+  } = props;
   // refs
   const editorRef = useRef<EditorRefApi>(null);
   // states
@@ -105,28 +114,32 @@ export const IssueMainContent = observer(function IssueMainContent(props: Props)
     <>
       <div className="flex flex-col gap-4 pb-6">
         <div className="flex flex-col gap-5">
-          <div className="flex h-6 items-center justify-between gap-4">
-            <div className="flex min-h-6 min-w-0 flex-1 items-center gap-1.5 text-body-xs-medium">
-              {issue.parent_id && (
-                <>
-                  <IssueParentDetail
-                    workspaceSlug={workspaceSlug}
-                    projectId={projectId}
-                    issueId={issueId}
-                    issue={issue}
-                    issueOperations={issueOperations}
-                  />
-                  <span className="text-tertiary" aria-hidden>
-                    /
-                  </span>
-                </>
-              )}
-              <IssueTypeSwitcher issueId={issueId} disabled={isArchived || !isEditable} />
-            </div>
-            <div className="flex shrink-0 items-center gap-3">
-              <NameDescriptionUpdateStatus isSubmitting={isSubmitting} />
-            </div>
-          </div>
+          <IssueTimeTracking
+            workspaceSlug={workspaceSlug}
+            projectId={projectId}
+            issueId={issueId}
+            disabled={!isEditable || isArchived}
+            leading={
+              <div className="flex min-h-6 min-w-0 items-center gap-1.5 text-body-xs-medium">
+                {issue.parent_id && (
+                  <>
+                    <IssueParentDetail
+                      workspaceSlug={workspaceSlug}
+                      projectId={projectId}
+                      issueId={issueId}
+                      issue={issue}
+                      issueOperations={issueOperations}
+                    />
+                    <span className="text-tertiary" aria-hidden>
+                      /
+                    </span>
+                  </>
+                )}
+                <IssueTypeSwitcher issueId={issueId} disabled={isArchived || !isEditable} />
+                <NameDescriptionUpdateStatus isSubmitting={isSubmitting} />
+              </div>
+            }
+          />
 
           <IssueTitleInput
             workspaceSlug={workspaceSlug}
@@ -149,6 +162,8 @@ export const IssueMainContent = observer(function IssueMainContent(props: Props)
           issueOperations={issueOperations}
           disabled={isArchived || !isEditable}
         />
+
+        <h3 className="-mb-3 text-body-xs-medium text-secondary">{t("description")}</h3>
 
         {descriptionState === "loading" ? (
           <Loader className="space-y-2">
@@ -191,6 +206,17 @@ export const IssueMainContent = observer(function IssueMainContent(props: Props)
           </DescriptionOverflow>
         )}
 
+        {descriptionState === "loaded" && (
+          <IssueDetailExtraSections
+            issue={issue}
+            workspaceSlug={workspaceSlug}
+            disabled={isArchived || !isEditable}
+            containerClassName="-ml-6 border-none p-0! pl-6!"
+            issueOperations={issueOperations}
+            setIsSubmitting={(value) => setIsSubmitting(value)}
+          />
+        )}
+
         <div className="flex items-center justify-between gap-2">
           {currentUser && (
             <IssueReaction
@@ -224,13 +250,6 @@ export const IssueMainContent = observer(function IssueMainContent(props: Props)
           )}
         </div>
       </div>
-
-      <IssueTimeTracking
-        workspaceSlug={workspaceSlug}
-        projectId={projectId}
-        issueId={issueId}
-        disabled={!isEditable || isArchived}
-      />
 
       <IssueDetailWidgets
         workspaceSlug={workspaceSlug}

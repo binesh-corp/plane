@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "membuka item kerja ini",
+      "timer_started": "memulai timer",
+      "timer_resumed": "melanjutkan timer",
+      "timer_paused": "menjeda timer",
+      "timer_cancelled": "membatalkan timer",
+      "subscribed": "berlangganan item kerja ini",
+      "unsubscribed": "berhenti berlangganan item kerja ini",
+      "subscriber_added": "menambahkan {name} sebagai pelanggan",
+      "subscriber_removed": "menghapus {name} dari pelanggan",
+      "reaction_added": "menambahkan reaksi {value}",
+      "reaction_removed": "menghapus reaksi {value}",
+      "vote_added": "memberikan suara pada item kerja ini",
+      "vote_removed": "menghapus suara",
+      "comment_edited": "mengedit komentar",
+      "comment_deleted": "menghapus komentar",
+      "draft_updated": "memperbarui draf"
+    },
+    "history_change": {
+      "worklog_created": "mencatat {value}",
+      "worklog_updated": "mengubah waktu tercatat dari {old} menjadi {new}",
+      "worklog_deleted": "menghapus catatan waktu {value}",
+      "worklog_description": "memperbarui keterangan catatan waktu",
+      "estimate_value_set": "menetapkan estimasi {name} menjadi {value}",
+      "estimate_value_removed": "menghapus estimasi {name} ({value})",
+      "spend_set": "menetapkan pemakaian {name} menjadi {value}",
+      "spend_removed": "menghapus pemakaian {name} ({value})",
+      "technical_notes": "memperbarui catatan teknis",
+      "agent_instructions": "memperbarui instruksi agen"
+    },
     "label": "{count, plural, one {Item Kerja} other {Item Kerja}}",
     "all": "Semua Item Kerja",
     "edit": "Edit item kerja",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "Item kerja ini diarsipkan. Pulihkan untuk melakukan perubahan.",
     "updated_time_ago": "Diperbarui {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Catatan teknis",
+        "placeholder": "Tambahkan detail teknis, arsitektur, API"
+      },
+      "agent_instructions": {
+        "label": "Instruksi agen",
+        "placeholder": "Aturan yang harus diikuti agen untuk item pekerjaan ini"
+      }
+    },
+    "time_log": {
+      "start": "Mulai timer",
+      "resume": "Lanjutkan",
+      "pause": "Jeda",
+      "stop": "Hentikan",
+      "log_time": "Catat waktu",
+      "running": "Berjalan",
+      "paused": "Dijeda",
+      "by_date": "Menurut tanggal",
+      "by_member": "Menurut anggota",
+      "all_entries": "Semua entri",
+      "empty": "Belum ada waktu yang dicatat.",
+      "delete_entry": "Hapus entri waktu",
+      "delete_confirm": "Yakin ingin menghapus entri waktu ini?",
+      "no_note": "Tanpa catatan",
+      "stop_title": "Simpan sesi timer",
+      "active_timers": "Timer aktif",
+      "discard": "Buang timer",
+      "discard_confirm": "Waktu sesi ini tidak akan disimpan.",
+      "tracked_by": "Sedang mencatat waktu: {names}",
+      "switch_title": "Timer lain sedang berjalan",
+      "switch_message": "Timer pada {workItem} masih berjalan; hentikan untuk mulai mencatat waktu pada item pekerjaan ini.",
+      "switch_confirm": "Hentikan dan mulai",
+      "session_duration": "Durasi sesi",
+      "note": "Catatan (opsional)",
+      "note_placeholder": "Jelaskan pekerjaan yang Anda lakukan",
+      "manual_title": "Catat waktu secara manual",
+      "hours": "Jam",
+      "minutes": "Menit",
+      "action_error": "Pelacakan waktu tidak dapat diperbarui. Silakan coba lagi.",
+      "load_error": "Entri waktu tidak dapat dimuat."
+    },
+    "estimate_rollup_hint": "Dijumlahkan dari sub-item pekerjaan",
+    "estimate_and_spend": "Estimasi & pemakaian",
+    "spend": "Terpakai",
     "description_load_failed": "Tidak dapat memuat deskripsi.",
     "assignee_count": "{count, plural, one {# penugas} other {# penugas}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {# suara turun} other {# suara turun}}",
       "no_upvotes": "Belum ada suara naik",
       "no_downvotes": "Belum ada suara turun"
-    }
+    },
+    "spend_auto": "Dihitung dari waktu yang dicatat: {amount}",
+    "spend_uncovered": "Tidak termasuk: {hours} jam waktu tercatat tanpa tarif per jam dalam mata uang ini"
   },
   "sub_work_item": {
     "update": {

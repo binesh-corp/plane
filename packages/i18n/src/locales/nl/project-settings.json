@@ -76,7 +76,9 @@
         "choose_estimate_system": "Kies een inschattingssysteem",
         "enter_estimate_point": "Voer inschatting in",
         "step": "Stap {step} van {total}",
-        "label": "Inschatting aanmaken"
+        "label": "Inschatting aanmaken",
+        "currency": "Valuta",
+        "time_unit": "Tijdeenheid"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "Categorieën",
-          "t_shirt_sizes": "T-shirtmaten",
+          "t_shirt_sizes": "Maten",
           "easy_to_hard": "Makkelijk tot moeilijk",
           "custom": "Aangepast"
         },
         "time": {
-          "label": "Tijd",
-          "hours": "Uren"
+          "label": "Tijd"
+        },
+        "cost": {
+          "label": "Kosten",
+          "basic": "Basis"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Inschattingssysteem wisselen",
       "current": "Huidig inschattingssysteem",
-      "select": "Selecteer een inschattingssysteem"
+      "select": "Selecteer een inschattingssysteem",
+      "currencies": {
+        "IRR": "Miljoen rial",
+        "USD": "Amerikaanse dollar",
+        "EUR": "Euro",
+        "CNY": "Yuan",
+        "RUB": "Roebel",
+        "AED": "Dirham"
+      },
+      "time_units": {
+        "hour": "Uren",
+        "day": "Dagen",
+        "week": "Weken",
+        "month": "Maanden"
+      }
     },
     "automations": {
       "label": "Automatiseringen",
@@ -341,7 +360,19 @@
         "short_title": "Modules",
         "description": "Organiseer werk in subprojecten met eigen leiders en toegewezenen.",
         "toggle_title": "Modules inschakelen",
-        "toggle_description": "Projectleden kunnen modules aanmaken en bewerken."
+        "toggle_description": "Projectleden kunnen modules aanmaken en bewerken.",
+        "hierarchy": {
+          "title": "Hiërarchieniveaus",
+          "description": "Kies welke niveaus dit project gebruikt. Werkitems kunnen aan elk ingeschakeld niveau worden gekoppeld.",
+          "work_item": "Werkitem",
+          "sub_work_item": "Subwerkitem",
+          "last_level": "Minstens één niveau moet ingeschakeld blijven.",
+          "not_in_plan": "Modulehiërarchie is niet inbegrepen in het abonnement van uw werkruimte.",
+          "disable_title": "{level} uitschakelen?",
+          "disable_body": "{modules, plural, one {# module van dit niveau wordt} other {# modules van dit niveau worden}} verborgen. {children, plural, one {# onderliggende module} other {# onderliggende modules}} en {items, plural, one {# werkitem} other {# werkitems}} blijven gekoppeld. Er wordt niets verwijderd; opnieuw inschakelen herstelt alles.",
+          "disable_confirm": "Uitschakelen",
+          "update_failed": "Het niveau kon niet worden bijgewerkt."
+        }
       },
       "views": {
         "title": "Weergaven",

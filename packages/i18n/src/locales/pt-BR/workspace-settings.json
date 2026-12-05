@@ -67,7 +67,25 @@
         },
         "leave_input_label": "Digite o nome deste espaço de trabalho para continuar.",
         "description": "Gerencie o acesso a este espaço de trabalho.",
-        "leave_title": "Sair do espaço de trabalho?"
+        "leave_title": "Sair do espaço de trabalho?",
+        "hourly_rate": {
+          "title": "Valor por hora",
+          "set": "Definir valor",
+          "not_set": "Não definido",
+          "modal_title": "Valor por hora de {name}",
+          "modal_description": "O tempo registrado é calculado com o valor vigente no dia do registro.",
+          "amount": "Quantia por hora",
+          "currency": "Moeda",
+          "effective_from": "Vigente a partir de",
+          "save": "Salvar valor",
+          "history": "Histórico de valores",
+          "empty": "Nenhum valor foi definido.",
+          "current": "Atual",
+          "remove": "Remover valor",
+          "clear_all": "Limpar todos os valores",
+          "confirm_clear": "Confirmar a limpeza de todos",
+          "error": "Não foi possível salvar o valor."
+        }
       },
       "billing_and_plans": {
         "heading": "Faturamento e planos",

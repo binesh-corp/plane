@@ -10,7 +10,12 @@ import { observable, action, makeObservable, runInAction, computed, reaction } f
 import { computedFn } from "mobx-utils";
 import type { ICalendarPayload, ICalendarWeek } from "@plane/types";
 import { EStartOfTheWeek } from "@plane/types";
-import { generateCalendarData, getWeekNumberOfDate, renderFormattedPayloadDate } from "@plane/utils";
+import {
+  generateCalendarData,
+  getCalendarPayloadBucket,
+  getWeekNumberOfDate,
+  renderFormattedPayloadDate,
+} from "@plane/utils";
 // types
 import type { IIssueRootStore } from "./root.store";
 
@@ -113,11 +118,10 @@ export class CalendarStore implements ICalendarStore {
 
     const { activeMonthDate } = this.calendarFilters;
 
-    const year = activeMonthDate.getFullYear();
-    const month = activeMonthDate.getMonth();
+    const { year, month } = getCalendarPayloadBucket(activeMonthDate, this.calendarSystem);
 
     // Get the weeks for the current month
-    const weeks = this.calendarPayload[`y-${year}`][`m-${month}`];
+    const weeks = this.calendarPayload[`y-${year}`]?.[`m-${month}`];
 
     // If no weeks exist, return undefined
     if (!weeks) return undefined;
@@ -146,10 +150,7 @@ export class CalendarStore implements ICalendarStore {
     if (!this.calendarPayload) return undefined;
 
     const { activeWeekDate } = this.calendarFilters;
-    // The payload is keyed Gregorian and 0-based, so the bucket is the Gregorian month
-    // `activeWeekDate` falls in — the same bucket the store navigates by everywhere else.
-    const year = activeWeekDate.getFullYear();
-    const month = activeWeekDate.getMonth();
+    const { year, month } = getCalendarPayloadBucket(activeWeekDate, this.calendarSystem);
 
     // Check if calendar data exists for this year and month
     const yearData = this.calendarPayload[`y-${year}`];
@@ -235,6 +236,8 @@ export class CalendarStore implements ICalendarStore {
 
     // Force complete regeneration by passing null to clear all cached data
     const newCalendarPayload = generateCalendarData(null, activeMonthDate, startOfWeek, this.calendarSystem);
+    // the week layout can be on a different month than the month layout
+    generateCalendarData(newCalendarPayload, this.calendarFilters.activeWeekDate, startOfWeek, this.calendarSystem);
 
     runInAction(() => {
       this.calendarPayload = newCalendarPayload;

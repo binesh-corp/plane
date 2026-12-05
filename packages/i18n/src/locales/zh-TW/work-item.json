@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "開啟了此工作項目",
+      "timer_started": "啟動了計時器",
+      "timer_resumed": "繼續了計時器",
+      "timer_paused": "暫停了計時器",
+      "timer_cancelled": "取消了計時器",
+      "subscribed": "訂閱了此工作項目",
+      "unsubscribed": "取消訂閱了此工作項目",
+      "subscriber_added": "將{name}新增為訂閱者",
+      "subscriber_removed": "將{name}從訂閱者中移除",
+      "reaction_added": "新增了表情回應 {value}",
+      "reaction_removed": "移除了表情回應 {value}",
+      "vote_added": "為此工作項目投了票",
+      "vote_removed": "撤銷了投票",
+      "comment_edited": "編輯了留言",
+      "comment_deleted": "刪除了留言",
+      "draft_updated": "更新了草稿"
+    },
+    "history_change": {
+      "worklog_created": "記錄了 {value}",
+      "worklog_updated": "將記錄時間從 {old} 改為 {new}",
+      "worklog_deleted": "刪除了一筆 {value} 的時間記錄",
+      "worklog_description": "更新了時間記錄備註",
+      "estimate_value_set": "將{name}估算設為 {value}",
+      "estimate_value_removed": "移除了{name}估算（{value}）",
+      "spend_set": "將{name}消耗設為 {value}",
+      "spend_removed": "移除了{name}消耗（{value}）",
+      "technical_notes": "更新了技術備註",
+      "agent_instructions": "更新了代理指示"
+    },
     "label": "{count, plural, one {工作事項} other {工作事項}}",
     "all": "所有工作事項",
     "edit": "編輯工作事項",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "此工作事項已封存。請還原後再進行變更。",
     "updated_time_ago": "更新於 {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "技術說明",
+        "placeholder": "新增技術細節、架構、API"
+      },
+      "agent_instructions": {
+        "label": "Agent 指令",
+        "placeholder": "Agent 處理此工作項目時必須遵守的規則"
+      }
+    },
+    "time_log": {
+      "start": "開始計時",
+      "resume": "繼續",
+      "pause": "暫停",
+      "stop": "停止",
+      "log_time": "記錄時間",
+      "running": "計時中",
+      "paused": "已暫停",
+      "by_date": "依日期",
+      "by_member": "依成員",
+      "all_entries": "所有紀錄",
+      "empty": "尚未記錄時間。",
+      "delete_entry": "刪除時間紀錄",
+      "delete_confirm": "確定要刪除此時間紀錄嗎？",
+      "no_note": "無備註",
+      "stop_title": "儲存計時工作階段",
+      "active_timers": "進行中的計時器",
+      "discard": "捨棄計時器",
+      "discard_confirm": "本次計時的時間將不會儲存。",
+      "tracked_by": "正在計時：{names}",
+      "switch_title": "另一個計時器正在執行",
+      "switch_message": "{workItem} 的計時器仍在執行；請先停止它，再開始為此工作項目計時。",
+      "switch_confirm": "停止並開始",
+      "session_duration": "本次時長",
+      "note": "備註（選填）",
+      "note_placeholder": "描述您完成的工作",
+      "manual_title": "手動記錄時間",
+      "hours": "小時",
+      "minutes": "分鐘",
+      "action_error": "無法更新時間追蹤，請再試一次。",
+      "load_error": "無法載入時間紀錄。"
+    },
+    "estimate_rollup_hint": "由子工作項目加總",
+    "estimate_and_spend": "估算與支出",
+    "spend": "支出",
     "description_load_failed": "無法載入描述。",
     "assignee_count": "{count, plural, one {# 位指派對象} other {# 位指派對象}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {# 張反對票} other {# 張反對票}}",
       "no_upvotes": "尚無贊成票",
       "no_downvotes": "尚無反對票"
-    }
+    },
+    "spend_auto": "依已記錄時間計算：{amount}",
+    "spend_uncovered": "未計入：{hours} 小時的已記錄時間沒有此貨幣的時薪"
   },
   "sub_work_item": {
     "update": {

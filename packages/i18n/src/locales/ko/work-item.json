@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "이 작업 항목을 열었습니다",
+      "timer_started": "타이머를 시작했습니다",
+      "timer_resumed": "타이머를 다시 시작했습니다",
+      "timer_paused": "타이머를 일시 중지했습니다",
+      "timer_cancelled": "타이머를 취소했습니다",
+      "subscribed": "이 작업 항목을 구독했습니다",
+      "unsubscribed": "이 작업 항목 구독을 해지했습니다",
+      "subscriber_added": "{name}님을 구독자로 추가했습니다",
+      "subscriber_removed": "{name}님을 구독자에서 제거했습니다",
+      "reaction_added": "{value} 반응을 추가했습니다",
+      "reaction_removed": "{value} 반응을 제거했습니다",
+      "vote_added": "이 작업 항목에 투표했습니다",
+      "vote_removed": "투표를 취소했습니다",
+      "comment_edited": "댓글을 수정했습니다",
+      "comment_deleted": "댓글을 삭제했습니다",
+      "draft_updated": "초안을 업데이트했습니다"
+    },
+    "history_change": {
+      "worklog_created": "{value}을(를) 기록했습니다",
+      "worklog_updated": "기록 시간을 {old}에서 {new}(으)로 변경했습니다",
+      "worklog_deleted": "{value} 시간 기록을 삭제했습니다",
+      "worklog_description": "시간 기록 메모를 업데이트했습니다",
+      "estimate_value_set": "{name} 추정치를 {value}(으)로 설정했습니다",
+      "estimate_value_removed": "{name} 추정치를 제거했습니다({value})",
+      "spend_set": "{name} 사용량을 {value}(으)로 설정했습니다",
+      "spend_removed": "{name} 사용량을 제거했습니다({value})",
+      "technical_notes": "기술 노트를 업데이트했습니다",
+      "agent_instructions": "에이전트 지침을 업데이트했습니다"
+    },
     "label": "{count, plural, one {작업 항목} other {작업 항목}}",
     "all": "모든 작업 항목",
     "edit": "작업 항목 편집",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "이 작업 항목은 보관되었습니다. 변경하려면 복원하세요.",
     "updated_time_ago": "{time} 업데이트됨",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "기술 노트",
+        "placeholder": "기술 세부 정보, 아키텍처, API를 추가하세요"
+      },
+      "agent_instructions": {
+        "label": "에이전트 지침",
+        "placeholder": "이 작업 항목에서 에이전트가 따라야 할 규칙"
+      }
+    },
+    "time_log": {
+      "start": "타이머 시작",
+      "resume": "계속",
+      "pause": "일시 중지",
+      "stop": "중지",
+      "log_time": "시간 기록",
+      "running": "실행 중",
+      "paused": "일시 중지됨",
+      "by_date": "날짜별",
+      "by_member": "멤버별",
+      "all_entries": "모든 기록",
+      "empty": "아직 기록된 시간이 없습니다.",
+      "delete_entry": "시간 기록 삭제",
+      "delete_confirm": "이 시간 기록을 삭제하시겠습니까?",
+      "no_note": "메모 없음",
+      "stop_title": "타이머 세션 저장",
+      "active_timers": "활성 타이머",
+      "discard": "타이머 삭제",
+      "discard_confirm": "이 세션의 시간은 저장되지 않습니다.",
+      "tracked_by": "시간 측정 중: {names}",
+      "switch_title": "다른 타이머가 실행 중입니다",
+      "switch_message": "{workItem}의 타이머가 아직 실행 중입니다. 이 작업 항목의 시간을 측정하려면 타이머를 중지하세요.",
+      "switch_confirm": "중지하고 시작",
+      "session_duration": "세션 시간",
+      "note": "메모(선택 사항)",
+      "note_placeholder": "수행한 작업을 설명하세요",
+      "manual_title": "시간 직접 기록",
+      "hours": "시간",
+      "minutes": "분",
+      "action_error": "시간 추적을 업데이트할 수 없습니다. 다시 시도해 주세요.",
+      "load_error": "시간 기록을 불러올 수 없습니다."
+    },
+    "estimate_rollup_hint": "하위 작업 항목의 합계",
+    "estimate_and_spend": "추정 및 지출",
+    "spend": "지출",
     "description_load_failed": "설명을 불러올 수 없습니다.",
     "assignee_count": "{count, plural, one {담당자 #명} other {담당자 #명}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {비추천 #개} other {비추천 #개}}",
       "no_upvotes": "아직 추천이 없습니다",
       "no_downvotes": "아직 비추천이 없습니다"
-    }
+    },
+    "spend_auto": "기록된 시간으로 계산됨: {amount}",
+    "spend_uncovered": "미포함: 이 통화의 시간당 단가가 없는 기록 시간 {hours}시간"
   },
   "sub_work_item": {
     "update": {

@@ -67,7 +67,25 @@
         },
         "leave_input_label": "Saisissez le nom de cet espace de travail pour continuer.",
         "description": "Gérez l’accès à cet espace de travail.",
-        "leave_title": "Quitter l’espace de travail ?"
+        "leave_title": "Quitter l’espace de travail ?",
+        "hourly_rate": {
+          "title": "Taux horaire",
+          "set": "Définir le taux",
+          "not_set": "Non défini",
+          "modal_title": "Taux horaire de {name}",
+          "modal_description": "Le temps saisi est valorisé au taux en vigueur le jour de la saisie.",
+          "amount": "Montant par heure",
+          "currency": "Devise",
+          "effective_from": "Applicable à partir du",
+          "save": "Enregistrer le taux",
+          "history": "Historique des taux",
+          "empty": "Aucun taux n’a été défini.",
+          "current": "Actuel",
+          "remove": "Supprimer le taux",
+          "clear_all": "Effacer tous les taux",
+          "confirm_clear": "Confirmer l’effacement de tous les taux",
+          "error": "Le taux n’a pas pu être enregistré."
+        }
       },
       "billing_and_plans": {
         "heading": "Facturation & Plans",

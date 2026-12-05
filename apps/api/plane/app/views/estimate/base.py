@@ -23,6 +23,8 @@ from plane.app.serializers import (
     EstimateReadSerializer,
 )
 from plane.utils.cache import invalidate_cache
+from plane.utils.estimate_types import validate_estimate_type, validate_time_unit
+from plane.utils.project_estimates import check_can_activate, estimate_added, remove_estimate
 from plane.bgtasks.issue_activities_task import issue_activity
 
 
@@ -66,18 +68,24 @@ class BulkEstimatePointEndpoint(BaseViewSet):
         estimate_name = estimate.get("name", generate_random_name())
         estimate_type = estimate.get("type", "categories")
         last_used = estimate.get("last_used", False)
+        currency = validate_estimate_type(estimate_type, estimate.get("currency"), project_id)
+        time_unit = validate_time_unit(estimate_type, estimate.get("time_unit"))
+        if last_used:
+            check_can_activate(project_id, estimate_type)
+        # validated before anything is written, so a bad request leaves no half made estimate behind
+        points_serializer = EstimatePointSerializer(data=request.data.get("estimate_points", []), many=True)
+        if not points_serializer.is_valid():
+            return Response(points_serializer.errors, status=status.HTTP_400_BAD_REQUEST)
         estimate = Estimate.objects.create(
             name=estimate_name,
             project_id=project_id,
             last_used=last_used,
             type=estimate_type,
+            currency=currency,
+            time_unit=time_unit,
         )
 
         estimate_points = request.data.get("estimate_points", [])
-
-        serializer = EstimatePointSerializer(data=request.data.get("estimate_points"), many=True)
-        if not serializer.is_valid():
-            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
         estimate_points = EstimatePoint.objects.bulk_create(
             [
@@ -96,6 +104,9 @@ class BulkEstimatePointEndpoint(BaseViewSet):
             batch_size=10,
             ignore_conflicts=True,
         )
+
+        if last_used:
+            estimate_added(estimate)
 
         serializer = EstimateReadSerializer(estimate)
         return Response(serializer.data, status=status.HTTP_200_OK)
@@ -116,8 +127,16 @@ class BulkEstimatePointEndpoint(BaseViewSet):
         estimate = Estimate.objects.get(pk=estimate_id, workspace__slug=slug, project_id=project_id)
 
         if request.data.get("estimate"):
-            estimate.name = request.data.get("estimate").get("name", estimate.name)
-            estimate.type = request.data.get("estimate").get("type", estimate.type)
+            changes = request.data.get("estimate")
+            estimate_type = changes.get("type", estimate.type)
+            currency = changes.get("currency", estimate.currency)
+            if (estimate_type, currency) != (estimate.type, estimate.currency):
+                estimate.currency = validate_estimate_type(estimate_type, currency, project_id)
+            estimate.time_unit = validate_time_unit(estimate_type, changes.get("time_unit", estimate.time_unit))
+            if estimate.last_used and estimate_type != estimate.type:
+                check_can_activate(project_id, estimate_type, exclude_id=estimate.pk)
+            estimate.name = changes.get("name", estimate.name)
+            estimate.type = estimate_type
             estimate.save()
 
         estimate_points_data = request.data.get("estimate_points", [])
@@ -146,7 +165,7 @@ class BulkEstimatePointEndpoint(BaseViewSet):
     @invalidate_cache(path="/api/workspaces/:slug/estimates/", url_params=True, user=False)
     def destroy(self, request, slug, project_id, estimate_id):
         estimate = Estimate.objects.get(pk=estimate_id, workspace__slug=slug, project_id=project_id)
-        estimate.delete()
+        remove_estimate(estimate)
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

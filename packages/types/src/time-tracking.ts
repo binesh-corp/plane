@@ -87,6 +87,25 @@ export type TIssueWorklogsResponse = {
   intervals: TIssueWorklogItem[];
 };
 
+/** A timer running right now, of any member, on a work item the user can see. */
+export type TRunningTimer = {
+  issue_id: string;
+  project_id: string;
+  user_id: string;
+  user_name: string;
+  elapsed_seconds: number;
+};
+
+/** The running timer that has to be stopped before another one can start. */
+export type TTimerConflict = {
+  workspace_slug: string;
+  project_id: string;
+  issue_id: string;
+  issue_identifier: string;
+  issue_name: string;
+  elapsed_seconds: number;
+};
+
 export type TActiveTimer = {
   id: string;
   issue_id: string;

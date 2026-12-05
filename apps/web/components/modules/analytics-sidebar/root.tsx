@@ -143,14 +143,22 @@ export const ModuleAnalyticsSidebar = observer(function ModuleAnalyticsSidebar(p
   const { allowPermissions } = useUserPermissions();
   const { data: userProfile } = useUserProfile();
 
-  const { getModuleById, updateModuleDetails, createModuleLink, updateModuleLink, deleteModuleLink } = useModule();
+  const {
+    getModuleById,
+    getModuleWithProgress,
+    updateModuleDetails,
+    createModuleLink,
+    updateModuleLink,
+    deleteModuleLink,
+  } = useModule();
   const { areEstimateEnabledByProjectId, currentActiveEstimateId, estimateById } = useProjectEstimates();
 
   // derived values
   const moduleDetails = getModuleById(moduleId);
+  const progress = getModuleWithProgress(moduleId);
   const areEstimateEnabled = projectId && areEstimateEnabledByProjectId(projectId.toString());
   const estimateType = areEstimateEnabled && currentActiveEstimateId && estimateById(currentActiveEstimateId);
-  const isEstimatePointValid = estimateType && estimateType?.type == EEstimateSystem.POINTS ? true : false;
+  const isEstimatePointValid = !!estimateType && estimateType.type == EEstimateSystem.POINTS;
 
   const { reset, control } = useForm({
     defaultValues,
@@ -236,15 +244,14 @@ export const ModuleAnalyticsSidebar = observer(function ModuleAnalyticsSidebar(p
 
   const moduleStatus = MODULE_STATUS.find((status) => status.value === moduleDetails.status);
 
+  const numbers = progress ?? moduleDetails;
   const issueCount =
-    moduleDetails.total_issues === 0
-      ? "0 work items"
-      : `${moduleDetails.completed_issues}/${moduleDetails.total_issues}`;
+    numbers.total_issues === 0 ? "0 work items" : `${numbers.completed_issues}/${numbers.total_issues}`;
 
   const issueEstimatePointCount =
-    moduleDetails.total_estimate_points === 0
+    numbers.total_estimate_points === 0
       ? "0 work items"
-      : `${moduleDetails.completed_estimate_points}/${moduleDetails.total_estimate_points}`;
+      : `${numbers.completed_estimate_points}/${numbers.total_estimate_points}`;
 
   const isEditingAllowed = allowPermissions(
     [EUserPermissions.ADMIN, EUserPermissions.MEMBER],

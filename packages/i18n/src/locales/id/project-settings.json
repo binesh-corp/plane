@@ -76,7 +76,9 @@
         "choose_estimate_system": "Pilih sistem perkiraan",
         "enter_estimate_point": "Masukkan perkiraan",
         "step": "Langkah {step} dari {total}",
-        "label": "Buat perkiraan"
+        "label": "Buat perkiraan",
+        "currency": "Mata uang",
+        "time_unit": "Satuan waktu"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "Kategori",
-          "t_shirt_sizes": "Ukuran Baju",
+          "t_shirt_sizes": "Ukuran",
           "easy_to_hard": "Mudah ke sulit",
           "custom": "Kustom"
         },
         "time": {
-          "label": "Waktu",
-          "hours": "Jam"
+          "label": "Waktu"
+        },
+        "cost": {
+          "label": "Biaya",
+          "basic": "Dasar"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Alihkan sistem estimasi",
       "current": "Sistem estimasi saat ini",
-      "select": "Pilih sistem estimasi"
+      "select": "Pilih sistem estimasi",
+      "currencies": {
+        "IRR": "Juta Rial",
+        "USD": "Dolar AS",
+        "EUR": "Euro",
+        "CNY": "Yuan",
+        "RUB": "Rubel",
+        "AED": "Dirham"
+      },
+      "time_units": {
+        "hour": "Jam",
+        "day": "Hari",
+        "week": "Minggu",
+        "month": "Bulan"
+      }
     },
     "automations": {
       "label": "Otomatisasi",
@@ -341,7 +360,19 @@
         "short_title": "Modul",
         "description": "Atur pekerjaan menjadi sub-proyek dengan pemimpin dan penerima tugas khusus.",
         "toggle_title": "Aktifkan modul",
-        "toggle_description": "Anggota proyek akan dapat membuat dan mengedit modul."
+        "toggle_description": "Anggota proyek akan dapat membuat dan mengedit modul.",
+        "hierarchy": {
+          "title": "Tingkat hierarki",
+          "description": "Pilih tingkat yang digunakan proyek ini. Item kerja dapat ditautkan ke tingkat mana pun yang aktif.",
+          "work_item": "Item kerja",
+          "sub_work_item": "Sub-item kerja",
+          "last_level": "Setidaknya satu tingkat harus tetap aktif.",
+          "not_in_plan": "Hierarki modul tidak termasuk dalam paket ruang kerja Anda.",
+          "disable_title": "Nonaktifkan {level}?",
+          "disable_body": "{modules, plural, one {# modul} other {# modul}} pada tingkat ini akan disembunyikan. {children, plural, one {# modul turunan} other {# modul turunan}} dan {items, plural, one {# item kerja} other {# item kerja}} tetap tertaut. Tidak ada yang dihapus; mengaktifkan kembali tingkat ini memulihkan semuanya.",
+          "disable_confirm": "Nonaktifkan",
+          "update_failed": "Tingkat tidak dapat diperbarui."
+        }
       },
       "views": {
         "title": "Tampilan",

@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "この作業項目を開きました",
+      "timer_started": "タイマーを開始しました",
+      "timer_resumed": "タイマーを再開しました",
+      "timer_paused": "タイマーを一時停止しました",
+      "timer_cancelled": "タイマーをキャンセルしました",
+      "subscribed": "この作業項目の購読を開始しました",
+      "unsubscribed": "この作業項目の購読を解除しました",
+      "subscriber_added": "{name}を購読者に追加しました",
+      "subscriber_removed": "{name}を購読者から削除しました",
+      "reaction_added": "リアクション{value}を追加しました",
+      "reaction_removed": "リアクション{value}を削除しました",
+      "vote_added": "この作業項目に投票しました",
+      "vote_removed": "投票を取り消しました",
+      "comment_edited": "コメントを編集しました",
+      "comment_deleted": "コメントを削除しました",
+      "draft_updated": "下書きを更新しました"
+    },
+    "history_change": {
+      "worklog_created": "{value}を記録しました",
+      "worklog_updated": "記録時間を{old}から{new}に変更しました",
+      "worklog_deleted": "{value}の時間記録を削除しました",
+      "worklog_description": "時間記録のメモを更新しました",
+      "estimate_value_set": "{name}の見積もりを{value}に設定しました",
+      "estimate_value_removed": "{name}の見積もりを削除しました（{value}）",
+      "spend_set": "{name}の消費量を{value}に設定しました",
+      "spend_removed": "{name}の消費量を削除しました（{value}）",
+      "technical_notes": "技術メモを更新しました",
+      "agent_instructions": "エージェントへの指示を更新しました"
+    },
     "label": "{count, plural, one {作業項目} other {作業項目}}",
     "all": "すべての作業項目",
     "edit": "作業項目を編集",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "この作業項目はアーカイブされています。変更するには復元してください。",
     "updated_time_ago": "{time}に更新",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "技術メモ",
+        "placeholder": "技術的な詳細、アーキテクチャ、APIを追加"
+      },
+      "agent_instructions": {
+        "label": "エージェントへの指示",
+        "placeholder": "この作業項目でエージェントが守るべきルール"
+      }
+    },
+    "time_log": {
+      "start": "タイマーを開始",
+      "resume": "再開",
+      "pause": "一時停止",
+      "stop": "停止",
+      "log_time": "時間を記録",
+      "running": "計測中",
+      "paused": "一時停止中",
+      "by_date": "日付別",
+      "by_member": "メンバー別",
+      "all_entries": "すべての記録",
+      "empty": "まだ時間が記録されていません。",
+      "delete_entry": "時間の記録を削除",
+      "delete_confirm": "この時間の記録を削除してもよろしいですか？",
+      "no_note": "メモなし",
+      "stop_title": "タイマーのセッションを保存",
+      "active_timers": "アクティブなタイマー",
+      "discard": "タイマーを破棄",
+      "discard_confirm": "このセッションの時間は保存されません。",
+      "tracked_by": "時間を計測中: {names}",
+      "switch_title": "別のタイマーが実行中です",
+      "switch_message": "{workItem} のタイマーが実行中です。この作業項目の計測を開始するには停止してください。",
+      "switch_confirm": "停止して開始",
+      "session_duration": "セッションの時間",
+      "note": "メモ（任意）",
+      "note_placeholder": "行った作業を入力してください",
+      "manual_title": "時間を手動で記録",
+      "hours": "時間",
+      "minutes": "分",
+      "action_error": "時間管理を更新できませんでした。もう一度お試しください。",
+      "load_error": "時間の記録を読み込めませんでした。"
+    },
+    "estimate_rollup_hint": "サブ作業項目の合計",
+    "estimate_and_spend": "見積もりと実績",
+    "spend": "実績",
     "description_load_failed": "説明を読み込めませんでした。",
     "assignee_count": "{count, plural, one {担当者 #人} other {担当者 #人}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {反対票 #件} other {反対票 #件}}",
       "no_upvotes": "まだ賛成票はありません",
       "no_downvotes": "まだ反対票はありません"
-    }
+    },
+    "spend_auto": "記録時間から算出：{amount}",
+    "spend_uncovered": "未算入：この通貨の時間単価がない記録時間 {hours} 時間"
   },
   "sub_work_item": {
     "update": {

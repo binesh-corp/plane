@@ -522,6 +522,7 @@ export const IssueProperties = observer(function IssueProperties(props: IIssuePr
         value={issue.estimate_point ?? undefined}
         onChange={handleEstimate}
         projectId={issue.project_id ?? undefined}
+        subWorkItemCount={issue.sub_issues_count}
         disabled={isReadOnly}
         variant="pill-md"
         {...extra}

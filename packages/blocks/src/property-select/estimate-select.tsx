@@ -5,6 +5,7 @@
  */
 
 import { useMemo } from "react";
+import type { ComponentType } from "react";
 // plane imports
 import { EstimateOutline } from "@makeplane/propel/icons";
 import type { TPaginatedResponse } from "@plane/types";
@@ -43,6 +44,10 @@ export type EstimateSelectProps = {
   tooltip?: SelectTooltip;
   /** Tab order of the trigger, for forms that sequence focus explicitly (e.g. the work item create modal). */
   tabIndex?: number;
+  /** Icon of the trigger and the options. Defaults to the estimate triangle. */
+  icon?: ComponentType<{ className?: string }>;
+  /** Shows the icon beside the trigger's value; turn off where space is tight. Defaults to `true`. */
+  showTriggerIcon?: boolean;
 };
 
 /**
@@ -66,6 +71,8 @@ export function EstimateSelect(props: EstimateSelectProps) {
     clearLabel,
     tooltip,
     tabIndex,
+    icon: OptionIcon = EstimateOutline,
+    showTriggerIcon = true,
   } = props;
   // derived values
 
@@ -88,14 +95,14 @@ export function EstimateSelect(props: EstimateSelectProps) {
       headerItems={clearable ? [clearOption] : undefined}
       getOptionValue={(estimate) => estimate.id}
       getOptionLabel={(estimate) => estimate.displayValue}
-      getOptionIcon={() => <EstimateOutline className="size-4 shrink-0 text-primary" />}
+      getOptionIcon={() => <OptionIcon className="size-4 shrink-0 text-primary" />}
     >
       <Select.Trigger<EstimateOption>
         disabled={disabled}
         variant={variant}
         tabIndex={tabIndex}
         className={className}
-        prependIcon={<EstimateOutline />}
+        prependIcon={showTriggerIcon ? <OptionIcon /> : undefined}
         label={(estimates) => estimates[0]?.displayValue ?? placeholder}
         tooltip={tooltip}
       >

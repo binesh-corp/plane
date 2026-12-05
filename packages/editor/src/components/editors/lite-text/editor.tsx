@@ -8,12 +8,12 @@ import { forwardRef, useMemo } from "react";
 // components
 import { EditorWrapper } from "@/components/editors/editor-wrapper";
 // extensions
-import { EnterKeyExtension } from "@/extensions";
+import { EnterKeyExtension, ReferenceSuggestionsExtension } from "@/extensions";
 // types
 import type { EditorRefApi, ILiteTextEditorProps } from "@/types";
 
 function LiteTextEditor(props: ILiteTextEditorProps) {
-  const { onEnterKeyPress, disabledExtensions, extensions: externalExtensions = [] } = props;
+  const { onEnterKeyPress, disabledExtensions, extensions: externalExtensions = [], referenceHandler } = props;
 
   const extensions = useMemo(() => {
     const resolvedExtensions = [...externalExtensions];
@@ -22,8 +22,12 @@ function LiteTextEditor(props: ILiteTextEditorProps) {
       resolvedExtensions.push(EnterKeyExtension(onEnterKeyPress));
     }
 
+    if (referenceHandler) {
+      resolvedExtensions.push(ReferenceSuggestionsExtension(referenceHandler));
+    }
+
     return resolvedExtensions;
-  }, [externalExtensions, disabledExtensions, onEnterKeyPress]);
+  }, [externalExtensions, disabledExtensions, onEnterKeyPress, referenceHandler]);
 
   return <EditorWrapper {...props} extensions={extensions} />;
 }

@@ -42,4 +42,5 @@ class IssueStateIntakeSerializer(BaseSerializer):
 
     class Meta:
         model = Issue
-        fields = "__all__"
+        # Internal work item sections never leave through public boards
+        exclude = ["technical_notes_html", "agent_instructions_html"]

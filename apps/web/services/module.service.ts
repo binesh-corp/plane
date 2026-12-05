@@ -6,7 +6,15 @@
 
 // types
 import { API_BASE_URL } from "@plane/constants";
-import type { IModule, ILinkDetails, ModuleLink, TIssuesResponse } from "@plane/types";
+import type {
+  IModule,
+  ILinkDetails,
+  ModuleLink,
+  TIssuesResponse,
+  TModuleLevelSummary,
+  TModuleRollup,
+  TEffectiveModules,
+} from "@plane/types";
 // services
 import { APIService } from "@/services/api.service";
 
@@ -31,6 +39,14 @@ export class ModuleService extends APIService {
       });
   }
 
+  async getLevelSummary(workspaceSlug: string, projectId: string): Promise<TModuleLevelSummary> {
+    return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/modules/level-summary/`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
   async createModule(workspaceSlug: string, projectId: string, data: any): Promise<IModule> {
     return this.post(`/api/workspaces/${workspaceSlug}/projects/${projectId}/modules/`, data)
       .then((response) => response?.data)
@@ -47,8 +63,31 @@ export class ModuleService extends APIService {
       });
   }
 
-  async getModuleDetails(workspaceSlug: string, projectId: string, moduleId: string): Promise<IModule> {
-    return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/modules/${moduleId}/`)
+  async getHierarchyProgress(workspaceSlug: string, projectId: string): Promise<Record<string, TModuleRollup>> {
+    return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/modules/hierarchy-progress/`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async getEffectiveModules(workspaceSlug: string, projectId: string, issueId: string): Promise<TEffectiveModules> {
+    return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/issues/${issueId}/effective-modules/`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async getModuleDetails(
+    workspaceSlug: string,
+    projectId: string,
+    moduleId: string,
+    includeDescendants: boolean = false
+  ): Promise<IModule & { rollup?: TModuleRollup }> {
+    return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/modules/${moduleId}/`, {
+      params: includeDescendants ? { include_descendants: true } : undefined,
+    })
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;

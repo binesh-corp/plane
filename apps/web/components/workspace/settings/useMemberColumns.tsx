@@ -12,6 +12,8 @@ import { renderFormattedDate } from "@plane/utils";
 import { MemberHeaderColumn } from "@/components/project/member-header-column";
 import type { RowData } from "@/components/workspace/settings/member-columns";
 import { AccountTypeColumn, NameColumn } from "@/components/workspace/settings/member-columns";
+import { MemberRateCell } from "@/components/workspace/settings/member-rate/cell";
+import { useMemberHourlyRates } from "@/components/workspace/settings/member-rate/helper";
 import { useMember } from "@/hooks/store/use-member";
 import { useUser, useUserPermissions, useUserProfile } from "@/hooks/store/user";
 import type { IMemberFilters } from "@/store/member/utils";
@@ -19,6 +21,7 @@ import type { IMemberFilters } from "@/store/member/utils";
 export const useMemberColumns = () => {
   // states
   const [removeMemberModal, setRemoveMemberModal] = useState<RowData | null>(null);
+  const [rateModalMember, setRateModalMember] = useState<RowData | null>(null);
 
   const { workspaceSlug } = useParams();
 
@@ -33,6 +36,7 @@ export const useMemberColumns = () => {
     },
   } = useMember();
   const { t } = useTranslation();
+  const { data: hourlyRates, mutate: mutateHourlyRates } = useMemberHourlyRates(workspaceSlug?.toString());
 
   // derived values
   const isAdmin = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.WORKSPACE);
@@ -134,5 +138,29 @@ export const useMemberColumns = () => {
       ),
     },
   ];
-  return { columns, workspaceSlug, removeMemberModal, setRemoveMemberModal };
+
+  if (hourlyRates)
+    columns.splice(4, 0, {
+      key: "Hourly rate",
+      content: t("workspace_settings.settings.members.hourly_rate.title"),
+      tdRender: (rowData: RowData) => (
+        <MemberRateCell
+          data={hourlyRates}
+          memberId={rowData.member.id}
+          isSuspended={isSuspended(rowData)}
+          onOpen={() => setRateModalMember(rowData)}
+        />
+      ),
+    });
+
+  return {
+    columns,
+    workspaceSlug,
+    removeMemberModal,
+    setRemoveMemberModal,
+    hourlyRates,
+    mutateHourlyRates,
+    rateModalMember,
+    setRateModalMember,
+  };
 };

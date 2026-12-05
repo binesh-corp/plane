@@ -67,7 +67,25 @@
         },
         "leave_input_label": "Devam etmek için bu çalışma alanının adını yazın.",
         "description": "Bu çalışma alanına erişimi yönetin.",
-        "leave_title": "Çalışma alanından ayrılmak istiyor musunuz?"
+        "leave_title": "Çalışma alanından ayrılmak istiyor musunuz?",
+        "hourly_rate": {
+          "title": "Saatlik ücret",
+          "set": "Ücret belirle",
+          "not_set": "Belirlenmedi",
+          "modal_title": "{name} için saatlik ücret",
+          "modal_description": "Kaydedilen süre, kaydedildiği günde geçerli olan ücretle hesaplanır.",
+          "amount": "Saat başına tutar",
+          "currency": "Para birimi",
+          "effective_from": "Geçerlilik başlangıcı",
+          "save": "Ücreti kaydet",
+          "history": "Ücret geçmişi",
+          "empty": "Henüz bir ücret belirlenmedi.",
+          "current": "Güncel",
+          "remove": "Ücreti kaldır",
+          "clear_all": "Tüm ücretleri temizle",
+          "confirm_clear": "Tümünü temizlemeyi onayla",
+          "error": "Ücret kaydedilemedi."
+        }
       },
       "billing_and_plans": {
         "heading": "Faturalandırma ve Planlar",

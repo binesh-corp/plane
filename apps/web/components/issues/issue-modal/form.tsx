@@ -159,7 +159,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
   // renaming an existing work item is restricted to project admins, while
   // creating a new work item keeps the title editable for members
   const { allowPermissions } = useUserPermissions();
-  const isTitleEditable =
+  const _isTitleEditable =
     !data?.id ||
     allowPermissions(
       [EUserPermissions.ADMIN],
@@ -407,6 +407,7 @@ export const IssueFormRoot = observer(function IssueFormRoot(props: IssueFormPro
             />
             {/* `-mr-1.5` lets the body reach the title's end edge: the scrollport's x-clip otherwise leaves it a few px short. */}
             <DialogBody tabIndex={0} render={<div className="vertical-scrollbar -mr-1.5 scrollbar-sm" />}>
+              <h3 className="mb-1 text-body-xs-medium text-secondary">{t("description")}</h3>
               <IssueDescriptionEditor
                 control={control}
                 isDraft={isDraft}

@@ -19,6 +19,8 @@ import { EstimatePointCreate } from "./create";
 import { EstimatePointItemPreview } from "./preview";
 
 type TEstimatePointCreateRoot = {
+  currency?: string;
+  timeUnit?: string;
   workspaceSlug: string;
   projectId: string;
   estimateId: string | undefined;
@@ -42,6 +44,8 @@ export const EstimatePointCreateRoot = observer(function EstimatePointCreateRoot
     projectId,
     estimateId,
     estimateType,
+    currency,
+    timeUnit,
     estimatePoints,
     setEstimatePoints,
     estimatePointError,
@@ -122,6 +126,8 @@ export const EstimatePointCreateRoot = observer(function EstimatePointCreateRoot
               projectId={projectId}
               estimateId={estimateId}
               estimateType={estimateType}
+              currency={currency}
+              timeUnit={timeUnit}
               estimatePointId={value?.id}
               estimatePoints={estimatePoints}
               estimatePoint={value}

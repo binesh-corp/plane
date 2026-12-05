@@ -76,7 +76,9 @@
         "choose_estimate_system": "选择估算系统",
         "enter_estimate_point": "输入估算点数",
         "step": "步骤 {step} 共 {total}",
-        "label": "创建估算"
+        "label": "创建估算",
+        "currency": "货币",
+        "time_unit": "时间单位"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "类别",
-          "t_shirt_sizes": "T恤尺码",
+          "t_shirt_sizes": "尺码",
           "easy_to_hard": "简单到困难",
           "custom": "自定义"
         },
         "time": {
-          "label": "时间",
-          "hours": "小时"
+          "label": "时间"
+        },
+        "cost": {
+          "label": "成本",
+          "basic": "基础"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "切换估算系统",
       "current": "当前估算系统",
-      "select": "选择估算系统"
+      "select": "选择估算系统",
+      "currencies": {
+        "IRR": "百万里亚尔",
+        "USD": "美元",
+        "EUR": "欧元",
+        "CNY": "人民币",
+        "RUB": "卢布",
+        "AED": "迪拉姆"
+      },
+      "time_units": {
+        "hour": "小时",
+        "day": "天",
+        "week": "周",
+        "month": "月"
+      }
     },
     "automations": {
       "label": "自动化",
@@ -341,7 +360,19 @@
         "short_title": "模块",
         "description": "将工作组织成具有专门负责人和受让人的子项目。",
         "toggle_title": "启用模块",
-        "toggle_description": "项目成员将能够创建和编辑模块。"
+        "toggle_description": "项目成员将能够创建和编辑模块。",
+        "hierarchy": {
+          "title": "层级结构",
+          "description": "选择此项目使用的层级。工作项可以关联到任何已开启的层级。",
+          "work_item": "工作项",
+          "sub_work_item": "子工作项",
+          "last_level": "至少需要开启一个层级。",
+          "not_in_plan": "您的工作区套餐不包含模块层级结构。",
+          "disable_title": "关闭{level}？",
+          "disable_body": "此层级的{modules, plural, one {# 个模块} other {# 个模块}}将被隐藏。{children, plural, one {# 个子模块} other {# 个子模块}}和{items, plural, one {# 个工作项} other {# 个工作项}}仍保持关联。不会删除任何内容；重新开启即可全部恢复。",
+          "disable_confirm": "关闭",
+          "update_failed": "无法更新层级。"
+        }
       },
       "views": {
         "title": "视图",

@@ -67,7 +67,25 @@
         },
         "leave_input_label": "Introdu numele acestui spațiu de lucru pentru a continua.",
         "description": "Gestionează accesul la acest spațiu de lucru.",
-        "leave_title": "Părăsești spațiul de lucru?"
+        "leave_title": "Părăsești spațiul de lucru?",
+        "hourly_rate": {
+          "title": "Tarif orar",
+          "set": "Setați tariful",
+          "not_set": "Nesetat",
+          "modal_title": "Tariful orar pentru {name}",
+          "modal_description": "Timpul înregistrat este evaluat cu tariful în vigoare în ziua înregistrării.",
+          "amount": "Sumă pe oră",
+          "currency": "Monedă",
+          "effective_from": "Valabil din",
+          "save": "Salvați tariful",
+          "history": "Istoricul tarifelor",
+          "empty": "Nu a fost setat niciun tarif.",
+          "current": "Actual",
+          "remove": "Eliminați tariful",
+          "clear_all": "Ștergeți toate tarifele",
+          "confirm_clear": "Confirmați ștergerea tuturor",
+          "error": "Tariful nu a putut fi salvat."
+        }
       },
       "billing_and_plans": {
         "heading": "Facturare și abonamente",

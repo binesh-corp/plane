@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "opened this work item",
+      "timer_started": "started a timer",
+      "timer_resumed": "resumed a timer",
+      "timer_paused": "paused a timer",
+      "timer_cancelled": "cancelled a timer",
+      "subscribed": "subscribed to this work item",
+      "unsubscribed": "unsubscribed from this work item",
+      "subscriber_added": "added {name} as a subscriber",
+      "subscriber_removed": "removed {name} from the subscribers",
+      "reaction_added": "added the reaction {value}",
+      "reaction_removed": "removed the reaction {value}",
+      "vote_added": "voted on this work item",
+      "vote_removed": "removed a vote",
+      "comment_edited": "edited a comment",
+      "comment_deleted": "deleted a comment",
+      "draft_updated": "updated the draft"
+    },
+    "history_change": {
+      "worklog_created": "logged {value}",
+      "worklog_updated": "changed logged time from {old} to {new}",
+      "worklog_deleted": "deleted a time log of {value}",
+      "worklog_description": "updated a time log note",
+      "estimate_value_set": "set the {name} estimate to {value}",
+      "estimate_value_removed": "removed the {name} estimate ({value})",
+      "spend_set": "set the {name} spend to {value}",
+      "spend_removed": "removed the {name} spend ({value})",
+      "technical_notes": "updated the technical notes",
+      "agent_instructions": "updated the agent instructions"
+    },
     "label": "{count, plural, one {Work item} other {Work items}}",
     "all": "All Work items",
     "edit": "Edit work item",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "This work item is archived. Restore it to make changes.",
     "updated_time_ago": "Updated {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Technical Notes",
+        "placeholder": "Add technical details, architecture, APIs"
+      },
+      "agent_instructions": {
+        "label": "Agent Instructions",
+        "placeholder": "Rules the agent must follow for this work item"
+      }
+    },
+    "time_log": {
+      "start": "Start timer",
+      "resume": "Resume",
+      "pause": "Pause",
+      "stop": "Stop",
+      "log_time": "Log time",
+      "running": "Running",
+      "paused": "Paused",
+      "by_date": "By date",
+      "by_member": "By member",
+      "all_entries": "All entries",
+      "empty": "No time logged yet.",
+      "delete_entry": "Delete time entry",
+      "delete_confirm": "Are you sure you want to delete this time entry?",
+      "no_note": "No note",
+      "stop_title": "Save timer session",
+      "active_timers": "Active timers",
+      "discard": "Discard timer",
+      "discard_confirm": "The time of this session will not be saved.",
+      "tracked_by": "Tracking time: {names}",
+      "switch_title": "Another timer is running",
+      "switch_message": "A timer is still running on {workItem}; stop it to start tracking this work item.",
+      "switch_confirm": "Stop and start",
+      "session_duration": "Session duration",
+      "note": "Note (optional)",
+      "note_placeholder": "Describe the work you did",
+      "manual_title": "Log time manually",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "action_error": "Couldn't update time tracking. Please try again.",
+      "load_error": "Couldn't load time entries."
+    },
+    "estimate_rollup_hint": "Summed from sub-work items",
+    "estimate_and_spend": "Estimate & Spend",
+    "spend": "Spend",
     "description_load_failed": "Couldn't load the description.",
     "assignee_count": "{count, plural, one {# assignee} other {# assignees}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {# downvote} other {# downvotes}}",
       "no_upvotes": "No upvotes yet",
       "no_downvotes": "No downvotes yet"
-    }
+    },
+    "spend_auto": "Calculated from logged time: {amount}",
+    "spend_uncovered": "Not included: {hours} h of logged time with no hourly rate in this currency"
   },
   "sub_work_item": {
     "update": {

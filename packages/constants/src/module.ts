@@ -5,7 +5,18 @@
  */
 
 // types
-import type { TModuleLayoutOptions, TModuleOrderByOptions, TModuleStatus } from "@plane/types";
+import type { TModuleLayoutOptions, TModuleLevel, TModuleOrderByOptions, TModuleStatus } from "@plane/types";
+
+/** Highest first; a parent must come earlier in this list than its child. */
+export const MODULE_LEVELS: {
+  value: TModuleLevel;
+  i18n_label: string;
+  projectProperty: "module_epic_enabled" | "module_story_enabled" | "module_feature_enabled";
+}[] = [
+  { value: "epic", i18n_label: "module.hierarchy.levels.epic", projectProperty: "module_epic_enabled" },
+  { value: "story", i18n_label: "module.hierarchy.levels.story", projectProperty: "module_story_enabled" },
+  { value: "feature", i18n_label: "module.hierarchy.levels.feature", projectProperty: "module_feature_enabled" },
+];
 
 export const MODULE_STATUS_COLORS: {
   [key in TModuleStatus]: string;
@@ -84,6 +95,10 @@ export const MODULE_VIEW_LAYOUTS: {
   {
     key: "gantt",
     i18n_title: "project_modules.layout.timeline",
+  },
+  {
+    key: "tree",
+    i18n_title: "module.hierarchy.tree.title",
   },
 ];
 

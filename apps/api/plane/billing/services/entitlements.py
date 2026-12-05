@@ -44,6 +44,26 @@ FEATURE_LIMIT_UNSET_CODE = "feature_limit_unset"
 PROJECT_LIMIT_FLAG_CODE = "projects"
 TASK_BLOCKING_FLAG_CODE = "task_blocking"
 PAGES_FLAG_CODE = "pages"
+ESTIMATE_TIME_FLAG_CODE = "estimate_time"
+ESTIMATE_COST_FLAG_CODE = "estimate_cost"
+MULTIPLE_ESTIMATES_FLAG_CODE = "multiple_estimates"
+ESTIMATE_SPEND_FLAG_CODE = "estimate_spend"
+MODULE_HIERARCHY_FLAG_CODE = "module_hierarchy"
+ESTIMATE_ROLLUP_FLAG_CODE = "estimate_rollup"
+RUNNING_TIMER_INDICATOR_FLAG_CODE = "running_timer_indicator"
+MEMBER_HOURLY_RATE_FLAG_CODE = "member_hourly_rate"
+WORK_ITEM_LOG_FLAG_CODE = "work_item_log"
+EDITOR_REFERENCES_FLAG_CODE = "editor_references"
+EDITOR_REFERENCES_NOT_IN_PLAN_MESSAGE = "ارجاع سریع در کامنت‌ها (! و #) در پلن این ورک‌اسپیس فعال نیست."
+WORK_ITEM_LOG_NOT_IN_PLAN_MESSAGE = "گزارش سوابق تسک (Log) در پلن این ورک‌اسپیس فعال نیست."
+MEMBER_HOURLY_RATE_NOT_IN_PLAN_MESSAGE = "تعیین نرخ ساعتی اعضا در پلن این ورک‌اسپیس فعال نیست."
+RUNNING_TIMER_INDICATOR_NOT_IN_PLAN_MESSAGE = "نمایش تایمرهای فعال روی تسک‌ها در پلن این ورک‌اسپیس فعال نیست."
+MODULE_HIERARCHY_NOT_IN_PLAN_MESSAGE = "ساختار درختی ماژول‌ها (اپیک/استوری/فیچر) در پلن این ورک‌اسپیس فعال نیست."
+ESTIMATE_SPEND_NOT_IN_PLAN_MESSAGE = "ثبت مقدار مصرف‌شده (Spend) در پلن این ورک‌اسپیس فعال نیست."
+MULTIPLE_ESTIMATES_NOT_IN_PLAN_MESSAGE = "داشتن چند سیستم تخمین در یک پروژه در پلن این ورک‌اسپیس فعال نیست."
+ESTIMATE_TYPE_NOT_IN_PLAN_MESSAGE = "این نوع تخمین در پلن این ورک‌اسپیس فعال نیست."
+WORK_ITEM_SECTIONS_FLAG_CODE = "work_item_extra_sections"
+WORK_ITEM_SECTIONS_NOT_IN_PLAN_MESSAGE = "بخش‌های توضیحات فنی و دستورالعمل Agent در پلن این ورک‌اسپیس فعال نیست."
 AI_FEATURES_FLAG_CODE = "ai_features"
 CYCLES_FLAG_CODE = "cycles"
 MODULES_FLAG_CODE = "modules"
@@ -443,6 +463,65 @@ def task_blocking_rejection(workspace) -> Optional[Dict[str, Any]]:
         workspace,
         TASK_BLOCKING_FLAG_CODE,
         message=TASK_BLOCKING_NOT_IN_PLAN_MESSAGE,
+    )
+
+
+def work_item_sections_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(
+        workspace,
+        WORK_ITEM_SECTIONS_FLAG_CODE,
+        message=WORK_ITEM_SECTIONS_NOT_IN_PLAN_MESSAGE,
+    )
+
+
+def estimate_type_rejection(workspace, estimate_type: str) -> Optional[Dict[str, Any]]:
+    code = {"time": ESTIMATE_TIME_FLAG_CODE, "cost": ESTIMATE_COST_FLAG_CODE}.get(estimate_type)
+    if code is None:
+        return None
+    return feature_gate_rejection(workspace, code, message=ESTIMATE_TYPE_NOT_IN_PLAN_MESSAGE)
+
+
+def multiple_estimates_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(
+        workspace,
+        MULTIPLE_ESTIMATES_FLAG_CODE,
+        message=MULTIPLE_ESTIMATES_NOT_IN_PLAN_MESSAGE,
+    )
+
+
+def estimate_spend_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(workspace, ESTIMATE_SPEND_FLAG_CODE, message=ESTIMATE_SPEND_NOT_IN_PLAN_MESSAGE)
+
+
+def module_hierarchy_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(workspace, MODULE_HIERARCHY_FLAG_CODE, message=MODULE_HIERARCHY_NOT_IN_PLAN_MESSAGE)
+
+
+def estimate_rollup_enabled(workspace) -> bool:
+    """Whether parents take points, time and cost from their sub-work items."""
+    return feature_gate_rejection(workspace, ESTIMATE_ROLLUP_FLAG_CODE) is None
+
+
+def member_hourly_rate_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(
+        workspace, MEMBER_HOURLY_RATE_FLAG_CODE, message=MEMBER_HOURLY_RATE_NOT_IN_PLAN_MESSAGE
+    )
+
+
+def work_item_log_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(workspace, WORK_ITEM_LOG_FLAG_CODE, message=WORK_ITEM_LOG_NOT_IN_PLAN_MESSAGE)
+
+
+def editor_references_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(workspace, EDITOR_REFERENCES_FLAG_CODE, message=EDITOR_REFERENCES_NOT_IN_PLAN_MESSAGE)
+
+
+def running_timer_indicator_rejection(workspace) -> Optional[Dict[str, Any]]:
+    """Why work item views cannot show who is tracking time, or None when they can."""
+    return time_tracking_rejection(workspace) or feature_gate_rejection(
+        workspace,
+        RUNNING_TIMER_INDICATOR_FLAG_CODE,
+        message=RUNNING_TIMER_INDICATOR_NOT_IN_PLAN_MESSAGE,
     )
 
 

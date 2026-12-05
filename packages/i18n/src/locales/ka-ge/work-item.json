@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "გახსნა ეს სამუშაო ელემენტი",
+      "timer_started": "ჩართო ტაიმერი",
+      "timer_resumed": "განაახლა ტაიმერი",
+      "timer_paused": "დააპაუზა ტაიმერი",
+      "timer_cancelled": "გააუქმა ტაიმერი",
+      "subscribed": "გამოიწერა ეს სამუშაო ელემენტი",
+      "unsubscribed": "გააუქმა ამ სამუშაო ელემენტის გამოწერა",
+      "subscriber_added": "დაამატა {name} გამომწერებში",
+      "subscriber_removed": "წაშალა {name} გამომწერებიდან",
+      "reaction_added": "დაამატა რეაქცია {value}",
+      "reaction_removed": "წაშალა რეაქცია {value}",
+      "vote_added": "ხმა მისცა ამ სამუშაო ელემენტს",
+      "vote_removed": "წაშალა ხმა",
+      "comment_edited": "შეასწორა კომენტარი",
+      "comment_deleted": "წაშალა კომენტარი",
+      "draft_updated": "განაახლა მონახაზი"
+    },
+    "history_change": {
+      "worklog_created": "აღრიცხა {value}",
+      "worklog_updated": "შეცვალა აღრიცხული დრო {old}-დან {new}-მდე",
+      "worklog_deleted": "წაშალა დროის ჩანაწერი {value}",
+      "worklog_description": "განაახლა დროის ჩანაწერის შენიშვნა",
+      "estimate_value_set": "დააყენა შეფასება {name}: {value}",
+      "estimate_value_removed": "წაშალა შეფასება {name} ({value})",
+      "spend_set": "დააყენა დახარჯული {name}: {value}",
+      "spend_removed": "წაშალა დახარჯული {name} ({value})",
+      "technical_notes": "განაახლა ტექნიკური შენიშვნები",
+      "agent_instructions": "განაახლა აგენტის ინსტრუქციები"
+    },
     "label": "{count, plural, one {სამუშაო ელემენტი} other {სამუშაო ელემენტები}}",
     "all": "ყველა სამუშაო ელემენტი",
     "edit": "სამუშაო ელემენტის რედაქტირება",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "ეს სამუშაო ელემენტი დაარქივებულია. ცვლილებების შესატანად აღადგინეთ იგი.",
     "updated_time_ago": "განახლდა {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "ტექნიკური შენიშვნები",
+        "placeholder": "დაამატეთ ტექნიკური დეტალები, არქიტექტურა, API"
+      },
+      "agent_instructions": {
+        "label": "აგენტის ინსტრუქციები",
+        "placeholder": "წესები, რომლებიც აგენტმა ამ სამუშაო ერთეულზე უნდა დაიცვას"
+      }
+    },
+    "time_log": {
+      "start": "ტაიმერის დაწყება",
+      "resume": "გაგრძელება",
+      "pause": "პაუზა",
+      "stop": "შეჩერება",
+      "log_time": "დროის აღრიცხვა",
+      "running": "მიმდინარეობს",
+      "paused": "შეჩერებულია",
+      "by_date": "თარიღის მიხედვით",
+      "by_member": "წევრის მიხედვით",
+      "all_entries": "ყველა ჩანაწერი",
+      "empty": "დრო ჯერ არ არის აღრიცხული.",
+      "delete_entry": "დროის ჩანაწერის წაშლა",
+      "delete_confirm": "ნამდვილად გსურთ ამ დროის ჩანაწერის წაშლა?",
+      "no_note": "შენიშვნის გარეშე",
+      "stop_title": "ტაიმერის სესიის შენახვა",
+      "active_timers": "აქტიური ტაიმერები",
+      "discard": "ტაიმერის გაუქმება",
+      "discard_confirm": "ამ სესიის დრო არ შეინახება.",
+      "tracked_by": "დროის აღრიცხვა მიმდინარეობს: {names}",
+      "switch_title": "სხვა ტაიმერი ჩართულია",
+      "switch_message": "{workItem}-ის ტაიმერი ჯერ კიდევ მუშაობს; ამ სამუშაო ერთეულის დროის აღრიცხვის დასაწყებად გააჩერეთ ის.",
+      "switch_confirm": "გაჩერება და დაწყება",
+      "session_duration": "სესიის ხანგრძლივობა",
+      "note": "შენიშვნა (არასავალდებულო)",
+      "note_placeholder": "აღწერეთ შესრულებული სამუშაო",
+      "manual_title": "დროის ხელით აღრიცხვა",
+      "hours": "საათები",
+      "minutes": "წუთები",
+      "action_error": "დროის აღრიცხვის განახლება ვერ მოხერხდა. სცადეთ თავიდან.",
+      "load_error": "დროის ჩანაწერები ვერ ჩაიტვირთა."
+    },
+    "estimate_rollup_hint": "ქვე-სამუშაო ერთეულების ჯამი",
+    "estimate_and_spend": "შეფასება და ხარჯი",
+    "spend": "დახარჯული",
     "description_load_failed": "აღწერის ჩატვირთვა ვერ მოხერხდა.",
     "assignee_count": "{count, plural, one {# მინიჭებული} other {# მინიჭებული}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {# უარყოფითი ხმა} other {# უარყოფითი ხმა}}",
       "no_upvotes": "დადებითი ხმები ჯერ არ არის",
       "no_downvotes": "უარყოფითი ხმები ჯერ არ არის"
-    }
+    },
+    "spend_auto": "გამოთვლილია აღრიცხული დროიდან: {amount}",
+    "spend_uncovered": "არ არის გათვალისწინებული: {hours} სთ აღრიცხული დრო, რომელსაც ამ ვალუტაში საათობრივი განაკვეთი არ აქვს"
   },
   "sub_work_item": {
     "update": {

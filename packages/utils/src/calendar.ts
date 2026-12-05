@@ -26,6 +26,21 @@ const isInMonth = (adapter: CalendarAdapter, date: Date, monthParts: CalendarMon
 };
 
 /**
+ * Where the payload keeps the grid of the calendar month holding `date`: the Gregorian year and
+ * 0-based month that calendar month *starts* in. In Persian that is often the month before the one
+ * `date` is in (4 December 2026 is in Azar, which starts on 22 November), so readers of the payload
+ * must ask here instead of using `date.getMonth()`.
+ */
+export const getCalendarPayloadBucket = (
+  date: Date,
+  system: CalendarSystem = "gregorian"
+): { year: number; month: number } => {
+  const adapter = getCalendarAdapter(resolveCalendarSystem(system));
+  const monthStart = adapter.getMonthStart(adapter.toParts(date));
+  return { year: monthStart.getFullYear(), month: monthStart.getMonth() };
+};
+
+/**
  * @returns {ICalendarPayload} calendar payload to render the calendar
  * @param {ICalendarPayload | null} currentStructure current calendar payload
  * @param {Date} startDate date of the month to render
@@ -50,13 +65,9 @@ export const generateCalendarData = (
   const monthStart = adapter.getMonthStart(adapter.toParts(startDate));
   const monthParts = adapter.toParts(monthStart);
 
-  // The payload is keyed Gregorian — `issue_calendar_view.store.ts` reads it back with
-  // `activeMonthDate.getFullYear()` / `.getMonth()`, and the day keys are API request dates — so the
-  // bucket stays the Gregorian month the calendar month starts in, 0-based. A Persian month that
-  // straddles the Gregorian boundary is therefore bucketed under the month it starts in, which is
-  // what the store already navigates by.
-  const year = monthStart.getFullYear();
-  const month = monthStart.getMonth();
+  // The payload is keyed Gregorian and the day keys are API request dates. A Persian month that
+  // straddles a Gregorian boundary is bucketed under the month it starts in.
+  const { year, month } = getCalendarPayloadBucket(startDate, system);
 
   // Month length in the user's calendar: 28-31 for Gregorian, 29-31 (Esfand 29, or 30 in a leap
   // year) for Persian. Both fit the same envelope, so nothing downstream has to special-case it.

@@ -76,7 +76,9 @@
         "choose_estimate_system": "選擇預估系統",
         "enter_estimate_point": "輸入預估",
         "step": "步驟 {step} 共 {total}",
-        "label": "建立預估"
+        "label": "建立預估",
+        "currency": "貨幣",
+        "time_unit": "時間單位"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "類別",
-          "t_shirt_sizes": "T恤尺寸",
+          "t_shirt_sizes": "尺寸",
           "easy_to_hard": "簡單到困難",
           "custom": "自訂"
         },
         "time": {
-          "label": "時間",
-          "hours": "小時"
+          "label": "時間"
+        },
+        "cost": {
+          "label": "成本",
+          "basic": "基本"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "切換估算系統",
       "current": "目前估算系統",
-      "select": "選擇估算系統"
+      "select": "選擇估算系統",
+      "currencies": {
+        "IRR": "百萬里亞爾",
+        "USD": "美元",
+        "EUR": "歐元",
+        "CNY": "人民幣",
+        "RUB": "盧布",
+        "AED": "迪拉姆"
+      },
+      "time_units": {
+        "hour": "小時",
+        "day": "天",
+        "week": "週",
+        "month": "月"
+      }
     },
     "automations": {
       "label": "自動化",
@@ -341,7 +360,19 @@
         "short_title": "模組",
         "description": "將工作組織成具有專門負責人和受讓人的子專案。",
         "toggle_title": "啟用模組",
-        "toggle_description": "專案成員將能夠建立和編輯模組。"
+        "toggle_description": "專案成員將能夠建立和編輯模組。",
+        "hierarchy": {
+          "title": "階層層級",
+          "description": "選擇此專案使用的層級。工作事項可以連結到任何已開啟的層級。",
+          "work_item": "工作事項",
+          "sub_work_item": "子工作事項",
+          "last_level": "至少需要開啟一個層級。",
+          "not_in_plan": "您的工作區方案不包含模組階層。",
+          "disable_title": "關閉{level}？",
+          "disable_body": "此層級的{modules, plural, one {# 個模組} other {# 個模組}}將被隱藏。{children, plural, one {# 個子模組} other {# 個子模組}}和{items, plural, one {# 個工作事項} other {# 個工作事項}}仍保持連結。不會刪除任何內容；重新開啟即可全部復原。",
+          "disable_confirm": "關閉",
+          "update_failed": "無法更新層級。"
+        }
       },
       "views": {
         "title": "檢視",

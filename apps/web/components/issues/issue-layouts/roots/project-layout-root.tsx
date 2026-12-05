@@ -4,12 +4,14 @@
  * See the LICENSE file for details.
  */
 
+import { useEffect } from "react";
 import { observer } from "mobx-react";
-import { useParams } from "next/navigation";
+import { useParams, usePathname, useRouter, useSearchParams } from "next/navigation";
 import useSWR from "swr";
 // plane constants
 import { ISSUE_DISPLAY_FILTERS_BY_PAGE } from "@plane/constants";
 import { EIssueLayoutTypes, EIssuesStoreType } from "@plane/types";
+import { LABEL_REFERENCE_PARAM } from "@plane/utils";
 import { Spinner } from "@plane/blocks/spinner";
 // components
 import { ProjectLevelWorkItemFiltersHOC } from "@/components/work-item-filters/filters-hoc/project-level";
@@ -63,7 +65,20 @@ export const ProjectLayoutRoot = observer(function ProjectLayoutRoot() {
     { revalidateIfStale: false, revalidateOnFocus: false }
   );
 
-  if (!workspaceSlug || !projectId || !workItemFilters) return <></>;
+  // a `#label` link in a comment opens the work items filtered by that label
+  const router = useRouter();
+  const pathname = usePathname();
+  const linkedLabelId = useSearchParams().get(LABEL_REFERENCE_PARAM);
+  const hasFilters = !!workItemFilters;
+
+  useEffect(() => {
+    if (!workspaceSlug || !projectId || !linkedLabelId || !hasFilters) return;
+    void issuesFilter?.updateFilterExpression(workspaceSlug, projectId, { label_id__in: linkedLabelId });
+    router.replace(pathname);
+  }, [workspaceSlug, projectId, linkedLabelId, hasFilters, issuesFilter, router, pathname]);
+
+  // the filters row reads its initial value once, so it must not mount before the linked label is applied
+  if (!workspaceSlug || !projectId || !workItemFilters || linkedLabelId) return <></>;
   return (
     <IssuesStoreContext.Provider value={EIssuesStoreType.PROJECT}>
       <ProjectLevelWorkItemFiltersHOC

@@ -29,6 +29,7 @@ export enum CORE_EXTENSIONS {
   LIST_ITEM = "listItem",
   MARKDOWN_CLIPBOARD = "markdownClipboard",
   MENTION = "mention",
+  REFERENCES = "reference-suggestions",
   ORDERED_LIST = "orderedList",
   PARAGRAPH = "paragraph",
   PLACEHOLDER = "placeholder",

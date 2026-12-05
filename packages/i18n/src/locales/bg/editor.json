@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "Работни елементи",
+    "modules": "Модули",
+    "labels": "Етикети",
+    "create_label": "Създаване на етикет „{name}“",
+    "loading": "Зареждане…",
+    "no_results": "Няма резултати",
+    "create_failed": {
+      "title": "Етикетът не можа да бъде създаден",
+      "description": "Нещо се обърка. Опитайте отново."
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Пуснете файлове тук или щракнете, за да качите"

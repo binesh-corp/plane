@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "heeft dit werkitem geopend",
+      "timer_started": "heeft een timer gestart",
+      "timer_resumed": "heeft een timer hervat",
+      "timer_paused": "heeft een timer gepauzeerd",
+      "timer_cancelled": "heeft een timer geannuleerd",
+      "subscribed": "heeft zich op dit werkitem geabonneerd",
+      "unsubscribed": "heeft het abonnement op dit werkitem opgezegd",
+      "subscriber_added": "heeft {name} als abonnee toegevoegd",
+      "subscriber_removed": "heeft {name} uit de abonnees verwijderd",
+      "reaction_added": "heeft de reactie {value} toegevoegd",
+      "reaction_removed": "heeft de reactie {value} verwijderd",
+      "vote_added": "heeft op dit werkitem gestemd",
+      "vote_removed": "heeft een stem verwijderd",
+      "comment_edited": "heeft een opmerking bewerkt",
+      "comment_deleted": "heeft een opmerking verwijderd",
+      "draft_updated": "heeft het concept bijgewerkt"
+    },
+    "history_change": {
+      "worklog_created": "heeft {value} geregistreerd",
+      "worklog_updated": "heeft de geregistreerde tijd gewijzigd van {old} naar {new}",
+      "worklog_deleted": "heeft een tijdregistratie van {value} verwijderd",
+      "worklog_description": "heeft de notitie van een tijdregistratie bijgewerkt",
+      "estimate_value_set": "heeft de schatting {name} ingesteld op {value}",
+      "estimate_value_removed": "heeft de schatting {name} verwijderd ({value})",
+      "spend_set": "heeft het verbruik {name} ingesteld op {value}",
+      "spend_removed": "heeft het verbruik {name} verwijderd ({value})",
+      "technical_notes": "heeft de technische notities bijgewerkt",
+      "agent_instructions": "heeft de agentinstructies bijgewerkt"
+    },
     "label": "{count, plural, one {Werkitem} other {Werkitems}}",
     "all": "Alle werkitems",
     "edit": "Werkitem bewerken",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "Dit werkitem is gearchiveerd. Herstel het om wijzigingen aan te brengen.",
     "updated_time_ago": "Bijgewerkt {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Technische notities",
+        "placeholder": "Voeg technische details, architectuur, API’s toe"
+      },
+      "agent_instructions": {
+        "label": "Instructies voor de agent",
+        "placeholder": "Regels die de agent bij dit werkitem moet volgen"
+      }
+    },
+    "time_log": {
+      "start": "Timer starten",
+      "resume": "Hervatten",
+      "pause": "Pauzeren",
+      "stop": "Stoppen",
+      "log_time": "Tijd registreren",
+      "running": "Loopt",
+      "paused": "Gepauzeerd",
+      "by_date": "Op datum",
+      "by_member": "Op lid",
+      "all_entries": "Alle registraties",
+      "empty": "Nog geen tijd geregistreerd.",
+      "delete_entry": "Tijdregistratie verwijderen",
+      "delete_confirm": "Weet je zeker dat je deze tijdregistratie wilt verwijderen?",
+      "no_note": "Geen notitie",
+      "stop_title": "Timersessie opslaan",
+      "active_timers": "Actieve timers",
+      "discard": "Timer verwerpen",
+      "discard_confirm": "De tijd van deze sessie wordt niet opgeslagen.",
+      "tracked_by": "Houdt tijd bij: {names}",
+      "switch_title": "Er loopt een andere timer",
+      "switch_message": "De timer van {workItem} loopt nog; stop deze om tijd voor dit werkitem bij te houden.",
+      "switch_confirm": "Stoppen en starten",
+      "session_duration": "Duur van de sessie",
+      "note": "Notitie (optioneel)",
+      "note_placeholder": "Beschrijf het uitgevoerde werk",
+      "manual_title": "Tijd handmatig registreren",
+      "hours": "Uren",
+      "minutes": "Minuten",
+      "action_error": "Tijdregistratie kon niet worden bijgewerkt. Probeer het opnieuw.",
+      "load_error": "Tijdregistraties konden niet worden geladen."
+    },
+    "estimate_rollup_hint": "Opgeteld uit subwerkitems",
+    "estimate_and_spend": "Schatting en besteding",
+    "spend": "Besteed",
     "description_load_failed": "Kan de omschrijving niet laden.",
     "assignee_count": "{count, plural, one {# toegewezene} other {# toegewezenen}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {# negatieve stem} other {# negatieve stemmen}}",
       "no_upvotes": "Nog geen positieve stemmen",
       "no_downvotes": "Nog geen negatieve stemmen"
-    }
+    },
+    "spend_auto": "Berekend uit geregistreerde tijd: {amount}",
+    "spend_uncovered": "Niet meegerekend: {hours} u geregistreerde tijd zonder uurtarief in deze valuta"
   },
   "sub_work_item": {
     "update": {

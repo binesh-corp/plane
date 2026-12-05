@@ -8,6 +8,7 @@ import { unset, orderBy, set } from "lodash-es";
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
 import { computedFn } from "mobx-utils";
 // types
+import { ESTIMATE_SYSTEM_ORDER } from "@plane/constants";
 import type { IEstimate as IEstimateType, IEstimateFormData, TEstimateSystemKeys } from "@plane/types";
 // plane web services
 import estimateService from "@/services/estimate.service";
@@ -36,6 +37,7 @@ export interface IProjectEstimateStore {
   areEstimateEnabledByProjectId: (projectId: string) => boolean;
   estimateIdsByProjectId: (projectId: string) => string[] | undefined;
   currentActiveEstimateIdByProjectId: (projectId: string) => string | undefined;
+  activeEstimateIdsByProjectId: (projectId: string) => string[];
   estimateById: (estimateId: string) => IEstimate | undefined;
   // actions
   getWorkspaceEstimates: (workspaceSlug: string, loader?: TEstimateLoader) => Promise<IEstimateType[] | undefined>;
@@ -91,25 +93,17 @@ export class ProjectEstimateStore implements IProjectEstimateStore {
    */
   get currentActiveEstimateId(): string | undefined {
     const { projectId } = this.store.router;
-    if (!projectId) return undefined;
-    const currentActiveEstimateId = Object.values(this.estimates || {}).find(
-      (p) => p.project === projectId && p.last_used
-    );
-    return currentActiveEstimateId?.id ?? undefined;
+    return projectId ? this.currentActiveEstimateIdByProjectId(projectId) : undefined;
   }
 
   // computed
   /**
-   * @description get current active estimate for a project
-   * @returns { string | undefined }
+   * @description get the primary estimate of the current project
+   * @returns { IEstimate | undefined }
    */
   get currentActiveEstimate(): IEstimate | undefined {
-    const { projectId } = this.store.router;
-    if (!projectId) return undefined;
-    const currentActiveEstimate = Object.values(this.estimates || {}).find(
-      (p) => p.project === projectId && p.last_used
-    );
-    return currentActiveEstimate ?? undefined;
+    const estimateId = this.currentActiveEstimateId;
+    return estimateId ? this.estimates[estimateId] : undefined;
   }
 
   /**
@@ -152,15 +146,24 @@ export class ProjectEstimateStore implements IProjectEstimateStore {
   });
 
   /**
-   * @description get current active estimate id for a project
+   * @description ids of the estimates a project uses, one per type, points first
+   * @returns { string[] }
+   */
+  activeEstimateIdsByProjectId = computedFn((projectId: string): string[] => {
+    if (!projectId) return [];
+    const order: readonly string[] = ESTIMATE_SYSTEM_ORDER;
+    const active = Object.values(this.estimates || {}).filter((p) => p.project === projectId && p.last_used);
+    return orderBy(active, [(p) => order.indexOf(p.type ?? "")], ["asc"]).map((p) => p.id as string);
+  });
+
+  /**
+   * @description the primary estimate: the one the project points at, whose values live on the work item
    * @returns { string | undefined }
    */
   currentActiveEstimateIdByProjectId = computedFn((projectId: string): string | undefined => {
-    if (!projectId) return undefined;
-    const currentActiveEstimateId = Object.values(this.estimates || {}).find(
-      (p) => p.project === projectId && p.last_used
-    );
-    return currentActiveEstimateId?.id ?? undefined;
+    const activeIds = this.activeEstimateIdsByProjectId(projectId);
+    const chosen = this.store.projectRoot.project.getProjectById(projectId)?.estimate;
+    return typeof chosen === "string" && activeIds.includes(chosen) ? chosen : activeIds[0];
   });
 
   /**
@@ -274,10 +277,6 @@ export class ProjectEstimateStore implements IProjectEstimateStore {
 
       const estimate = await estimateService.createEstimate(workspaceSlug, projectId, payload);
       if (estimate) {
-        // update estimate_id in current project
-        // await this.store.projectRoot.project.updateProject(workspaceSlug, projectId, {
-        //   estimate: estimate.id,
-        // });
         runInAction(() => {
           if (estimate.id)
             set(
@@ -286,6 +285,8 @@ export class ProjectEstimateStore implements IProjectEstimateStore {
               new Estimate(this.store, { ...estimate, type: estimate.type?.toLowerCase() as TEstimateSystemKeys })
             );
         });
+        // the server may have handed the primary role to the new estimate
+        await this.store.projectRoot.project.fetchProjectDetails(workspaceSlug, projectId);
       }
 
       return estimate;
@@ -308,6 +309,8 @@ export class ProjectEstimateStore implements IProjectEstimateStore {
     try {
       await estimateService.deleteEstimate(workspaceSlug, projectId, estimateId);
       runInAction(() => estimateId && unset(this.estimates, [estimateId]));
+      // deleting the primary estimate promotes another one
+      await this.store.projectRoot.project.fetchProjectDetails(workspaceSlug, projectId);
     } catch (error) {
       this.error = {
         status: "error",

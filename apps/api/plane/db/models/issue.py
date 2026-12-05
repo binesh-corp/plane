@@ -13,6 +13,8 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models, transaction, connection
 from django.utils import timezone
 from django.db.models import Q
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 from django import apps
 
 # Module imports
@@ -136,6 +138,8 @@ class Issue(ChangeTrackerMixin, ProjectBaseModel):
     name = models.CharField(max_length=255, verbose_name="Issue Name")
     description_json = models.JSONField(blank=True, default=dict)
     description_html = models.TextField(blank=True, default="<p></p>")
+    technical_notes_html = models.TextField(blank=True, default="<p></p>")
+    agent_instructions_html = models.TextField(blank=True, default="<p></p>")
     description_stripped = models.TextField(blank=True, null=True)
     description_binary = models.BinaryField(null=True)
     priority = models.CharField(
@@ -820,3 +824,12 @@ class IssueDescriptionVersion(ProjectBaseModel):
         except Exception as e:
             log_exception(e)
             return False
+
+
+@receiver(post_save, sender=Issue)
+def clear_parent_own_estimates(sender, instance, **kwargs):
+    """A work item that gains a sub-work item gives up its own points, time and cost."""
+    if instance.parent_id:
+        from plane.utils.estimate_rollup import clear_own_values
+
+        clear_own_values(instance.parent_id)

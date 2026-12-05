@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "bu iş öğesini açtı",
+      "timer_started": "bir zamanlayıcı başlattı",
+      "timer_resumed": "bir zamanlayıcıyı sürdürdü",
+      "timer_paused": "bir zamanlayıcıyı duraklattı",
+      "timer_cancelled": "bir zamanlayıcıyı iptal etti",
+      "subscribed": "bu iş öğesine abone oldu",
+      "unsubscribed": "bu iş öğesinin aboneliğinden çıktı",
+      "subscriber_added": "{name} adlı kullanıcıyı abonelere ekledi",
+      "subscriber_removed": "{name} adlı kullanıcıyı abonelerden çıkardı",
+      "reaction_added": "{value} tepkisini ekledi",
+      "reaction_removed": "{value} tepkisini kaldırdı",
+      "vote_added": "bu iş öğesine oy verdi",
+      "vote_removed": "bir oyu kaldırdı",
+      "comment_edited": "bir yorumu düzenledi",
+      "comment_deleted": "bir yorumu sildi",
+      "draft_updated": "taslağı güncelledi"
+    },
+    "history_change": {
+      "worklog_created": "{value} kaydetti",
+      "worklog_updated": "kaydedilen süreyi {old} yerine {new} yaptı",
+      "worklog_deleted": "{value} süre kaydını sildi",
+      "worklog_description": "bir süre kaydının notunu güncelledi",
+      "estimate_value_set": "{name} tahminini {value} olarak ayarladı",
+      "estimate_value_removed": "{name} tahminini kaldırdı ({value})",
+      "spend_set": "{name} harcamasını {value} olarak ayarladı",
+      "spend_removed": "{name} harcamasını kaldırdı ({value})",
+      "technical_notes": "teknik notları güncelledi",
+      "agent_instructions": "ajan talimatlarını güncelledi"
+    },
     "label": "{count, plural, one {İş öğesi} other {İş öğeleri}}",
     "all": "Tüm İş Öğeleri",
     "edit": "İş öğesini düzenle",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "Bu iş öğesi arşivlendi. Değişiklik yapmak için geri yükleyin.",
     "updated_time_ago": "{time} güncellendi",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Teknik notlar",
+        "placeholder": "Teknik ayrıntılar, mimari, API’ler ekleyin"
+      },
+      "agent_instructions": {
+        "label": "Ajan talimatları",
+        "placeholder": "Ajanın bu iş öğesinde uyması gereken kurallar"
+      }
+    },
+    "time_log": {
+      "start": "Zamanlayıcıyı başlat",
+      "resume": "Devam et",
+      "pause": "Duraklat",
+      "stop": "Durdur",
+      "log_time": "Süre kaydet",
+      "running": "Çalışıyor",
+      "paused": "Duraklatıldı",
+      "by_date": "Tarihe göre",
+      "by_member": "Üyeye göre",
+      "all_entries": "Tüm kayıtlar",
+      "empty": "Henüz süre kaydedilmedi.",
+      "delete_entry": "Süre kaydını sil",
+      "delete_confirm": "Bu süre kaydını silmek istediğinizden emin misiniz?",
+      "no_note": "Not yok",
+      "stop_title": "Zamanlayıcı oturumunu kaydet",
+      "active_timers": "Etkin zamanlayıcılar",
+      "discard": "Zamanlayıcıyı sil",
+      "discard_confirm": "Bu oturumun süresi kaydedilmeyecek.",
+      "tracked_by": "Süre tutuluyor: {names}",
+      "switch_title": "Başka bir zamanlayıcı çalışıyor",
+      "switch_message": "{workItem} için zamanlayıcı hâlâ çalışıyor; bu iş öğesinde süre tutmaya başlamak için onu durdurun.",
+      "switch_confirm": "Durdur ve başlat",
+      "session_duration": "Oturum süresi",
+      "note": "Not (isteğe bağlı)",
+      "note_placeholder": "Yaptığınız işi açıklayın",
+      "manual_title": "Süreyi elle kaydet",
+      "hours": "Saat",
+      "minutes": "Dakika",
+      "action_error": "Zaman takibi güncellenemedi. Lütfen tekrar deneyin.",
+      "load_error": "Süre kayıtları yüklenemedi."
+    },
+    "estimate_rollup_hint": "Alt iş öğelerinin toplamı",
+    "estimate_and_spend": "Tahmin ve harcama",
+    "spend": "Harcanan",
     "description_load_failed": "Açıklama yüklenemedi.",
     "assignee_count": "{count, plural, one {# atanan} other {# atanan}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {# olumsuz oy} other {# olumsuz oy}}",
       "no_upvotes": "Henüz olumlu oy yok",
       "no_downvotes": "Henüz olumsuz oy yok"
-    }
+    },
+    "spend_auto": "Kaydedilen süreden hesaplandı: {amount}",
+    "spend_uncovered": "Dahil edilmedi: bu para biriminde saatlik ücreti olmayan {hours} saatlik kayıtlı süre"
   },
   "sub_work_item": {
     "update": {

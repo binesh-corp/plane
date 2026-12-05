@@ -67,7 +67,25 @@
         },
         "leave_input_label": "Wpisz nazwę tego obszaru roboczego, aby kontynuować.",
         "description": "Zarządzaj dostępem do tego obszaru roboczego.",
-        "leave_title": "Opuścić przestrzeń roboczą?"
+        "leave_title": "Opuścić przestrzeń roboczą?",
+        "hourly_rate": {
+          "title": "Stawka godzinowa",
+          "set": "Ustaw stawkę",
+          "not_set": "Nie ustawiono",
+          "modal_title": "Stawka godzinowa: {name}",
+          "modal_description": "Zarejestrowany czas jest wyceniany według stawki obowiązującej w dniu rejestracji.",
+          "amount": "Kwota za godzinę",
+          "currency": "Waluta",
+          "effective_from": "Obowiązuje od",
+          "save": "Zapisz stawkę",
+          "history": "Historia stawek",
+          "empty": "Nie ustawiono żadnej stawki.",
+          "current": "Obecna",
+          "remove": "Usuń stawkę",
+          "clear_all": "Wyczyść wszystkie stawki",
+          "confirm_clear": "Potwierdź wyczyszczenie wszystkich",
+          "error": "Nie udało się zapisać stawki."
+        }
       },
       "billing_and_plans": {
         "heading": "Rozliczenia i plany",

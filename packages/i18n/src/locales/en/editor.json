@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "Work items",
+    "modules": "Modules",
+    "labels": "Labels",
+    "create_label": "Create label “{name}”",
+    "loading": "Loading…",
+    "no_results": "No results",
+    "create_failed": {
+      "title": "Could not create the label",
+      "description": "Something went wrong. Please try again."
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Drop files here or click to upload"

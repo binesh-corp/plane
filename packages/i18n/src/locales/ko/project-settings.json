@@ -76,7 +76,9 @@
         "choose_estimate_system": "추정 시스템 선택",
         "enter_estimate_point": "추정 입력",
         "step": "단계 {step}/{total}",
-        "label": "추정 생성"
+        "label": "추정 생성",
+        "currency": "통화",
+        "time_unit": "시간 단위"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "카테고리",
-          "t_shirt_sizes": "티셔츠 사이즈",
+          "t_shirt_sizes": "사이즈",
           "easy_to_hard": "쉬움에서 어려움",
           "custom": "사용자 정의"
         },
         "time": {
-          "label": "시간",
-          "hours": "시간"
+          "label": "시간"
+        },
+        "cost": {
+          "label": "비용",
+          "basic": "기본"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "견적 시스템 전환",
       "current": "현재 견적 시스템",
-      "select": "견적 시스템 선택"
+      "select": "견적 시스템 선택",
+      "currencies": {
+        "IRR": "백만 리알",
+        "USD": "미국 달러",
+        "EUR": "유로",
+        "CNY": "위안",
+        "RUB": "루블",
+        "AED": "디르함"
+      },
+      "time_units": {
+        "hour": "시간",
+        "day": "일",
+        "week": "주",
+        "month": "개월"
+      }
     },
     "automations": {
       "label": "자동화",
@@ -341,7 +360,19 @@
         "short_title": "모듈",
         "description": "전담 리더와 담당자가 있는 하위 프로젝트로 작업을 구성합니다.",
         "toggle_title": "모듈 활성화",
-        "toggle_description": "프로젝트 멤버가 모듈을 생성하고 편집할 수 있습니다."
+        "toggle_description": "프로젝트 멤버가 모듈을 생성하고 편집할 수 있습니다.",
+        "hierarchy": {
+          "title": "계층 수준",
+          "description": "이 프로젝트에서 사용할 수준을 선택하세요. 작업 항목은 켜져 있는 모든 수준에 연결할 수 있습니다.",
+          "work_item": "작업 항목",
+          "sub_work_item": "하위 작업 항목",
+          "last_level": "하나 이상의 수준은 켜져 있어야 합니다.",
+          "not_in_plan": "모듈 계층은 워크스페이스 플랜에 포함되어 있지 않습니다.",
+          "disable_title": "{level} 수준을 끌까요?",
+          "disable_body": "이 수준의 {modules, plural, one {모듈 #개} other {모듈 #개}}가 숨겨집니다. {children, plural, one {하위 모듈 #개} other {하위 모듈 #개}}와 {items, plural, one {작업 항목 #개} other {작업 항목 #개}}의 연결은 유지됩니다. 아무것도 삭제되지 않으며 다시 켜면 모두 복원됩니다.",
+          "disable_confirm": "끄기",
+          "update_failed": "수준을 업데이트할 수 없습니다."
+        }
       },
       "views": {
         "title": "보기",

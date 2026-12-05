@@ -8,8 +8,7 @@ import { useEffect } from "react";
 import { observer } from "mobx-react";
 import { useTranslation } from "@plane/i18n";
 import { EstimateOutline } from "@makeplane/propel/icons";
-import { EEstimateSystem } from "@plane/types";
-import { cn, convertMinutesToHoursMinutesString } from "@plane/utils";
+import { cn, formatEstimateValue } from "@plane/utils";
 // hooks
 import { useProjectEstimates } from "@/hooks/store/estimates";
 import { useEstimate } from "@/hooks/store/estimates/use-estimate";
@@ -35,16 +34,14 @@ export const ReadonlyEstimate = observer(function ReadonlyEstimate(props: TReado
 
   const estimatePoint = value ? estimatePointById(value) : null;
 
-  const displayValue = estimatePoint
-    ? currentActiveEstimate?.type === EEstimateSystem.TIME
-      ? convertMinutesToHoursMinutesString(Number(estimatePoint.value))
-      : estimatePoint.value
-    : null;
+  const displayValue = estimatePoint ? formatEstimateValue(estimatePoint.value, currentActiveEstimate) : null;
 
   useEffect(() => {
     if (projectId) {
       getProjectEstimates(workspaceSlug, projectId);
     }
+    // the fetch is keyed by the project only
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [projectId, workspaceSlug]);
 
   return (

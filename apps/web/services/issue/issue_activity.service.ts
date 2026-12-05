@@ -5,7 +5,7 @@
  */
 
 import { API_BASE_URL } from "@plane/constants";
-import type { TIssueActivity, TIssueServiceType } from "@plane/types";
+import type { TIssueActivity, TIssueLog, TIssueServiceType } from "@plane/types";
 import { EIssueServiceType } from "@plane/types";
 import { APIService } from "@/services/api.service";
 // types
@@ -35,6 +35,23 @@ export class IssueActivityService extends APIService {
         ...params,
       },
     })
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  async getIssueLogs(workspaceSlug: string, projectId: string, issueId: string): Promise<TIssueLog[]> {
+    return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/${this.serviceType}/${issueId}/logs/`)
+      .then((response) => response?.data)
+      .catch((error) => {
+        throw error?.response?.data;
+      });
+  }
+
+  /** Notes that the current user opened the work item. */
+  async recordIssueView(workspaceSlug: string, projectId: string, issueId: string): Promise<void> {
+    return this.post(`/api/workspaces/${workspaceSlug}/projects/${projectId}/${this.serviceType}/${issueId}/logs/view/`)
       .then((response) => response?.data)
       .catch((error) => {
         throw error?.response?.data;

@@ -76,7 +76,9 @@
         "choose_estimate_system": "Schätzungssystem wählen",
         "enter_estimate_point": "Schätzung eingeben",
         "step": "Schritt {step} von {total}",
-        "label": "Schätzung erstellen"
+        "label": "Schätzung erstellen",
+        "currency": "Währung",
+        "time_unit": "Zeiteinheit"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "Kategorien",
-          "t_shirt_sizes": "T-Shirt-Größen",
+          "t_shirt_sizes": "Größen",
           "easy_to_hard": "Einfach bis schwer",
           "custom": "Benutzerdefiniert"
         },
         "time": {
-          "label": "Zeit",
-          "hours": "Stunden"
+          "label": "Zeit"
+        },
+        "cost": {
+          "label": "Kosten",
+          "basic": "Basis"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Schätzsystem wechseln",
       "current": "Aktuelles Schätzsystem",
-      "select": "Wählen Sie ein Schätzsystem"
+      "select": "Wählen Sie ein Schätzsystem",
+      "currencies": {
+        "IRR": "Million Rial",
+        "USD": "US-Dollar",
+        "EUR": "Euro",
+        "CNY": "Yuan",
+        "RUB": "Rubel",
+        "AED": "Dirham"
+      },
+      "time_units": {
+        "hour": "Stunden",
+        "day": "Tage",
+        "week": "Wochen",
+        "month": "Monate"
+      }
     },
     "automations": {
       "label": "Automatisierungen",
@@ -341,7 +360,19 @@
         "short_title": "Module",
         "description": "Organisieren Sie die Arbeit in Teilprojekte mit engagierten Leitern und Verantwortlichen.",
         "toggle_title": "Module aktivieren",
-        "toggle_description": "Projektmitglieder können Module erstellen und bearbeiten."
+        "toggle_description": "Projektmitglieder können Module erstellen und bearbeiten.",
+        "hierarchy": {
+          "title": "Hierarchieebenen",
+          "description": "Wählen Sie die Ebenen dieses Projekts aus. Arbeitselemente können jeder aktivierten Ebene zugeordnet werden.",
+          "work_item": "Arbeitselement",
+          "sub_work_item": "Untergeordnetes Arbeitselement",
+          "last_level": "Mindestens eine Ebene muss aktiviert bleiben.",
+          "not_in_plan": "Die Modulhierarchie ist im Plan Ihres Arbeitsbereichs nicht enthalten.",
+          "disable_title": "{level} deaktivieren?",
+          "disable_body": "{modules, plural, one {# Modul dieser Ebene wird} other {# Module dieser Ebene werden}} ausgeblendet. {children, plural, one {# untergeordnetes Modul} other {# untergeordnete Module}} und {items, plural, one {# Arbeitselement} other {# Arbeitselemente}} bleiben zugeordnet. Nichts wird gelöscht; beim erneuten Aktivieren wird alles wiederhergestellt.",
+          "disable_confirm": "Deaktivieren",
+          "update_failed": "Die Ebene konnte nicht aktualisiert werden."
+        }
       },
       "views": {
         "title": "Ansichten",

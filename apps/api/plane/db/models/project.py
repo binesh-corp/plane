@@ -93,6 +93,10 @@ class Project(ChangeTrackerMixin, BaseModel):
     emoji = models.CharField(max_length=255, null=True, blank=True)
     icon_prop = models.JSONField(null=True)
     module_view = models.BooleanField(default=False)
+    # levels of the module tree; at least one stays on
+    module_epic_enabled = models.BooleanField(default=False)
+    module_story_enabled = models.BooleanField(default=False)
+    module_feature_enabled = models.BooleanField(default=True)
     cycle_view = models.BooleanField(default=False)
     issue_views_view = models.BooleanField(default=False)
     page_view = models.BooleanField(default=True)
@@ -159,6 +163,10 @@ class Project(ChangeTrackerMixin, BaseModel):
                 fields=["name", "workspace"],
                 condition=Q(deleted_at__isnull=True),
                 name="project_unique_name_workspace_when_deleted_at_null",
+            ),
+            models.CheckConstraint(
+                condition=Q(module_epic_enabled=True) | Q(module_story_enabled=True) | Q(module_feature_enabled=True),
+                name="project_has_a_module_level",
             ),
         ]
         verbose_name = "Project"

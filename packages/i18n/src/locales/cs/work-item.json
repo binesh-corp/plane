@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "otevřel(a) tuto pracovní položku",
+      "timer_started": "spustil(a) časovač",
+      "timer_resumed": "obnovil(a) časovač",
+      "timer_paused": "pozastavil(a) časovač",
+      "timer_cancelled": "zrušil(a) časovač",
+      "subscribed": "začal(a) odebírat tuto pracovní položku",
+      "unsubscribed": "přestal(a) odebírat tuto pracovní položku",
+      "subscriber_added": "přidal(a) uživatele {name} mezi odběratele",
+      "subscriber_removed": "odebral(a) uživatele {name} z odběratelů",
+      "reaction_added": "přidal(a) reakci {value}",
+      "reaction_removed": "odebral(a) reakci {value}",
+      "vote_added": "hlasoval(a) pro tuto pracovní položku",
+      "vote_removed": "odebral(a) hlas",
+      "comment_edited": "upravil(a) komentář",
+      "comment_deleted": "smazal(a) komentář",
+      "draft_updated": "aktualizoval(a) koncept"
+    },
+    "history_change": {
+      "worklog_created": "zaznamenal(a) {value}",
+      "worklog_updated": "změnil(a) zaznamenaný čas z {old} na {new}",
+      "worklog_deleted": "smazal(a) časový záznam {value}",
+      "worklog_description": "aktualizoval(a) poznámku k časovému záznamu",
+      "estimate_value_set": "nastavil(a) odhad {name} na {value}",
+      "estimate_value_removed": "odebral(a) odhad {name} ({value})",
+      "spend_set": "nastavil(a) vynaložené {name} na {value}",
+      "spend_removed": "odebral(a) vynaložené {name} ({value})",
+      "technical_notes": "aktualizoval(a) technické poznámky",
+      "agent_instructions": "aktualizoval(a) pokyny pro agenta"
+    },
     "label": "{count, plural, one {Pracovní položka} few {Pracovní položky} other {Pracovních položek}}",
     "all": "Všechny pracovní položky",
     "edit": "Upravit pracovní položku",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "Tato pracovní položka je archivovaná. Pro provedení změn ji obnovte.",
     "updated_time_ago": "Aktualizováno {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Technické poznámky",
+        "placeholder": "Přidejte technické detaily, architekturu, API"
+      },
+      "agent_instructions": {
+        "label": "Pokyny pro agenta",
+        "placeholder": "Pravidla, kterými se agent musí u této pracovní položky řídit"
+      }
+    },
+    "time_log": {
+      "start": "Spustit časovač",
+      "resume": "Pokračovat",
+      "pause": "Pozastavit",
+      "stop": "Zastavit",
+      "log_time": "Zapsat čas",
+      "running": "Běží",
+      "paused": "Pozastaveno",
+      "by_date": "Podle data",
+      "by_member": "Podle člena",
+      "all_entries": "Všechny záznamy",
+      "empty": "Zatím není zapsán žádný čas.",
+      "delete_entry": "Smazat záznam času",
+      "delete_confirm": "Opravdu chcete tento záznam času smazat?",
+      "no_note": "Bez poznámky",
+      "stop_title": "Uložit relaci časovače",
+      "active_timers": "Aktivní časovače",
+      "discard": "Zahodit časovač",
+      "discard_confirm": "Čas z této relace nebude uložen.",
+      "tracked_by": "Měří čas: {names}",
+      "switch_title": "Běží jiný časovač",
+      "switch_message": "Časovač u položky {workItem} stále běží; chcete-li měřit čas u této položky, zastavte ho.",
+      "switch_confirm": "Zastavit a spustit",
+      "session_duration": "Délka relace",
+      "note": "Poznámka (volitelné)",
+      "note_placeholder": "Popište odvedenou práci",
+      "manual_title": "Ruční zápis času",
+      "hours": "Hodiny",
+      "minutes": "Minuty",
+      "action_error": "Sledování času se nepodařilo aktualizovat. Zkuste to znovu.",
+      "load_error": "Záznamy času se nepodařilo načíst."
+    },
+    "estimate_rollup_hint": "Součet z dílčích pracovních položek",
+    "estimate_and_spend": "Odhad a čerpání",
+    "spend": "Čerpáno",
     "description_load_failed": "Popis se nepodařilo načíst.",
     "assignee_count": "{count, plural, one {# přiřazený} few {# přiřazení} many {# přiřazeného} other {# přiřazených}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {# hlas dolů} few {# hlasy dolů} many {# hlasu dolů} other {# hlasů dolů}}",
       "no_upvotes": "Zatím žádné hlasy nahoru",
       "no_downvotes": "Zatím žádné hlasy dolů"
-    }
+    },
+    "spend_auto": "Vypočteno z vykázaného času: {amount}",
+    "spend_uncovered": "Nezahrnuto: {hours} h vykázaného času bez hodinové sazby v této měně"
   },
   "sub_work_item": {
     "update": {

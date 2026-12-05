@@ -11,10 +11,10 @@ import { Icon } from "@makeplane/propel/components/icon";
 import { IconButton } from "@makeplane/propel/components/icon-button";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@makeplane/propel/components/menu";
 // plane imports
-import { EEstimateSystem, estimateCount } from "@plane/constants";
+import { estimateCount } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import type { TEstimatePointsObject, TEstimateSystemKeys, TEstimateTypeErrorObject } from "@plane/types";
-import { convertMinutesToHoursMinutesString } from "@plane/utils";
+import { formatEstimateValue } from "@plane/utils";
 // local imports
 import { EstimatePointUpdate } from "./update";
 
@@ -23,6 +23,8 @@ type TEstimatePointItemPreview = {
   projectId: string;
   estimateId: string | undefined;
   estimateType: TEstimateSystemKeys;
+  currency?: string;
+  timeUnit?: string;
   estimatePointId: string | undefined;
   estimatePoint: TEstimatePointsObject;
   estimatePoints: TEstimatePointsObject[];
@@ -38,6 +40,8 @@ export const EstimatePointItemPreview = observer(function EstimatePointItemPrevi
     projectId,
     estimateId,
     estimateType,
+    currency,
+    timeUnit,
     estimatePointId,
     estimatePoint,
     estimatePoints,
@@ -78,7 +82,7 @@ export const EstimatePointItemPreview = observer(function EstimatePointItemPrevi
           </span>
           <div ref={EstimatePointValueRef} className="min-w-0 flex-1 truncate text-body-sm-medium">
             {estimatePoint?.value ? (
-              `${estimateType === EEstimateSystem.TIME ? convertMinutesToHoursMinutesString(Number(estimatePoint?.value)) : estimatePoint?.value}`
+              formatEstimateValue(estimatePoint.value, { type: estimateType, currency, time_unit: timeUnit })
             ) : (
               <span className="text-placeholder">{t("project_settings.estimates.create.enter_estimate_point")}</span>
             )}

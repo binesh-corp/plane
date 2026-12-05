@@ -10,6 +10,30 @@ import type { IIssueFilterOptions } from "../view-props";
 
 export type TModuleStatus = "backlog" | "planned" | "in-progress" | "paused" | "completed" | "cancelled";
 
+/** Levels of the module tree, highest first: epic > story > feature. */
+export type TModuleLevel = "epic" | "story" | "feature";
+
+export type TModuleLevelSummary = Record<TModuleLevel, { modules: number; child_modules: number; work_items: number }>;
+
+/** Progress of a module together with its sub-modules and the sub-work items that inherit from them. */
+export type TModuleRollup = Record<
+  | "total_issues"
+  | "backlog_issues"
+  | "unstarted_issues"
+  | "started_issues"
+  | "completed_issues"
+  | "cancelled_issues"
+  | "total_estimate_points"
+  | "backlog_estimate_points"
+  | "unstarted_estimate_points"
+  | "started_estimate_points"
+  | "completed_estimate_points"
+  | "cancelled_estimate_points",
+  number
+>;
+
+export type TEffectiveModules = { module_ids: string[]; inherited_from: string | null };
+
 export type TModuleCompletionChartDistribution = {
   [key: string]: number | null;
 };
@@ -70,6 +94,8 @@ export interface IModule {
 
   id: string;
   name: string;
+  level: TModuleLevel;
+  parent_id: string | null;
   description: string;
   description_text: any;
   description_html: any;

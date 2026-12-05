@@ -76,7 +76,9 @@
         "choose_estimate_system": "Tahmin sistemi seç",
         "enter_estimate_point": "Tahmin puanı girin",
         "step": "Adım {step} / {total}",
-        "label": "Tahmin oluştur"
+        "label": "Tahmin oluştur",
+        "currency": "Para birimi",
+        "time_unit": "Zaman birimi"
       },
       "toasts": {
         "created": {
@@ -158,13 +160,16 @@
         },
         "categories": {
           "label": "Kategoriler",
-          "t_shirt_sizes": "Tişört Boyutları",
+          "t_shirt_sizes": "Bedenler",
           "easy_to_hard": "Kolaydan zora",
           "custom": "Özel"
         },
         "time": {
-          "label": "Zaman",
-          "hours": "Saat"
+          "label": "Zaman"
+        },
+        "cost": {
+          "label": "Maliyet",
+          "basic": "Temel"
         }
       },
       "edit": {
@@ -180,7 +185,21 @@
       },
       "switch": "Estimasyon sistemini değiştir",
       "current": "Mevcut estimasyon sistemi",
-      "select": "Estimasyon sistemi seç"
+      "select": "Estimasyon sistemi seç",
+      "currencies": {
+        "IRR": "Milyon Riyal",
+        "USD": "ABD doları",
+        "EUR": "Euro",
+        "CNY": "Yuan",
+        "RUB": "Ruble",
+        "AED": "Dirhem"
+      },
+      "time_units": {
+        "hour": "Saat",
+        "day": "Gün",
+        "week": "Hafta",
+        "month": "Ay"
+      }
     },
     "automations": {
       "label": "Otomasyonlar",
@@ -341,7 +360,19 @@
         "short_title": "Modüller",
         "description": "İşi özel liderler ve atananlarla alt projelere organize edin.",
         "toggle_title": "Modülleri etkinleştir",
-        "toggle_description": "Proje üyeleri modüller oluşturabilir ve düzenleyebilir."
+        "toggle_description": "Proje üyeleri modüller oluşturabilir ve düzenleyebilir.",
+        "hierarchy": {
+          "title": "Hiyerarşi düzeyleri",
+          "description": "Bu projenin kullanacağı düzeyleri seçin. İş öğeleri açık olan her düzeye bağlanabilir.",
+          "work_item": "İş öğesi",
+          "sub_work_item": "Alt iş öğesi",
+          "last_level": "En az bir düzey açık kalmalıdır.",
+          "not_in_plan": "Modül hiyerarşisi çalışma alanınızın planına dahil değil.",
+          "disable_title": "{level} düzeyi kapatılsın mı?",
+          "disable_body": "Bu düzeydeki {modules, plural, one {# modül} other {# modül}} gizlenecek. {children, plural, one {# alt modül} other {# alt modül}} ve {items, plural, one {# iş öğesi} other {# iş öğesi}} bağlı kalır. Hiçbir şey silinmez; düzeyi yeniden açmak her şeyi geri getirir.",
+          "disable_confirm": "Kapat",
+          "update_failed": "Düzey güncellenemedi."
+        }
       },
       "views": {
         "title": "Görünümler",

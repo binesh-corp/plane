@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "Mục công việc",
+    "modules": "Mô-đun",
+    "labels": "Nhãn",
+    "create_label": "Tạo nhãn \"{name}\"",
+    "loading": "Đang tải…",
+    "no_results": "Không có kết quả",
+    "create_failed": {
+      "title": "Không thể tạo nhãn",
+      "description": "Đã xảy ra lỗi. Vui lòng thử lại."
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Kéo và thả để tải lên tệp bên ngoài"

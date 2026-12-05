@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "Elementos de trabajo",
+    "modules": "Módulos",
+    "labels": "Etiquetas",
+    "create_label": "Crear la etiqueta «{name}»",
+    "loading": "Cargando…",
+    "no_results": "Sin resultados",
+    "create_failed": {
+      "title": "No se pudo crear la etiqueta",
+      "description": "Algo salió mal. Inténtelo de nuevo."
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Arrastra y suelta para subir archivos externos"

@@ -7,6 +7,7 @@ from rest_framework import serializers
 
 # Module imports
 from .base import BaseSerializer
+from plane.utils.module_hierarchy import clean_module_hierarchy
 from plane.db.models import (
     User,
     Module,
@@ -45,6 +46,8 @@ class ModuleCreateSerializer(BaseSerializer):
             "members",
             "external_source",
             "external_id",
+            "level",
+            "parent",
         ]
         read_only_fields = [
             "id",
@@ -72,6 +75,8 @@ class ModuleCreateSerializer(BaseSerializer):
             and data.get("start_date", None) > data.get("target_date", None)
         ):
             raise serializers.ValidationError("Start date cannot exceed target date")
+
+        clean_module_hierarchy(project, data, module=self.instance)
 
         if data.get("members", []):
             data["members"] = ProjectMember.objects.filter(
@@ -190,6 +195,9 @@ class ModuleSerializer(BaseSerializer):
         model = Module
         fields = "__all__"
         read_only_fields = [
+            # written through ModuleCreateSerializer, which validates and gates them
+            "level",
+            "parent",
             "id",
             "workspace",
             "project",

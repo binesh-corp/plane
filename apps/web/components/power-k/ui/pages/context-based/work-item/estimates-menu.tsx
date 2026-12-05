@@ -6,13 +6,15 @@
 
 import { Command } from "cmdk";
 import { observer } from "mobx-react";
+import { useParams } from "next/navigation";
 import { EstimateOutline } from "@makeplane/propel/icons";
 // plane types
 import { useTranslation } from "@plane/i18n";
-import { EEstimateSystem } from "@plane/types";
 import type { TIssue } from "@plane/types";
 import { Spinner } from "@plane/blocks/spinner";
-import { convertMinutesToHoursMinutesString } from "@plane/utils";
+import { formatEstimateValue } from "@plane/utils";
+// components
+import { isSummedEstimateType, useCanSumEstimates } from "@/components/estimates/create/helper";
 // hooks
 import { useEstimate, useProjectEstimates } from "@/hooks/store/estimates";
 // local imports
@@ -35,8 +37,12 @@ export const PowerKWorkItemEstimatesMenu = observer(function PowerKWorkItemEstim
   const currentActiveEstimate = currentActiveEstimateId ? getEstimateById(currentActiveEstimateId) : undefined;
   // translation
   const { t } = useTranslation();
+  const { workspaceSlug } = useParams();
+  const canSum = useCanSumEstimates(workspaceSlug?.toString());
 
   if (!estimatePointIds) return <Spinner />;
+  if (canSum && !!workItemDetails.sub_issues_count && isSummedEstimateType(currentActiveEstimate?.type))
+    return <div className="p-3 text-center text-tertiary">{t("issue.estimate_rollup_hint")}</div>;
 
   return (
     <Command.Group>
@@ -55,11 +61,7 @@ export const PowerKWorkItemEstimatesMenu = observer(function PowerKWorkItemEstim
             <PowerKModalCommandItem
               key={estimatePoint.id}
               icon={EstimateOutline}
-              label={
-                currentActiveEstimate?.type === EEstimateSystem.TIME
-                  ? convertMinutesToHoursMinutesString(Number(estimatePoint.value))
-                  : estimatePoint.value
-              }
+              label={formatEstimateValue(estimatePoint.value, currentActiveEstimate)}
               isSelected={workItemDetails.estimate_point === estimatePoint.id}
               onSelect={() => handleSelect(estimatePoint.id ?? null)}
             />

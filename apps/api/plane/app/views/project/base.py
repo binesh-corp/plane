@@ -43,6 +43,7 @@ from plane.db.models import (
 )
 from plane.db.models.intake import IntakeIssueStatus
 from plane.utils.host import base_host
+from plane.utils.project_estimates import set_primary_estimate
 from plane.utils.order_queryset import PROJECT_ORDER_BY_ALLOWLIST, sanitize_order_by
 
 
@@ -187,6 +188,9 @@ class ProjectViewSet(BaseViewSet):
             "cycle_view",
             "issue_views_view",
             "module_view",
+            "module_epic_enabled",
+            "module_story_enabled",
+            "module_feature_enabled",
             "page_view",
             "inbox_view",
             "guest_view_all_features",
@@ -364,6 +368,10 @@ class ProjectViewSet(BaseViewSet):
 
         if serializer.is_valid():
             serializer.save()
+            # switching estimates on must bring that estimate's values back onto the work items
+            if request.data.get("estimate"):
+                saved = Project.objects.select_related("estimate").get(pk=project.pk)
+                set_primary_estimate(saved.pk, saved.estimate)
             if intake_view:
                 intake = Intake.objects.filter(project=project, is_default=True).first()
                 if not intake:

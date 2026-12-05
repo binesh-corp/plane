@@ -43,10 +43,12 @@ from plane.db.models import (
     ProjectMember,
     EstimatePoint,
 )
+from plane.utils.estimate_rollup import summed_value_rejection
 from plane.utils.content_validator import (
     validate_html_content,
     validate_binary_data,
 )
+from plane.utils.work_item_sections import validate_work_item_sections
 from plane.utils.issue_blocking import validate_state_transition_allowed
 
 
@@ -143,6 +145,8 @@ class IssueCreateSerializer(BaseSerializer):
         ):
             raise serializers.ValidationError("Start date cannot exceed target date")
 
+        validate_work_item_sections(attrs, self.context.get("project_id"))
+
         # Validate description content for security
         if "description_html" in attrs and attrs["description_html"]:
             is_valid, error_msg, sanitized_html = validate_html_content(attrs["description_html"])
@@ -208,6 +212,13 @@ class IssueCreateSerializer(BaseSerializer):
             ).exists()
         ):
             raise serializers.ValidationError("Estimate point is not valid please pass a valid estimate_point_id")
+
+        # points, time and cost of a work item with sub-work items come from their sum
+        point = attrs.get("estimate_point")
+        if point and self.instance and point.pk != self.instance.estimate_point_id:
+            summed = summed_value_rejection(self.instance, point.estimate)
+            if summed is not None:
+                raise serializers.ValidationError(summed)
 
         return attrs
 
@@ -948,12 +959,16 @@ class IssueLiteSerializer(DynamicBaseSerializer):
 
 class IssueDetailSerializer(IssueSerializer):
     description_html = serializers.CharField()
+    technical_notes_html = serializers.CharField()
+    agent_instructions_html = serializers.CharField()
     is_subscribed = serializers.BooleanField(read_only=True)
     is_intake = serializers.BooleanField(read_only=True)
 
     class Meta(IssueSerializer.Meta):
         fields = IssueSerializer.Meta.fields + [
             "description_html",
+            "technical_notes_html",
+            "agent_instructions_html",
             "is_subscribed",
             "is_intake",
         ]

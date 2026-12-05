@@ -7,6 +7,7 @@ from collections import defaultdict
 from datetime import datetime
 
 # Django imports
+from django.db import transaction
 from django.utils import timezone
 from django.db.models import Q
 
@@ -17,7 +18,7 @@ from rest_framework.permissions import IsAuthenticated
 
 # Module imports
 from .base import BaseAPIView
-from plane.app.permissions import ProjectBasePermission, ProjectEntityPermission
+from plane.app.permissions import ROLE as ALLOWED_ROLE, ProjectBasePermission, ProjectEntityPermission, allow_permission
 from plane.app.serializers import (
     ProjectTimeTrackingSettingSerializer,
     IssueWorklogSerializer,
@@ -27,12 +28,32 @@ from plane.db.models import (
     Project,
     Issue,
     ProjectMember,
+    Workspace,
     WorkspaceMember,
     ProjectTimeTrackingSetting,
     IssueWorklog,
+    IssueLogEvent,
 )
 from plane.db.models.project import ROLE
-from plane.billing.services.entitlements import time_tracking_rejection
+from plane.billing.services.entitlements import running_timer_indicator_rejection, time_tracking_rejection
+from plane.utils.running_timers import running_timers_visible_to
+from plane.utils.single_timer import lock_timers_of, running_timer_elsewhere
+from plane.utils.work_item_history import record_change, record_log
+
+
+def _record_logged_time(worklog, actor, verb, old=None, new=None, field="worklog"):
+    """Logged time changes what was spent on the work item, so it is part of its activity."""
+    record_change(
+        worklog.issue,
+        actor.pk,
+        field,
+        verb,
+        f"{verb} a time log",
+        old=old,
+        new=new,
+        old_id=worklog.pk,
+        new_id=worklog.pk,
+    )
 
 
 def _check_can_log_time(user, issue, setting, is_admin=False):
@@ -301,6 +322,7 @@ class IssueWorklogEndpoint(BaseAPIView):
             description=description,
             is_running=False,
         )
+        _record_logged_time(worklog, request.user, "created", new=worklog.duration_seconds)
 
         serializer = IssueWorklogSerializer(worklog)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
@@ -333,11 +355,23 @@ class IssueWorklogDetailEndpoint(BaseAPIView):
         if not (is_owner or is_admin):
             return Response({"error": "اجازه ویرایش این لاگ را ندارید."}, status=status.HTTP_403_FORBIDDEN)
 
+        old_duration, old_description = worklog.duration_seconds, worklog.description or ""
         if "duration_seconds" in request.data:
             worklog.duration_seconds = max(0, int(request.data["duration_seconds"]))
         if "description" in request.data:
             worklog.description = str(request.data["description"])
         worklog.save()
+        if worklog.duration_seconds != old_duration:
+            _record_logged_time(worklog, request.user, "updated", old=old_duration, new=worklog.duration_seconds)
+        if (worklog.description or "") != old_description:
+            _record_logged_time(
+                worklog,
+                request.user,
+                "updated",
+                old=old_description,
+                new=worklog.description or "",
+                field="worklog_description",
+            )
 
         serializer = IssueWorklogSerializer(worklog)
         return Response(serializer.data, status=status.HTTP_200_OK)
@@ -364,6 +398,10 @@ class IssueWorklogDetailEndpoint(BaseAPIView):
         if not (is_owner or is_admin):
             return Response({"error": "اجازه حذف این لاگ را ندارید."}, status=status.HTTP_403_FORBIDDEN)
 
+        duration = worklog.duration_seconds
+        if worklog.is_running and worklog.started_at:
+            duration += max(0, int((timezone.now() - worklog.started_at).total_seconds()))
+        _record_logged_time(worklog, request.user, "deleted", old=duration)
         worklog.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -373,6 +411,7 @@ class IssueTimerStartEndpoint(BaseAPIView):
 
     permission_classes = [ProjectEntityPermission]
 
+    @transaction.atomic
     def post(self, request, slug, project_id, issue_id):
         issue = Issue.objects.filter(pk=issue_id, project_id=project_id, workspace__slug=slug).first()
         if not issue:
@@ -399,6 +438,7 @@ class IssueTimerStartEndpoint(BaseAPIView):
         if not _check_can_log_time(request.user, issue, setting, is_admin=is_admin):
             return Response({"error": "شما مجاز به ثبت زمان روی این تسک نیستید."}, status=status.HTTP_403_FORBIDDEN)
 
+        lock_timers_of(request.user)
         now = timezone.now()
 
         # Check existing active (running or paused) timer on THIS issue
@@ -411,61 +451,52 @@ class IssueTimerStartEndpoint(BaseAPIView):
             .filter(Q(is_running=True) | Q(is_paused=True))
             .first()
         )
+        if existing_on_issue and existing_on_issue.is_running:
+            elapsed = existing_on_issue.duration_seconds
+            if existing_on_issue.started_at:
+                elapsed += max(0, int((now - existing_on_issue.started_at).total_seconds()))
+            started_at = existing_on_issue.started_at or now
+            return Response(
+                {
+                    "message": "تایمر هم‌اکنون برای این تسک فعال است.",
+                    "worklog_id": str(existing_on_issue.id),
+                    "elapsed_seconds": elapsed,
+                    "started_at": started_at.isoformat(),
+                    "is_running": True,
+                    "is_paused": False,
+                },
+                status=status.HTTP_200_OK,
+            )
+        # only one timer of a user runs at a time
+        active_timer = running_timer_elsewhere(request.user, issue, now)
+        if active_timer is not None:
+            return Response(
+                {
+                    "error": "Another timer is running. Stop it before starting this one.",
+                    "code": "timer_already_running",
+                    "active_timer": active_timer,
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
         if existing_on_issue:
-            if existing_on_issue.is_running:
-                elapsed = existing_on_issue.duration_seconds
-                if existing_on_issue.started_at:
-                    elapsed += max(0, int((now - existing_on_issue.started_at).total_seconds()))
-                return Response(
-                    {
-                        "message": "تایمر هم‌اکنون برای این تسک فعال است.",
-                        "worklog_id": str(existing_on_issue.id),
-                        "elapsed_seconds": elapsed,
-                        "started_at": existing_on_issue.started_at.isoformat() if existing_on_issue.started_at else now.isoformat(),
-                        "is_running": True,
-                        "is_paused": False,
-                    },
-                    status=status.HTTP_200_OK,
-                )
-            else:
-                # Resume paused timer
-                existing_on_issue.is_running = True
-                existing_on_issue.is_paused = False
-                existing_on_issue.started_at = now
-                existing_on_issue.save(update_fields=["is_running", "is_paused", "started_at"])
-                return Response(
-                    {
-                        "message": "تایمر با موفقیت ادامه یافت.",
-                        "worklog_id": str(existing_on_issue.id),
-                        "elapsed_seconds": existing_on_issue.duration_seconds,
-                        "started_at": now.isoformat(),
-                        "is_running": True,
-                        "is_paused": False,
-                    },
-                    status=status.HTTP_200_OK,
-                )
-
-        # Check overlap policy across other issues
-        other_running_timers = IssueWorklog.objects.filter(
-            user=request.user,
-            is_running=True,
-            deleted_at__isnull=True,
-        ).exclude(issue=issue)
-
-        if other_running_timers.exists():
-            # Check if overlap is allowed by setting or user exemption
-            is_overlap_allowed = setting.allow_overlap or setting.overlap_allowed_members.filter(id=request.user.id).exists()
-            if not is_overlap_allowed:
-                active_timer = other_running_timers.first()
-                return Response(
-                    {
-                        "error": "تایمر فعال دیگری در حال اجراست و طبق تنظیمات پروژه، هم‌پوشانی تایمر مجاز نیست.",
-                        "code": "timer_overlap_not_allowed",
-                        "active_issue_id": str(active_timer.issue_id),
-                        "active_issue_name": active_timer.issue.name,
-                    },
-                    status=status.HTTP_400_BAD_REQUEST,
-                )
+            # Resume paused timer
+            existing_on_issue.is_running = True
+            existing_on_issue.is_paused = False
+            existing_on_issue.started_at = now
+            existing_on_issue.save(update_fields=["is_running", "is_paused", "started_at"])
+            record_log(issue, request.user.pk, IssueLogEvent.TIMER_RESUMED)
+            return Response(
+                {
+                    "message": "تایمر با موفقیت ادامه یافت.",
+                    "worklog_id": str(existing_on_issue.id),
+                    "elapsed_seconds": existing_on_issue.duration_seconds,
+                    "started_at": now.isoformat(),
+                    "is_running": True,
+                    "is_paused": False,
+                },
+                status=status.HTTP_200_OK,
+            )
 
         # Create new running worklog
         worklog = IssueWorklog.objects.create(
@@ -480,6 +511,7 @@ class IssueTimerStartEndpoint(BaseAPIView):
             duration_seconds=0,
             description=request.data.get("description", ""),
         )
+        record_log(issue, request.user.pk, IssueLogEvent.TIMER_STARTED)
 
         return Response(
             {
@@ -536,6 +568,7 @@ class IssueTimerPauseEndpoint(BaseAPIView):
         worklog.is_paused = True
         worklog.started_at = None
         worklog.save(update_fields=["duration_seconds", "is_running", "is_paused", "started_at"])
+        record_log(worklog.issue, request.user.pk, IssueLogEvent.TIMER_PAUSED)
 
         return Response(
             {
@@ -584,6 +617,8 @@ class IssueTimerStopEndpoint(BaseAPIView):
             worklog.description = str(description)
 
         worklog.save()
+        # stopping is what turns a timer into logged time
+        _record_logged_time(worklog, request.user, "created", new=worklog.duration_seconds)
 
         serializer = IssueWorklogSerializer(worklog)
         return Response(serializer.data, status=status.HTTP_200_OK)
@@ -608,6 +643,7 @@ class IssueTimerCancelEndpoint(BaseAPIView):
         if not worklog:
             return Response({"error": "تایمر فعالی یافت نشد."}, status=status.HTTP_404_NOT_FOUND)
 
+        record_log(worklog.issue, request.user.pk, IssueLogEvent.TIMER_CANCELLED)
         worklog.delete()
         return Response({"message": "تایمر با موفقیت لغو و حذف شد."}, status=status.HTTP_200_OK)
 
@@ -670,3 +706,15 @@ class WorkspaceActiveTimerEndpoint(BaseAPIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+class WorkspaceRunningTimersEndpoint(BaseAPIView):
+    """Who is tracking time right now, on the work items the user can see."""
+
+    @allow_permission([ALLOWED_ROLE.ADMIN, ALLOWED_ROLE.MEMBER, ALLOWED_ROLE.GUEST], level="WORKSPACE")
+    def get(self, request, slug):
+        workspace = Workspace.objects.get(slug=slug)
+        rejection = running_timer_indicator_rejection(workspace)
+        if rejection is not None:
+            return Response(rejection, status=status.HTTP_403_FORBIDDEN)
+        return Response({"timers": running_timers_visible_to(request.user, workspace)}, status=status.HTTP_200_OK)

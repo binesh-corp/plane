@@ -23,6 +23,8 @@ type Props = {
   isOpen: boolean;
   onClose: () => void;
   data?: IModule;
+  /** Preset parent when adding a child module. */
+  defaultParentId?: string;
   workspaceSlug: string;
   projectId: string;
 };
@@ -36,7 +38,7 @@ const defaultValues: Partial<IModule> = {
 };
 
 export const CreateUpdateModuleModal = observer(function CreateUpdateModuleModal(props: Props) {
-  const { isOpen, onClose, data, workspaceSlug, projectId } = props;
+  const { isOpen, onClose, data, defaultParentId, workspaceSlug, projectId } = props;
   // states
   const [activeProject, setActiveProject] = useState<string | null>(null);
   // plane hooks
@@ -67,12 +69,18 @@ export const CreateUpdateModuleModal = observer(function CreateUpdateModuleModal
           title: "Success!",
           message: "Module created successfully.",
         });
+        return null;
       })
       .catch((err) => {
         setToast({
           type: "error",
           title: "Error!",
-          message: err?.detail ?? err?.error ?? "Module could not be created. Please try again.",
+          message:
+            err?.detail ??
+            err?.error ??
+            err?.parent?.[0] ??
+            err?.level?.[0] ??
+            "Module could not be created. Please try again.",
         });
       });
   };
@@ -90,12 +98,18 @@ export const CreateUpdateModuleModal = observer(function CreateUpdateModuleModal
           title: "Success!",
           message: "Module updated successfully.",
         });
+        return null;
       })
       .catch((err) => {
         setToast({
           type: "error",
           title: "Error!",
-          message: err?.detail ?? err?.error ?? "Module could not be updated. Please try again.",
+          message:
+            err?.detail ??
+            err?.error ??
+            err?.parent?.[0] ??
+            err?.level?.[0] ??
+            "Module could not be updated. Please try again.",
         });
       });
   };
@@ -151,6 +165,7 @@ export const CreateUpdateModuleModal = observer(function CreateUpdateModuleModal
           projectId={activeProject ?? ""}
           setActiveProject={setActiveProject}
           data={data}
+          defaultParentId={defaultParentId}
           isMobile={isMobile}
         />
       </DialogContent>

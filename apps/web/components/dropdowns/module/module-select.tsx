@@ -13,6 +13,7 @@ import type { ModuleOption } from "@plane/blocks/property-select";
 import type { SelectPaginationParams, SelectTooltip, SelectTooltipOverride, SelectVariant } from "@plane/blocks/select";
 import { useTranslation } from "@plane/i18n";
 import type { IModule, TPaginatedResponse } from "@plane/types";
+import { getModulePath, sortModulesAsTree } from "@plane/utils";
 // hooks
 import { useModule } from "@/hooks/store/use-module";
 
@@ -60,7 +61,14 @@ export const ModuleSelect = observer(function ModuleSelect(props: ModuleSelectWe
   // router params
   const { workspaceSlug } = useParams();
   // store hooks
-  const { getProjectModuleIds, getModuleById, fetchModules } = useModule();
+  const {
+    getProjectModuleIds,
+    getModuleById,
+    getAllProjectModules,
+    getVisibleModuleLevels,
+    isModuleHidden,
+    fetchModules,
+  } = useModule();
   // translation
   const { t } = useTranslation();
   const resolvedTooltip = useMemo<SelectTooltipOverride | undefined>(() => {
@@ -72,6 +80,21 @@ export const ModuleSelect = observer(function ModuleSelect(props: ModuleSelectWe
     };
   }, [tooltip, t]);
 
+  const isMultiple = !!props.multiple;
+  // pickers show where a module sits in the tree; breadcrumb navigation keeps the bare name
+  const toTreeOption = useCallback(
+    (module: IModule): ModuleOption => {
+      if (!isMultiple) return toOption(module);
+      const byId = Object.fromEntries(getAllProjectModules(module.project_id).map((m) => [m.id, m]));
+      const path = getModulePath(module.id, byId, getVisibleModuleLevels(module.project_id)) || module.name;
+      return {
+        id: module.id,
+        name: isModuleHidden(module.id) ? `${path} (${t("module.hierarchy.hidden")})` : path,
+      };
+    },
+    [isMultiple, getAllProjectModules, getVisibleModuleLevels, isModuleHidden, t]
+  );
+
   const getValues = useCallback(
     async ({ search }: SelectPaginationParams): Promise<TPaginatedResponse<ModuleOption[]>> => {
       if (!workspaceSlug || !projectId) return { results: [] };
@@ -81,14 +104,25 @@ export const ModuleSelect = observer(function ModuleSelect(props: ModuleSelectWe
         moduleIds = getProjectModuleIds(projectId);
       }
       const query = search?.trim().toLowerCase();
-      const results = (moduleIds ?? [])
+      const listed = (moduleIds ?? [])
         .map((moduleId) => getModuleById(moduleId))
-        .filter((module): module is IModule => !!module)
-        .filter((module) => !query || module.name.toLowerCase().includes(query))
-        .map(toOption);
+        .filter((module): module is IModule => !!module);
+      const byId = Object.fromEntries(getAllProjectModules(projectId).map((m) => [m.id, m]));
+      const results = sortModulesAsTree(listed, byId, getVisibleModuleLevels(projectId))
+        .map(toTreeOption)
+        .filter((option) => !query || option.name.toLowerCase().includes(query));
       return { results, next_page_results: false };
     },
-    [workspaceSlug, projectId, getProjectModuleIds, fetchModules, getModuleById]
+    [
+      workspaceSlug,
+      projectId,
+      getProjectModuleIds,
+      fetchModules,
+      getModuleById,
+      getAllProjectModules,
+      getVisibleModuleLevels,
+      toTreeOption,
+    ]
   );
 
   if (!props.multiple) {
@@ -113,7 +147,7 @@ export const ModuleSelect = observer(function ModuleSelect(props: ModuleSelectWe
   // Ruling 46: keep every selected id, even one whose module is not loaded, so none drops out of `onChange`.
   const selectedMulti: ModuleOption[] = props.value.map((id) => {
     const module = getModuleById(id);
-    return module ? toOption(module) : { id, name: id };
+    return module ? toTreeOption(module) : { id, name: id };
   });
 
   return (

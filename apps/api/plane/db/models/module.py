@@ -64,6 +64,12 @@ class ModuleStatus(models.TextChoices):
     CANCELLED = "cancelled"
 
 
+class ModuleLevel(models.TextChoices):
+    EPIC = "epic", "Epic"
+    STORY = "story", "Story"
+    FEATURE = "feature", "Feature"
+
+
 class Module(ProjectBaseModel):
     name = models.CharField(max_length=255, verbose_name="Module Name")
     description = models.TextField(verbose_name="Module Description", blank=True)
@@ -97,6 +103,9 @@ class Module(ProjectBaseModel):
     external_id = models.CharField(max_length=255, blank=True, null=True)
     archived_at = models.DateTimeField(null=True)
     logo_props = models.JSONField(default=dict)
+    level = models.CharField(max_length=20, choices=ModuleLevel.choices, default=ModuleLevel.FEATURE)
+    # SET_NULL on purpose: the soft delete task follows CASCADE and would take the whole subtree.
+    parent = models.ForeignKey("self", on_delete=models.SET_NULL, related_name="children", null=True, blank=True)
 
     class Meta:
         unique_together = ["name", "project", "deleted_at"]
@@ -110,6 +119,7 @@ class Module(ProjectBaseModel):
         verbose_name = "Module"
         verbose_name_plural = "Modules"
         db_table = "modules"
+        indexes = [models.Index(fields=["project", "parent"], name="module_project_parent_idx")]
         ordering = ("-created_at",)
 
     def save(self, *args, **kwargs):

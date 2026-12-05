@@ -67,7 +67,25 @@
         },
         "leave_input_label": "続行するには、このワークスペースの名前を入力してください。",
         "description": "このワークスペースへのアクセスを管理します。",
-        "leave_title": "ワークスペースから退出しますか？"
+        "leave_title": "ワークスペースから退出しますか？",
+        "hourly_rate": {
+          "title": "時間単価",
+          "set": "単価を設定",
+          "not_set": "未設定",
+          "modal_title": "{name}さんの時間単価",
+          "modal_description": "記録された時間は、記録日に有効な単価で金額に換算されます。",
+          "amount": "1 時間あたりの金額",
+          "currency": "通貨",
+          "effective_from": "適用開始日",
+          "save": "単価を保存",
+          "history": "単価の履歴",
+          "empty": "単価は設定されていません。",
+          "current": "現在",
+          "remove": "単価を削除",
+          "clear_all": "すべての単価を消去",
+          "confirm_clear": "すべて消去することを確定",
+          "error": "単価を保存できませんでした。"
+        }
       },
       "billing_and_plans": {
         "heading": "請求とプラン",

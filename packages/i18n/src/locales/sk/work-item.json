@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "otvoril(a) túto pracovnú položku",
+      "timer_started": "spustil(a) časovač",
+      "timer_resumed": "obnovil(a) časovač",
+      "timer_paused": "pozastavil(a) časovač",
+      "timer_cancelled": "zrušil(a) časovač",
+      "subscribed": "začal(a) odoberať túto pracovnú položku",
+      "unsubscribed": "prestal(a) odoberať túto pracovnú položku",
+      "subscriber_added": "pridal(a) používateľa {name} medzi odberateľov",
+      "subscriber_removed": "odstránil(a) používateľa {name} z odberateľov",
+      "reaction_added": "pridal(a) reakciu {value}",
+      "reaction_removed": "odstránil(a) reakciu {value}",
+      "vote_added": "hlasoval(a) za túto pracovnú položku",
+      "vote_removed": "odstránil(a) hlas",
+      "comment_edited": "upravil(a) komentár",
+      "comment_deleted": "odstránil(a) komentár",
+      "draft_updated": "aktualizoval(a) koncept"
+    },
+    "history_change": {
+      "worklog_created": "zaznamenal(a) {value}",
+      "worklog_updated": "zmenil(a) zaznamenaný čas z {old} na {new}",
+      "worklog_deleted": "odstránil(a) časový záznam {value}",
+      "worklog_description": "aktualizoval(a) poznámku časového záznamu",
+      "estimate_value_set": "nastavil(a) odhad {name} na {value}",
+      "estimate_value_removed": "odstránil(a) odhad {name} ({value})",
+      "spend_set": "nastavil(a) vynaložené {name} na {value}",
+      "spend_removed": "odstránil(a) vynaložené {name} ({value})",
+      "technical_notes": "aktualizoval(a) technické poznámky",
+      "agent_instructions": "aktualizoval(a) pokyny pre agenta"
+    },
     "label": "{count, plural, one {Pracovná položka} few {Pracovné položky} other {Pracovných položiek}}",
     "all": "Všetky pracovné položky",
     "edit": "Upraviť pracovnú položku",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "Táto pracovná položka je archivovaná. Ak chcete vykonať zmeny, obnovte ju.",
     "updated_time_ago": "Aktualizované {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Technické poznámky",
+        "placeholder": "Pridajte technické detaily, architektúru, API"
+      },
+      "agent_instructions": {
+        "label": "Pokyny pre agenta",
+        "placeholder": "Pravidlá, ktorými sa agent musí pri tejto pracovnej položke riadiť"
+      }
+    },
+    "time_log": {
+      "start": "Spustiť časovač",
+      "resume": "Pokračovať",
+      "pause": "Pozastaviť",
+      "stop": "Zastaviť",
+      "log_time": "Zapísať čas",
+      "running": "Beží",
+      "paused": "Pozastavené",
+      "by_date": "Podľa dátumu",
+      "by_member": "Podľa člena",
+      "all_entries": "Všetky záznamy",
+      "empty": "Zatiaľ nie je zapísaný žiadny čas.",
+      "delete_entry": "Odstrániť záznam času",
+      "delete_confirm": "Naozaj chcete odstrániť tento záznam času?",
+      "no_note": "Bez poznámky",
+      "stop_title": "Uložiť reláciu časovača",
+      "active_timers": "Aktívne časovače",
+      "discard": "Zahodiť časovač",
+      "discard_confirm": "Čas z tejto relácie sa neuloží.",
+      "tracked_by": "Meria čas: {names}",
+      "switch_title": "Beží iný časovač",
+      "switch_message": "Časovač pri položke {workItem} stále beží; ak chcete merať čas pri tejto položke, zastavte ho.",
+      "switch_confirm": "Zastaviť a spustiť",
+      "session_duration": "Dĺžka relácie",
+      "note": "Poznámka (voliteľné)",
+      "note_placeholder": "Popíšte vykonanú prácu",
+      "manual_title": "Ručný zápis času",
+      "hours": "Hodiny",
+      "minutes": "Minúty",
+      "action_error": "Sledovanie času sa nepodarilo aktualizovať. Skúste to znova.",
+      "load_error": "Záznamy času sa nepodarilo načítať."
+    },
+    "estimate_rollup_hint": "Súčet z podradených pracovných položiek",
+    "estimate_and_spend": "Odhad a čerpanie",
+    "spend": "Vyčerpané",
     "description_load_failed": "Popis sa nepodarilo načítať.",
     "assignee_count": "{count, plural, one {# priradený} few {# priradení} many {# priradeného} other {# priradených}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {# hlas dole} few {# hlasy dole} many {# hlasu dole} other {# hlasov dole}}",
       "no_upvotes": "Zatiaľ žiadne hlasy hore",
       "no_downvotes": "Zatiaľ žiadne hlasy dole"
-    }
+    },
+    "spend_auto": "Vypočítané z vykázaného času: {amount}",
+    "spend_uncovered": "Nezahrnuté: {hours} h vykázaného času bez hodinovej sadzby v tejto mene"
   },
   "sub_work_item": {
     "update": {

@@ -67,7 +67,25 @@
         },
         "leave_input_label": "Pro pokračování zadejte název tohoto pracovního prostoru.",
         "description": "Spravujte přístup k tomuto pracovnímu prostoru.",
-        "leave_title": "Opustit pracovní prostor?"
+        "leave_title": "Opustit pracovní prostor?",
+        "hourly_rate": {
+          "title": "Hodinová sazba",
+          "set": "Nastavit sazbu",
+          "not_set": "Nenastaveno",
+          "modal_title": "Hodinová sazba uživatele {name}",
+          "modal_description": "Vykázaný čas se oceňuje sazbou platnou v den, kdy byl vykázán.",
+          "amount": "Částka za hodinu",
+          "currency": "Měna",
+          "effective_from": "Platí od",
+          "save": "Uložit sazbu",
+          "history": "Historie sazeb",
+          "empty": "Žádná sazba není nastavena.",
+          "current": "Aktuální",
+          "remove": "Odebrat sazbu",
+          "clear_all": "Smazat všechny sazby",
+          "confirm_clear": "Potvrdit smazání všech",
+          "error": "Sazbu se nepodařilo uložit."
+        }
       },
       "billing_and_plans": {
         "heading": "Fakturace a plány",

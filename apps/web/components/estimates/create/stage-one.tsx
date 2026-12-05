@@ -6,25 +6,36 @@
 
 import { InfoOutline } from "@makeplane/propel/icons";
 // plane imports
-import { EEstimateSystem, ESTIMATE_SYSTEMS } from "@plane/constants";
+import { EEstimateSystem, ESTIMATE_CURRENCIES, ESTIMATE_SYSTEMS, ESTIMATE_TIME_UNITS } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { Tooltip } from "@makeplane/propel/components/tooltip";
-import type { TEstimateSystemKeys } from "@plane/types";
+import { SelectField } from "@makeplane/propel/components/select-field";
+import type { TEstimateCurrency, TEstimateSystemKeys, TEstimateTimeUnit } from "@plane/types";
 // helpers
-import { isEstimateSystemEnabled } from "./helper";
-import { convertMinutesToHoursMinutesString } from "@plane/utils";
+import { formatEstimateValue } from "@plane/utils";
+import { useParams } from "next/navigation";
+import { useEnabledEstimateSystems } from "./helper";
 // components
 import { UpgradeBadge } from "@/components/workspace/upgrade-badge";
 import { RadioInput } from "../radio-select";
 
 type TEstimateCreateStageOne = {
   estimateSystem: TEstimateSystemKeys;
+  /** Systems the project can still add, one estimate per type. */
+  availableSystems: TEstimateSystemKeys[];
   handleEstimateSystem: (value: TEstimateSystemKeys) => void;
   handleEstimatePoints: (value: string) => void;
+  currency: TEstimateCurrency;
+  handleCurrency: (value: TEstimateCurrency) => void;
+  timeUnit: TEstimateTimeUnit;
+  handleTimeUnit: (value: TEstimateTimeUnit) => void;
 };
 
 export function EstimateCreateStageOne(props: TEstimateCreateStageOne) {
-  const { estimateSystem, handleEstimateSystem, handleEstimatePoints } = props;
+  const { estimateSystem, handleEstimateSystem, handleEstimatePoints, currency, handleCurrency } = props;
+  const { timeUnit, handleTimeUnit, availableSystems } = props;
+  const { workspaceSlug } = useParams();
+  const isEstimateSystemEnabled = useEnabledEstimateSystems(workspaceSlug?.toString());
 
   // i18n
   const { t } = useTranslation();
@@ -39,7 +50,7 @@ export function EstimateCreateStageOne(props: TEstimateCreateStageOne) {
           options={Object.keys(ESTIMATE_SYSTEMS)
             .map((system) => {
               const currentSystem = system as TEstimateSystemKeys;
-              const isEnabled = isEstimateSystemEnabled(currentSystem);
+              const isEnabled = isEstimateSystemEnabled(currentSystem) && availableSystems.includes(currentSystem);
               if (!isEnabled) return null;
               return {
                 label: !ESTIMATE_SYSTEMS[currentSystem]?.is_available ? (
@@ -72,6 +83,40 @@ export function EstimateCreateStageOne(props: TEstimateCreateStageOne) {
           onChange={(value) => handleEstimateSystem(value as TEstimateSystemKeys)}
         />
       </div>
+      {estimateSystem === EEstimateSystem.TIME && (
+        <div className="w-60">
+          <SelectField<TEstimateTimeUnit>
+            label={t("project_settings.estimates.create.time_unit")}
+            size="lg"
+            value={timeUnit}
+            onValueChange={(value) => {
+              if (value) handleTimeUnit(value);
+            }}
+            options={ESTIMATE_TIME_UNITS.map((unit) => ({
+              value: unit,
+              label: t(`project_settings.estimates.time_units.${unit}`),
+            }))}
+            itemToStringLabel={(unit) => t(`project_settings.estimates.time_units.${unit}`)}
+          />
+        </div>
+      )}
+      {estimateSystem === EEstimateSystem.COST && (
+        <div className="w-60">
+          <SelectField<TEstimateCurrency>
+            label={t("project_settings.estimates.create.currency")}
+            size="lg"
+            value={currency}
+            onValueChange={(value) => {
+              if (value) handleCurrency(value);
+            }}
+            options={ESTIMATE_CURRENCIES.map((code) => ({
+              value: code,
+              label: t(`project_settings.estimates.currencies.${code}`),
+            }))}
+            itemToStringLabel={(code) => t(`project_settings.estimates.currencies.${code}`)}
+          />
+        </div>
+      )}
       {ESTIMATE_SYSTEMS[estimateSystem]?.is_available && !ESTIMATE_SYSTEMS[estimateSystem]?.is_ee && (
         <>
           <div className="space-y-1.5">
@@ -106,9 +151,7 @@ export function EstimateCreateStageOne(props: TEstimateCreateStageOne) {
                     <p className="text-caption-sm-regular text-tertiary">
                       {currentEstimateSystem.templates[name]?.values
                         ?.map((template) =>
-                          estimateSystem === (EEstimateSystem.TIME as TEstimateSystemKeys)
-                            ? convertMinutesToHoursMinutesString(Number(template.value)).trim()
-                            : template.value
+                          formatEstimateValue(template.value, { type: estimateSystem, currency, time_unit: timeUnit })
                         )
                         ?.join(", ")}
                     </p>

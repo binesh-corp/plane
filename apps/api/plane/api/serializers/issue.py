@@ -27,10 +27,12 @@ from plane.db.models import (
     User,
     EstimatePoint,
 )
+from plane.utils.estimate_rollup import summed_value_rejection
 from plane.utils.content_validator import (
     validate_html_content,
     validate_binary_data,
 )
+from plane.utils.work_item_sections import validate_work_item_sections
 from plane.utils.issue_blocking import validate_state_transition_allowed
 
 from .base import BaseSerializer
@@ -110,6 +112,8 @@ class IssueSerializer(BaseSerializer):
             raise serializers.ValidationError("Invalid HTML passed")
 
         # Validate description content for security
+        validate_work_item_sections(data, self.context.get("project_id"))
+
         if data.get("description_html"):
             is_valid, error_msg, sanitized_html = validate_html_content(data["description_html"])
             if not is_valid:
@@ -183,6 +187,13 @@ class IssueSerializer(BaseSerializer):
             ).exists()
         ):
             raise serializers.ValidationError("Estimate point is not valid please pass a valid estimate_point_id")
+
+        # points, time and cost of a work item with sub-work items come from their sum
+        point = data.get("estimate_point")
+        if point and self.instance and point.pk != self.instance.estimate_point_id:
+            summed = summed_value_rejection(self.instance, point.estimate)
+            if summed is not None:
+                raise serializers.ValidationError(summed)
 
         return data
 

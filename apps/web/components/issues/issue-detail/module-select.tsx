@@ -10,6 +10,7 @@ import { useTranslation } from "@plane/i18n";
 import { cn } from "@plane/utils";
 // components
 import { ModuleSelect } from "@/components/dropdowns/module/module-select";
+import { InheritedModule } from "./inherited-module";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // types
@@ -74,7 +75,7 @@ export const IssueModuleSelect = observer(function IssueModuleSelect(props: TIss
   );
 
   return (
-    <div className={cn("flex h-full w-full grow items-center gap-1", className)}>
+    <div className={cn("flex h-full w-full grow flex-col justify-center gap-1", className)}>
       <ModuleSelect
         multiple
         projectId={projectId}
@@ -86,6 +87,14 @@ export const IssueModuleSelect = observer(function IssueModuleSelect(props: TIss
         placeholder={t("module.no_module")}
         tooltip
       />
+      {moduleIds.length === 0 && issue?.parent_id && (
+        <InheritedModule
+          workspaceSlug={workspaceSlug}
+          projectId={projectId}
+          issueId={issueId}
+          parentId={issue.parent_id}
+        />
+      )}
     </div>
   );
 });

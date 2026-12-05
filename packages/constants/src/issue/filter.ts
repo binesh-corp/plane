@@ -313,6 +313,7 @@ export enum EActivityFilterType {
   COMMENT = "COMMENT",
   STATE = "STATE",
   ASSIGNEE = "ASSIGNEE",
+  LOG = "LOG",
   DEFAULT = "DEFAULT",
 }
 
@@ -333,6 +334,9 @@ export const ACTIVITY_FILTER_TYPE_OPTIONS: Record<TActivityFilterOptionsKey, { l
   [EActivityFilterType.ASSIGNEE]: {
     labelTranslationKey: "common.assignee",
   },
+  [EActivityFilterType.LOG]: {
+    labelTranslationKey: "common.log",
+  },
 };
 
 export type TActivityFilterOption = {
@@ -347,15 +351,24 @@ export const defaultActivityFilters: TActivityFilters[] = [
   EActivityFilterType.COMMENT,
   EActivityFilterType.STATE,
   EActivityFilterType.ASSIGNEE,
+  EActivityFilterType.LOG,
 ];
+
+/** Filters that list changes made to a work item. */
+const CHANGE_FILTERS = new Set<TActivityFilters>([
+  EActivityFilterType.ACTIVITY,
+  EActivityFilterType.STATE,
+  EActivityFilterType.ASSIGNEE,
+]);
 
 export const filterActivityOnSelectedFilters = (
   activity: TIssueActivityComment[],
   filters: TActivityFilters[]
 ): TIssueActivityComment[] =>
-  activity.filter((activity) => {
-    if (activity.activity_type === EActivityFilterType.DEFAULT) return true;
-    return filters.includes(activity.activity_type as TActivityFilters);
+  activity.filter((item) => {
+    // the creation entry belongs to the changes, so it must not show up among comments or the log
+    if (item.activity_type === EActivityFilterType.DEFAULT) return filters.some((filter) => CHANGE_FILTERS.has(filter));
+    return filters.includes(item.activity_type as TActivityFilters);
   });
 
 export const ENABLE_ISSUE_DEPENDENCIES = false;

@@ -174,6 +174,8 @@ class WorkspaceDraftIssueViewSet(BaseViewSet):
                     "updated_by",
                     "type_id",
                     "description_html",
+                    "technical_notes_html",
+                    "agent_instructions_html",
                 )
                 .first()
             )

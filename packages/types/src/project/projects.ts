@@ -28,6 +28,9 @@ export interface IPartialProject {
   cycle_view: boolean;
   issue_views_view: boolean;
   module_view: boolean;
+  module_epic_enabled?: boolean;
+  module_story_enabled?: boolean;
+  module_feature_enabled?: boolean;
   page_view: boolean;
   inbox_view: boolean;
   guest_view_all_features?: boolean;

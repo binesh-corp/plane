@@ -7,13 +7,20 @@
 import { useEffect, useMemo, useState } from "react";
 import { observer } from "mobx-react";
 // plane imports
-import { EEstimateSystem, ESTIMATE_SYSTEMS } from "@plane/constants";
+import { EEstimateSystem, ESTIMATE_SYSTEM_ORDER, ESTIMATE_SYSTEMS } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
 import { Button } from "@makeplane/propel/components/button";
 import { IconButton } from "@makeplane/propel/components/icon-button";
 import { ChevronLeftOutline } from "@makeplane/propel/icons";
 import { setToast } from "@plane/blocks/toast";
-import type { IEstimateFormData, TEstimateSystemKeys, TEstimatePointsObject, TEstimateTypeError } from "@plane/types";
+import type {
+  IEstimateFormData,
+  TEstimateCurrency,
+  TEstimateSystemKeys,
+  TEstimateTimeUnit,
+  TEstimatePointsObject,
+  TEstimateTypeError,
+} from "@plane/types";
 import {
   Dialog,
   DialogActions,
@@ -42,10 +49,17 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
   // props
   const { workspaceSlug, projectId, isOpen, handleClose } = props;
   // hooks
-  const { createEstimate } = useProjectEstimates();
+  const { createEstimate, activeEstimateIdsByProjectId, estimateById } = useProjectEstimates();
+  const usedSystems = new Set(activeEstimateIdsByProjectId(projectId).map((id) => estimateById(id)?.type));
+  const availableSystems = ESTIMATE_SYSTEM_ORDER.map((system) => system as TEstimateSystemKeys).filter(
+    (system) => !usedSystems.has(system)
+  );
+  const defaultSystem = availableSystems[0] ?? EEstimateSystem.POINTS;
   const { t } = useTranslation();
   // states
   const [estimateSystem, setEstimateSystem] = useState<TEstimateSystemKeys>(EEstimateSystem.POINTS);
+  const [currency, setCurrency] = useState<TEstimateCurrency>("IRR");
+  const [timeUnit, setTimeUnit] = useState<TEstimateTimeUnit>("hour");
   const [estimatePoints, setEstimatePoints] = useState<TEstimatePointsObject[] | undefined>(undefined);
   const [estimatePointError, setEstimatePointError] = useState<TEstimateTypeError>(undefined);
   const [buttonLoader, setButtonLoader] = useState(false);
@@ -72,10 +86,14 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
 
   useEffect(() => {
     if (isOpen) {
-      setEstimateSystem(EEstimateSystem.POINTS);
+      setEstimateSystem(defaultSystem);
+      setCurrency("IRR");
+      setTimeUnit("hour");
       setEstimatePoints(undefined);
       setEstimatePointError([]);
     }
+    // reset only when the dialog opens, not when the list of free systems changes under it
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen]);
 
   const validateEstimatePointError = () => {
@@ -105,6 +123,8 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
           estimate: {
             name: ESTIMATE_SYSTEMS[estimateSystem]?.name,
             type: estimateSystem,
+            currency: estimateSystem === EEstimateSystem.COST ? currency : "",
+            time_unit: estimateSystem === EEstimateSystem.TIME ? timeUnit : "",
             last_used: true,
           },
           estimate_points: estimatePoints,
@@ -175,7 +195,6 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
                   aria-label={t("common.go_back")}
                   icon={<ChevronLeftOutline />}
                   onClick={() => {
-                    setEstimateSystem(EEstimateSystem.POINTS);
                     handleUpdatePoints(undefined);
                   }}
                 />
@@ -195,7 +214,12 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
             {!estimatePoints && (
               <EstimateCreateStageOne
                 estimateSystem={estimateSystem}
+                availableSystems={availableSystems}
                 handleEstimateSystem={setEstimateSystem}
+                currency={currency}
+                handleCurrency={setCurrency}
+                timeUnit={timeUnit}
+                handleTimeUnit={setTimeUnit}
                 handleEstimatePoints={(templateType: string) =>
                   handleUpdatePoints(ESTIMATE_SYSTEMS[estimateSystem].templates[templateType].values)
                 }
@@ -207,6 +231,8 @@ export const CreateEstimateModal = observer(function CreateEstimateModal(props: 
                 projectId={projectId}
                 estimateId={undefined}
                 estimateType={estimateSystem}
+                currency={currency}
+                timeUnit={timeUnit}
                 estimatePoints={estimatePoints}
                 setEstimatePoints={setEstimatePoints}
                 estimatePointError={estimatePointError}

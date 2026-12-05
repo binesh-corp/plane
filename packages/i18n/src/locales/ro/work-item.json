@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "a deschis acest element de lucru",
+      "timer_started": "a pornit un cronometru",
+      "timer_resumed": "a reluat un cronometru",
+      "timer_paused": "a pus un cronometru în pauză",
+      "timer_cancelled": "a anulat un cronometru",
+      "subscribed": "s-a abonat la acest element de lucru",
+      "unsubscribed": "s-a dezabonat de la acest element de lucru",
+      "subscriber_added": "a adăugat pe {name} la abonați",
+      "subscriber_removed": "a eliminat pe {name} dintre abonați",
+      "reaction_added": "a adăugat reacția {value}",
+      "reaction_removed": "a eliminat reacția {value}",
+      "vote_added": "a votat acest element de lucru",
+      "vote_removed": "a eliminat un vot",
+      "comment_edited": "a editat un comentariu",
+      "comment_deleted": "a șters un comentariu",
+      "draft_updated": "a actualizat ciorna"
+    },
+    "history_change": {
+      "worklog_created": "a înregistrat {value}",
+      "worklog_updated": "a schimbat timpul înregistrat din {old} în {new}",
+      "worklog_deleted": "a șters o înregistrare de timp de {value}",
+      "worklog_description": "a actualizat nota unei înregistrări de timp",
+      "estimate_value_set": "a setat estimarea {name} la {value}",
+      "estimate_value_removed": "a eliminat estimarea {name} ({value})",
+      "spend_set": "a setat consumul {name} la {value}",
+      "spend_removed": "a eliminat consumul {name} ({value})",
+      "technical_notes": "a actualizat notele tehnice",
+      "agent_instructions": "a actualizat instrucțiunile agentului"
+    },
     "label": "{count, plural, one {Activitate} other {Activități}}",
     "all": "Toate activitățile",
     "edit": "Editează activitatea",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "Această activitate este arhivată. Restaurați-o pentru a face modificări.",
     "updated_time_ago": "Actualizat {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Note tehnice",
+        "placeholder": "Adăugați detalii tehnice, arhitectură, API-uri"
+      },
+      "agent_instructions": {
+        "label": "Instrucțiuni pentru agent",
+        "placeholder": "Reguli pe care agentul trebuie să le respecte pentru acest element de lucru"
+      }
+    },
+    "time_log": {
+      "start": "Pornește cronometrul",
+      "resume": "Reia",
+      "pause": "Pauză",
+      "stop": "Oprește",
+      "log_time": "Înregistrează timp",
+      "running": "Rulează",
+      "paused": "În pauză",
+      "by_date": "După dată",
+      "by_member": "După membru",
+      "all_entries": "Toate înregistrările",
+      "empty": "Nu s-a înregistrat încă timp.",
+      "delete_entry": "Șterge înregistrarea de timp",
+      "delete_confirm": "Sigur doriți să ștergeți această înregistrare de timp?",
+      "no_note": "Fără notă",
+      "stop_title": "Salvează sesiunea cronometrului",
+      "active_timers": "Cronometre active",
+      "discard": "Renunță la cronometru",
+      "discard_confirm": "Timpul acestei sesiuni nu va fi salvat.",
+      "tracked_by": "Înregistrează timp: {names}",
+      "switch_title": "Rulează alt cronometru",
+      "switch_message": "Cronometrul pentru {workItem} încă rulează; oprește-l pentru a înregistra timp pe acest element de lucru.",
+      "switch_confirm": "Oprește și pornește",
+      "session_duration": "Durata sesiunii",
+      "note": "Notă (opțional)",
+      "note_placeholder": "Descrieți munca efectuată",
+      "manual_title": "Înregistrează timp manual",
+      "hours": "Ore",
+      "minutes": "Minute",
+      "action_error": "Monitorizarea timpului nu a putut fi actualizată. Încercați din nou.",
+      "load_error": "Înregistrările de timp nu au putut fi încărcate."
+    },
+    "estimate_rollup_hint": "Însumat din subelementele de lucru",
+    "estimate_and_spend": "Estimare și consum",
+    "spend": "Consumat",
     "description_load_failed": "Descrierea nu a putut fi încărcată.",
     "assignee_count": "{count, plural, one {# responsabil} few {# responsabili} other {# de responsabili}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {# vot negativ} few {# voturi negative} other {# de voturi negative}}",
       "no_upvotes": "Încă nu există voturi pozitive",
       "no_downvotes": "Încă nu există voturi negative"
-    }
+    },
+    "spend_auto": "Calculat din timpul înregistrat: {amount}",
+    "spend_uncovered": "Neinclus: {hours} h de timp înregistrat fără tarif orar în această monedă"
   },
   "sub_work_item": {
     "update": {

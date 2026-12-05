@@ -21,7 +21,6 @@ import { cn } from "@plane/utils";
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import useKeypress from "@/hooks/use-keypress";
 import usePeekOverviewOutsideClickDetector from "@/hooks/use-peek-overview-outside-click";
-import { IssueTimeTracking } from "@/components/time-tracking/issue-time-tracking";
 // local imports
 import type { TIssueOperations } from "../issue-detail";
 import { IssueActivity } from "../issue-detail/issue-activity";
@@ -231,15 +230,6 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
                       />
                     </div>
 
-                    <div className="py-2">
-                      <IssueTimeTracking
-                        workspaceSlug={workspaceSlug}
-                        projectId={projectId}
-                        issueId={issueId}
-                        disabled={disabled || is_archived}
-                      />
-                    </div>
-
                     <IssueDetailWidgets
                       workspaceSlug={workspaceSlug}
                       projectId={projectId}
@@ -279,15 +269,6 @@ export const IssueView = observer(function IssueView(props: IIssueView) {
                           isSubmitting={isSubmitting}
                           setIsSubmitting={(value) => setIsSubmitting(value)}
                         />
-
-                        <div className="py-2">
-                          <IssueTimeTracking
-                            workspaceSlug={workspaceSlug}
-                            projectId={projectId}
-                            issueId={issueId}
-                            disabled={disabled || is_archived}
-                          />
-                        </div>
 
                         <div className="py-2">
                           <IssueDetailWidgets

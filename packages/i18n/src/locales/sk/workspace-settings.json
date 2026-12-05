@@ -67,7 +67,25 @@
         },
         "leave_input_label": "Ak chcete pokračovať, zadajte názov tohto pracovného priestoru.",
         "description": "Spravujte prístup k tomuto pracovnému priestoru.",
-        "leave_title": "Opustiť pracovný priestor?"
+        "leave_title": "Opustiť pracovný priestor?",
+        "hourly_rate": {
+          "title": "Hodinová sadzba",
+          "set": "Nastaviť sadzbu",
+          "not_set": "Nenastavené",
+          "modal_title": "Hodinová sadzba používateľa {name}",
+          "modal_description": "Vykázaný čas sa oceňuje sadzbou platnou v deň, keď bol vykázaný.",
+          "amount": "Suma za hodinu",
+          "currency": "Mena",
+          "effective_from": "Platí od",
+          "save": "Uložiť sadzbu",
+          "history": "História sadzieb",
+          "empty": "Žiadna sadzba nie je nastavená.",
+          "current": "Aktuálna",
+          "remove": "Odstrániť sadzbu",
+          "clear_all": "Vymazať všetky sadzby",
+          "confirm_clear": "Potvrdiť vymazanie všetkých",
+          "error": "Sadzbu sa nepodarilo uložiť."
+        }
       },
       "billing_and_plans": {
         "heading": "Fakturácia a plány",

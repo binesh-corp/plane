@@ -1,4 +1,16 @@
 {
+  "references": {
+    "work_items": "Elementy pracy",
+    "modules": "Moduły",
+    "labels": "Etykiety",
+    "create_label": "Utwórz etykietę „{name}”",
+    "loading": "Wczytywanie…",
+    "no_results": "Brak wyników",
+    "create_failed": {
+      "title": "Nie udało się utworzyć etykiety",
+      "description": "Coś poszło nie tak. Proszę spróbować ponownie."
+    }
+  },
   "attachmentComponent": {
     "uploader": {
       "drag_and_drop": "Przeciągnij i upuść, aby przesłać pliki zewnętrzne"

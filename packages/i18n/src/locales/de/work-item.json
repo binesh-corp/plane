@@ -1,5 +1,35 @@
 {
   "issue": {
+    "history_log": {
+      "viewed": "hat dieses Arbeitselement geöffnet",
+      "timer_started": "hat einen Timer gestartet",
+      "timer_resumed": "hat einen Timer fortgesetzt",
+      "timer_paused": "hat einen Timer pausiert",
+      "timer_cancelled": "hat einen Timer abgebrochen",
+      "subscribed": "hat dieses Arbeitselement abonniert",
+      "unsubscribed": "hat das Abonnement dieses Arbeitselements beendet",
+      "subscriber_added": "hat {name} als Abonnenten hinzugefügt",
+      "subscriber_removed": "hat {name} aus den Abonnenten entfernt",
+      "reaction_added": "hat die Reaktion {value} hinzugefügt",
+      "reaction_removed": "hat die Reaktion {value} entfernt",
+      "vote_added": "hat für dieses Arbeitselement gestimmt",
+      "vote_removed": "hat eine Stimme entfernt",
+      "comment_edited": "hat einen Kommentar bearbeitet",
+      "comment_deleted": "hat einen Kommentar gelöscht",
+      "draft_updated": "hat den Entwurf aktualisiert"
+    },
+    "history_change": {
+      "worklog_created": "hat {value} erfasst",
+      "worklog_updated": "hat die erfasste Zeit von {old} auf {new} geändert",
+      "worklog_deleted": "hat einen Zeiteintrag über {value} gelöscht",
+      "worklog_description": "hat die Notiz eines Zeiteintrags aktualisiert",
+      "estimate_value_set": "hat die Schätzung {name} auf {value} gesetzt",
+      "estimate_value_removed": "hat die Schätzung {name} entfernt ({value})",
+      "spend_set": "hat den Verbrauch {name} auf {value} gesetzt",
+      "spend_removed": "hat den Verbrauch {name} entfernt ({value})",
+      "technical_notes": "hat die technischen Notizen aktualisiert",
+      "agent_instructions": "hat die Agentenanweisungen aktualisiert"
+    },
     "label": "{count, plural, one {Arbeitselement} few {Arbeitselemente} other {Arbeitselemente}}",
     "all": "Alle Arbeitselemente",
     "edit": "Arbeitselement bearbeiten",
@@ -201,6 +231,51 @@
     },
     "archived_banner": "Dieses Arbeitselement ist archiviert. Zum Bearbeiten muss es wiederhergestellt werden.",
     "updated_time_ago": "Aktualisiert {time}",
+    "extra_sections": {
+      "technical_notes": {
+        "label": "Technische Hinweise",
+        "placeholder": "Technische Details, Architektur, APIs hinzufügen"
+      },
+      "agent_instructions": {
+        "label": "Anweisungen für den Agent",
+        "placeholder": "Regeln, die der Agent bei diesem Arbeitselement befolgen muss"
+      }
+    },
+    "time_log": {
+      "start": "Timer starten",
+      "resume": "Fortsetzen",
+      "pause": "Pausieren",
+      "stop": "Stoppen",
+      "log_time": "Zeit erfassen",
+      "running": "Läuft",
+      "paused": "Pausiert",
+      "by_date": "Nach Datum",
+      "by_member": "Nach Mitglied",
+      "all_entries": "Alle Einträge",
+      "empty": "Noch keine Zeit erfasst.",
+      "delete_entry": "Zeiteintrag löschen",
+      "delete_confirm": "Möchtest du diesen Zeiteintrag wirklich löschen?",
+      "no_note": "Keine Notiz",
+      "stop_title": "Timer-Sitzung speichern",
+      "active_timers": "Aktive Timer",
+      "discard": "Timer verwerfen",
+      "discard_confirm": "Die Zeit dieser Sitzung wird nicht gespeichert.",
+      "tracked_by": "Zeiterfassung läuft: {names}",
+      "switch_title": "Ein anderer Timer läuft",
+      "switch_message": "Der Timer für {workItem} läuft noch; stoppen Sie ihn, um die Zeit für dieses Arbeitselement zu erfassen.",
+      "switch_confirm": "Stoppen und starten",
+      "session_duration": "Dauer der Sitzung",
+      "note": "Notiz (optional)",
+      "note_placeholder": "Beschreibe die erledigte Arbeit",
+      "manual_title": "Zeit manuell erfassen",
+      "hours": "Stunden",
+      "minutes": "Minuten",
+      "action_error": "Die Zeiterfassung konnte nicht aktualisiert werden. Bitte versuche es erneut.",
+      "load_error": "Zeiteinträge konnten nicht geladen werden."
+    },
+    "estimate_rollup_hint": "Summe der untergeordneten Arbeitselemente",
+    "estimate_and_spend": "Schätzung & Aufwand",
+    "spend": "Aufwand",
     "description_load_failed": "Die Beschreibung konnte nicht geladen werden.",
     "assignee_count": "{count, plural, one {# zugewiesene Person} other {# zugewiesene Personen}}",
     "relation": {
@@ -291,7 +366,9 @@
       "downvotes_count": "{count, plural, one {# Runterstimme} other {# Runterstimmen}}",
       "no_upvotes": "Noch keine Hochstimmen",
       "no_downvotes": "Noch keine Runterstimmen"
-    }
+    },
+    "spend_auto": "Aus erfasster Zeit berechnet: {amount}",
+    "spend_uncovered": "Nicht enthalten: {hours} h erfasste Zeit ohne Stundensatz in dieser Währung"
   },
   "sub_work_item": {
     "update": {
