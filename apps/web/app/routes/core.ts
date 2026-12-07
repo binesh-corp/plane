@@ -18,6 +18,9 @@ export const coreRoutes: RouteConfigEntry[] = [
   // Scratch route for eyeballing the calendar pickers without signing in.
   route("persian-preview", "./routes/persian-preview/page.tsx"),
 
+  // Design System: live examples of every component Plane renders (dev reference, no sign-in).
+  route("design-system", "./routes/design-system/page.tsx"),
+
   // Sign Up
   layout("./(all)/sign-up/layout.tsx", [route("sign-up", "./(all)/sign-up/page.tsx")]),
 

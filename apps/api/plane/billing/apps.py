@@ -10,3 +10,7 @@ class BillingConfig(AppConfig):
     label = "billing"
     verbose_name = "Plane Billing"
     default_auto_field = "django.db.models.BigAutoField"
+
+    def ready(self):
+        # Connects the post_save receiver that grants default flags to new plans.
+        from plane.billing import signals  # noqa: F401
