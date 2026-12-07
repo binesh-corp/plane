@@ -20,6 +20,9 @@ import { NavigationGroup } from "../sections/navigation";
 import { OverlaysGroup } from "../sections/overlays";
 import { WebSharedGroup } from "../sections/web-shared";
 import { DSFocusContext } from "../shared";
+import { TemplateSwitcher } from "../template-switcher";
+import type { TDesignSystemTemplateId } from "../templates";
+import { useDesignSystemTemplate } from "../use-template";
 import { COMPONENT_NAMES } from "./component-names";
 import type { ControlDef, ControlValue, ControlValues, PlaygroundEntry, SampleLocale } from "./registry";
 import { controlDefault, PLAYGROUND_ENTRIES, SAMPLE_LOCALES, SAMPLE_TEXT } from "./registry";
@@ -124,7 +127,7 @@ function ControlField({ control, value, onChange }: ControlFieldProps) {
  * The reference examples for one component: the same groups as the design-system page, with every
  * card except the selected one hidden.
  */
-function ReferenceExamples({ name }: { name: string }) {
+function ReferenceExamples({ name, template }: { name: string; template: TDesignSystemTemplateId }) {
   return (
     <DSFocusContext.Provider value={name}>
       <div data-ds-playground-focus={name} className="flex flex-col gap-10">
@@ -136,7 +139,7 @@ function ReferenceExamples({ name }: { name: string }) {
         <DataGroup />
         <BlocksSelectorsGroup />
         <ElementsGroup />
-        <IconsGroup />
+        <IconsGroup template={template} />
         <WebSharedGroup />
       </div>
     </DSFocusContext.Provider>
@@ -151,6 +154,7 @@ function ReferenceExamples({ name }: { name: string }) {
  */
 export default function DesignSystemPlaygroundPage() {
   const [theme, setTheme] = useState<ThemeMode>("light");
+  const [template, setTemplate] = useDesignSystemTemplate();
   const [sampleLocale, setSampleLocale] = useState<SampleLocale>("en");
   const [selectedName, setSelectedName] = useState<string>("Button");
   const [query, setQuery] = useState("");
@@ -211,6 +215,7 @@ export default function DesignSystemPlaygroundPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          <TemplateSwitcher value={template} onChange={setTemplate} />
           <select
             aria-label="Sample language"
             value={sampleLocale}
@@ -298,7 +303,7 @@ export default function DesignSystemPlaygroundPage() {
               </div>
             </>
           ) : (
-            <ReferenceExamples name={selectedName} />
+            <ReferenceExamples name={selectedName} template={template} />
           )}
         </main>
 

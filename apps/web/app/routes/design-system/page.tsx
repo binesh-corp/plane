@@ -9,6 +9,8 @@ import { Link } from "react-router";
 // propel
 import { Button } from "@makeplane/propel/components/button";
 // local
+import { useDesignSystemTemplate } from "./use-template";
+import { TemplateSwitcher } from "./template-switcher";
 import { ActionsGroup } from "./sections/actions";
 import { BlocksSelectorsGroup } from "./sections/blocks-selectors";
 import { DataGroup } from "./sections/data";
@@ -42,6 +44,7 @@ const CATEGORIES = [
  */
 export default function DesignSystemPage() {
   const [theme, setTheme] = useState<ThemeMode>("light");
+  const [template, setTemplate] = useDesignSystemTemplate();
 
   useEffect(() => {
     const root = document.documentElement;
@@ -69,23 +72,26 @@ export default function DesignSystemPage() {
               </Link>
             </p>
           </div>
-          <div className="flex items-center gap-2" role="group" aria-label="Theme">
-            <Button
-              stretch="auto"
-              label="Light"
-              variant={theme === "light" ? "primary" : "secondary"}
-              size="sm"
-              aria-pressed={theme === "light"}
-              onClick={() => setTheme("light")}
-            />
-            <Button
-              stretch="auto"
-              label="Dark"
-              variant={theme === "dark" ? "primary" : "secondary"}
-              size="sm"
-              aria-pressed={theme === "dark"}
-              onClick={() => setTheme("dark")}
-            />
+          <div className="flex items-center gap-2">
+            <TemplateSwitcher value={template} onChange={setTemplate} />
+            <div className="flex items-center gap-2" role="group" aria-label="Theme">
+              <Button
+                stretch="auto"
+                label="Light"
+                variant={theme === "light" ? "primary" : "secondary"}
+                size="sm"
+                aria-pressed={theme === "light"}
+                onClick={() => setTheme("light")}
+              />
+              <Button
+                stretch="auto"
+                label="Dark"
+                variant={theme === "dark" ? "primary" : "secondary"}
+                size="sm"
+                aria-pressed={theme === "dark"}
+                onClick={() => setTheme("dark")}
+              />
+            </div>
           </div>
         </div>
         <nav aria-label="Design system categories" className="flex flex-wrap gap-2">
@@ -110,7 +116,7 @@ export default function DesignSystemPage() {
         <DataGroup />
         <BlocksSelectorsGroup />
         <ElementsGroup />
-        <IconsGroup />
+        <IconsGroup template={template} />
         <WebSharedGroup />
       </main>
     </div>

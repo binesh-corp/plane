@@ -25,7 +25,6 @@ RUN apk --no-cache add \
     "bash~=5.2" \
     "g++" \
     "gcc" \
-    "cargo" \
     "git" \
     "make" \
     "postgresql-dev" \

@@ -2,6 +2,18 @@
 @import "@plane/editor/styles";
 @import "./power-k.css";
 @import "./emoji.css";
+@import "./design-system-templates.css";
+
+/*
+ * Arabic-script locales (fa, ar). Inter has no Arabic glyphs, so the body and heading
+ * font stacks fall back to system faces that cover them. `:lang()` follows the
+ * <html lang> that @plane/i18n keeps in sync with the active language.
+ */
+:root:lang(fa),
+:root:lang(ar) {
+  --font-body: "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
+  --font-heading: "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
+}
 @plugin "@tailwindcss/typography";
 
 /* stickies and editor colors

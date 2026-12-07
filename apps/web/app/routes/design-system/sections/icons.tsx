@@ -24,6 +24,8 @@ import {
 } from "@plane/blocks/icons";
 // local
 import { DSComponent, DSGroup, DSVariant } from "../shared";
+import type { TDesignSystemTemplateId } from "../templates";
+import { STREAMLINE_COLOR_MAP } from "../streamline-color-map";
 
 type GlyphComponent = ComponentType<{ height?: number; width?: number; className?: string; "aria-hidden"?: boolean }>;
 
@@ -31,12 +33,19 @@ const PROPEL_ICON_ENTRIES: [string, GlyphComponent][] = (Object.entries(PropelIc
   (entry): entry is [string, GlyphComponent] => typeof entry[1] === "function"
 );
 
-export function IconsGroup() {
+type TIconsGroupProps = { template: TDesignSystemTemplateId };
+
+export function IconsGroup({ template }: TIconsGroupProps) {
+  const isModern = template === "modern";
   return (
     <DSGroup
       id="icons"
       title="Icons & brand marks"
-      description="Propel's full icon set (filled and outline), Plane's state, priority and module icons, and the brand marks."
+      description={
+        isModern
+          ? "Modern: Plane icons with a Streamline Color match use that colour icon (CC BY 4.0, Streamline). The rest use the Modern duotone. Brand marks keep their colours."
+          : "Propel's full icon set (filled and outline), Plane's state, priority and module icons, and the brand marks."
+      }
     >
       <DSComponent
         name="Icon"
@@ -57,16 +66,31 @@ export function IconsGroup() {
         wide
       >
         <div className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-2">
-          {PROPEL_ICON_ENTRIES.map(([name, Glyph]) => (
-            <div
-              key={name}
-              className="flex flex-col items-center gap-1.5 rounded-md border border-subtle bg-surface-1 p-2"
-              title={name}
-            >
-              <Glyph height={20} width={20} className="text-primary" aria-hidden />
-              <span className="line-clamp-2 text-center text-[10px] leading-tight break-all text-tertiary">{name}</span>
-            </div>
-          ))}
+          {PROPEL_ICON_ENTRIES.map(([name, Glyph]) => {
+            const streamlineFile = isModern ? STREAMLINE_COLOR_MAP[name] : undefined;
+            return (
+              <div
+                key={name}
+                className="ds-icon-tile flex flex-col items-center gap-1.5 rounded-md border border-subtle bg-surface-1 p-2"
+                title={streamlineFile ? `${name} (Streamline Color: ${streamlineFile})` : name}
+              >
+                {streamlineFile ? (
+                  <img
+                    src={`/design-system/streamline-color/${streamlineFile}.svg`}
+                    width={28}
+                    height={28}
+                    alt=""
+                    aria-hidden
+                  />
+                ) : (
+                  <Glyph height={20} width={20} className="text-primary" aria-hidden />
+                )}
+                <span className="line-clamp-2 text-center text-[10px] leading-tight break-all text-tertiary">
+                  {name}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </DSComponent>
 
