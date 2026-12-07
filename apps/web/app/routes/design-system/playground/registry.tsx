@@ -22,10 +22,111 @@ import { AddOutline } from "@makeplane/propel/icons";
 export type ControlValue = string | boolean | number;
 export type ControlValues = Record<string, ControlValue>;
 
+/** The languages the component samples can be shown in. The playground chrome stays in English. */
+export const SAMPLE_LOCALES = [
+  { value: "en", label: "English", dir: "ltr" },
+  { value: "fr", label: "Français", dir: "ltr" },
+  { value: "fa", label: "فارسی", dir: "rtl" },
+  { value: "ar", label: "العربية", dir: "rtl" },
+  { value: "tr-TR", label: "Türkçe", dir: "ltr" },
+  { value: "zh-CN", label: "简体中文", dir: "ltr" },
+  { value: "ru", label: "Русский", dir: "ltr" },
+] as const;
+
+export type SampleLocale = (typeof SAMPLE_LOCALES)[number]["value"];
+
+/** The visible sample text inside each component, per language. */
+export type SampleText = {
+  createWorkItem: string;
+  addWorkItem: string;
+  inProgress: string;
+  priority: string;
+  notifyMe: string;
+  typeName: string;
+  headsUp: string;
+  bannerBody: string;
+};
+
+export type SampleKey = keyof SampleText;
+
+export const SAMPLE_TEXT: Record<SampleLocale, SampleText> = {
+  en: {
+    createWorkItem: "Create work item",
+    addWorkItem: "Add work item",
+    inProgress: "In progress",
+    priority: "Priority",
+    notifyMe: "Notify me",
+    typeName: "Type a name",
+    headsUp: "Heads up",
+    bannerBody: "This change applies to every project in the workspace.",
+  },
+  fr: {
+    createWorkItem: "Créer un élément de travail",
+    addWorkItem: "Ajouter un élément de travail",
+    inProgress: "En cours",
+    priority: "Priorité",
+    notifyMe: "Me prévenir",
+    typeName: "Saisissez un nom",
+    headsUp: "Attention",
+    bannerBody: "Cette modification s'applique à tous les projets de l'espace de travail.",
+  },
+  fa: {
+    createWorkItem: "ایجاد آیتم کار",
+    addWorkItem: "افزودن آیتم کار",
+    inProgress: "در حال انجام",
+    priority: "اولویت",
+    notifyMe: "به من اطلاع بده",
+    typeName: "یک نام تایپ کنید",
+    headsUp: "توجه",
+    bannerBody: "این تغییر روی همه پروژه‌های فضای کاری اعمال می‌شود.",
+  },
+  ar: {
+    createWorkItem: "إنشاء عنصر عمل",
+    addWorkItem: "إضافة عنصر عمل",
+    inProgress: "قيد التنفيذ",
+    priority: "الأولوية",
+    notifyMe: "أخبرني",
+    typeName: "اكتب اسمًا",
+    headsUp: "تنبيه",
+    bannerBody: "ينطبق هذا التغيير على جميع المشاريع في مساحة العمل.",
+  },
+  "tr-TR": {
+    createWorkItem: "İş öğesi oluştur",
+    addWorkItem: "İş öğesi ekle",
+    inProgress: "Devam ediyor",
+    priority: "Öncelik",
+    notifyMe: "Bana bildir",
+    typeName: "Bir ad yazın",
+    headsUp: "Dikkat",
+    bannerBody: "Bu değişiklik çalışma alanındaki tüm projeler için geçerlidir.",
+  },
+  "zh-CN": {
+    createWorkItem: "创建工作项",
+    addWorkItem: "添加工作项",
+    inProgress: "进行中",
+    priority: "优先级",
+    notifyMe: "通知我",
+    typeName: "输入名称",
+    headsUp: "注意",
+    bannerBody: "此更改适用于工作区中的所有项目。",
+  },
+  ru: {
+    createWorkItem: "Создать рабочий элемент",
+    addWorkItem: "Добавить рабочий элемент",
+    inProgress: "В процессе",
+    priority: "Приоритет",
+    notifyMe: "Уведомить меня",
+    typeName: "Введите имя",
+    headsUp: "Внимание",
+    bannerBody: "Это изменение применяется ко всем проектам в рабочем пространстве.",
+  },
+};
+
 export type ControlDef =
   | { key: string; label: string; type: "select"; options: readonly string[]; defaultValue: string }
   | { key: string; label: string; type: "boolean"; defaultValue: boolean }
-  | { key: string; label: string; type: "text"; defaultValue: string }
+  /** A text control. When `sample` is set, its default is the sample text of the active language. */
+  | { key: string; label: string; type: "text"; defaultValue: string; sample?: SampleKey }
   | { key: string; label: string; type: "number"; min: number; max: number; defaultValue: number };
 
 export type PlaygroundEntry = {
@@ -36,11 +137,17 @@ export type PlaygroundEntry = {
   importPath: string;
   description: string;
   controls: ControlDef[];
-  render: (values: ControlValues) => ReactNode;
+  render: (values: ControlValues, sample: SampleText) => ReactNode;
 };
 
 const BUTTON_VARIANTS = ["primary", "secondary", "tertiary", "ghost", "danger", "danger-outline"] as const;
 const BUTTON_SIZES = ["xs", "sm", "md", "lg"] as const;
+
+/** The default value of a control in the given sample language. */
+export function controlDefault(control: ControlDef, locale: SampleLocale): ControlValue {
+  if (control.type === "text" && control.sample) return SAMPLE_TEXT[locale][control.sample];
+  return control.defaultValue;
+}
 
 /** Reads a control value as a string, falling back to the default when the value has another type. */
 function text(values: ControlValues, key: string, fallback: string): string {
@@ -71,7 +178,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
     controls: [
       { key: "variant", label: "Variant", type: "select", options: BUTTON_VARIANTS, defaultValue: "primary" },
       { key: "size", label: "Size", type: "select", options: BUTTON_SIZES, defaultValue: "md" },
-      { key: "label", label: "Label", type: "text", defaultValue: "Create work item" },
+      { key: "label", label: "Label", type: "text", defaultValue: "Create work item", sample: "createWorkItem" },
       { key: "icon", label: "Leading icon", type: "boolean", defaultValue: false },
       { key: "loading", label: "Loading", type: "boolean", defaultValue: false },
       { key: "disabled", label: "Disabled", type: "boolean", defaultValue: false },
@@ -100,9 +207,9 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
       { key: "loading", label: "Loading", type: "boolean", defaultValue: false },
       { key: "disabled", label: "Disabled", type: "boolean", defaultValue: false },
     ],
-    render: (values) => (
+    render: (values, sample) => (
       <IconButton
-        aria-label="Add work item"
+        aria-label={sample.addWorkItem}
         icon={<Icon icon={AddOutline} />}
         variant={text(values, "variant", "secondary") as (typeof BUTTON_VARIANTS)[number]}
         size={text(values, "size", "md") as (typeof BUTTON_SIZES)[number]}
@@ -126,7 +233,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
         defaultValue: "info",
       },
       { key: "size", label: "Size", type: "select", options: ["sm", "md"], defaultValue: "md" },
-      { key: "label", label: "Label", type: "text", defaultValue: "In progress" },
+      { key: "label", label: "Label", type: "text", defaultValue: "In progress", sample: "inProgress" },
     ],
     render: (values) => (
       <Badge
@@ -145,7 +252,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
     controls: [
       { key: "variant", label: "Variant", type: "select", options: ["outline", "ghost"], defaultValue: "outline" },
       { key: "size", label: "Size", type: "select", options: ["sm", "md"], defaultValue: "md" },
-      { key: "label", label: "Label", type: "text", defaultValue: "Priority" },
+      { key: "label", label: "Label", type: "text", defaultValue: "Priority", sample: "priority" },
       { key: "loading", label: "Loading", type: "boolean", defaultValue: false },
       { key: "placeholder", label: "Placeholder", type: "boolean", defaultValue: false },
     ],
@@ -189,7 +296,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
     importPath: "@makeplane/propel/components/checkbox",
     description: "Boolean choice with an optional label. A bare box needs an aria-label.",
     controls: [
-      { key: "label", label: "Label", type: "text", defaultValue: "Notify me" },
+      { key: "label", label: "Label", type: "text", defaultValue: "Notify me", sample: "notifyMe" },
       { key: "disabled", label: "Disabled", type: "boolean", defaultValue: false },
     ],
     render: (values) => <Checkbox label={text(values, "label", "Checkbox")} disabled={flag(values, "disabled")} />,
@@ -220,7 +327,7 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
     description: "Single-line text field.",
     controls: [
       { key: "size", label: "Size", type: "select", options: ["sm", "md", "lg"], defaultValue: "md" },
-      { key: "placeholder", label: "Placeholder", type: "text", defaultValue: "Type a name" },
+      { key: "placeholder", label: "Placeholder", type: "text", defaultValue: "Type a name", sample: "typeName" },
       { key: "disabled", label: "Disabled", type: "boolean", defaultValue: false },
     ],
     render: (values) => (
@@ -274,12 +381,13 @@ export const PLAYGROUND_ENTRIES: PlaygroundEntry[] = [
         options: ["info", "success", "warning", "danger"],
         defaultValue: "info",
       },
-      { key: "title", label: "Title", type: "text", defaultValue: "Heads up" },
+      { key: "title", label: "Title", type: "text", defaultValue: "Heads up", sample: "headsUp" },
       {
         key: "description",
         label: "Description",
         type: "text",
         defaultValue: "This change applies to every project in the workspace.",
+        sample: "bannerBody",
       },
     ],
     render: (values) => (

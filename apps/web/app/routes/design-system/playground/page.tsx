@@ -21,14 +21,19 @@ import { OverlaysGroup } from "../sections/overlays";
 import { WebSharedGroup } from "../sections/web-shared";
 import { DSFocusContext } from "../shared";
 import { COMPONENT_NAMES } from "./component-names";
-import type { ControlDef, ControlValue, ControlValues, PlaygroundEntry } from "./registry";
-import { PLAYGROUND_ENTRIES } from "./registry";
+import type { ControlDef, ControlValue, ControlValues, PlaygroundEntry, SampleLocale } from "./registry";
+import { controlDefault, PLAYGROUND_ENTRIES, SAMPLE_LOCALES, SAMPLE_TEXT } from "./registry";
 
 type ThemeMode = "light" | "dark";
 
-/** The starting values of an entry's controls, taken from each control's default. */
-function defaultValues(entry: PlaygroundEntry): ControlValues {
-  return Object.fromEntries(entry.controls.map((control) => [control.key, control.defaultValue]));
+/** The starting values of an entry's controls in the given sample language. */
+function defaultValues(entry: PlaygroundEntry, locale: SampleLocale): ControlValues {
+  return Object.fromEntries(entry.controls.map((control) => [control.key, controlDefault(control, locale)]));
+}
+
+/** The starting values of every entry in the given sample language. */
+function allDefaultValues(locale: SampleLocale): Record<string, ControlValues> {
+  return Object.fromEntries(PLAYGROUND_ENTRIES.map((item) => [item.id, defaultValues(item, locale)]));
 }
 
 const CONTROL_INPUT_CLASS =
@@ -43,12 +48,13 @@ type ControlFieldProps = {
 /** One control in the side panel. The input type follows the control's declared type. */
 function ControlField({ control, value, onChange }: ControlFieldProps) {
   const id = `playground-control-${control.key}`;
+  const label = control.label;
 
   if (control.type === "boolean") {
     return (
       <div className="flex items-center justify-between gap-3">
         <label htmlFor={id} className="text-13 text-secondary">
-          {control.label}
+          {label}
         </label>
         <input id={id} type="checkbox" checked={value === true} onChange={(event) => onChange(event.target.checked)} />
       </div>
@@ -59,7 +65,7 @@ function ControlField({ control, value, onChange }: ControlFieldProps) {
     return (
       <div className="flex items-center justify-between gap-3">
         <label htmlFor={id} className="text-13 text-secondary">
-          {control.label}
+          {label}
         </label>
         <select
           id={id}
@@ -82,7 +88,7 @@ function ControlField({ control, value, onChange }: ControlFieldProps) {
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between gap-3">
           <label htmlFor={id} className="text-13 text-secondary">
-            {control.label}
+            {label}
           </label>
           <span className="text-12 text-tertiary tabular-nums">{String(value)}</span>
         </div>
@@ -101,7 +107,7 @@ function ControlField({ control, value, onChange }: ControlFieldProps) {
   return (
     <div className="flex items-center justify-between gap-3">
       <label htmlFor={id} className="text-13 text-secondary">
-        {control.label}
+        {label}
       </label>
       <input
         id={id}
@@ -140,15 +146,15 @@ function ReferenceExamples({ name }: { name: string }) {
 /**
  * Playground: every component on the design-system page is listed on the left. Components with
  * controls are driven interactively in the middle, with their props on the right. The rest show
- * their live reference examples.
+ * their live reference examples. The page itself stays in English; the header's sample language
+ * only changes the sample text inside the components.
  */
 export default function DesignSystemPlaygroundPage() {
   const [theme, setTheme] = useState<ThemeMode>("light");
+  const [sampleLocale, setSampleLocale] = useState<SampleLocale>("en");
   const [selectedName, setSelectedName] = useState<string>("Button");
   const [query, setQuery] = useState("");
-  const [valuesById, setValuesById] = useState<Record<string, ControlValues>>(() =>
-    Object.fromEntries(PLAYGROUND_ENTRIES.map((item) => [item.id, defaultValues(item)]))
-  );
+  const [valuesById, setValuesById] = useState<Record<string, ControlValues>>(() => allDefaultValues("en"));
 
   useEffect(() => {
     const root = document.documentElement;
@@ -170,6 +176,13 @@ export default function DesignSystemPlaygroundPage() {
 
   const entry = PLAYGROUND_ENTRIES.find((item) => item.dsName === selectedName) ?? null;
   const values = entry ? valuesById[entry.id] : undefined;
+  const sampleDirection = SAMPLE_LOCALES.find((item) => item.value === sampleLocale)?.dir ?? "ltr";
+
+  /** Switching the sample language resets the controls to that language's sample text. */
+  const changeSampleLocale = (next: SampleLocale) => {
+    setSampleLocale(next);
+    setValuesById(allDefaultValues(next));
+  };
 
   const updateValue = (key: string, value: ControlValue) => {
     if (!entry) return;
@@ -181,7 +194,7 @@ export default function DesignSystemPlaygroundPage() {
 
   const resetValues = () => {
     if (!entry) return;
-    setValuesById((previous) => ({ ...previous, [entry.id]: defaultValues(entry) }));
+    setValuesById((previous) => ({ ...previous, [entry.id]: defaultValues(entry, sampleLocale) }));
   };
 
   return (
@@ -190,35 +203,49 @@ export default function DesignSystemPlaygroundPage() {
         <div className="flex flex-col">
           <h1 className="text-20 font-semibold text-primary">Playground</h1>
           <p className="text-12 text-tertiary">
-            {COMPONENT_NAMES.length} components from the design system. Change a component&apos;s props with the
-            controls, or read its live examples.{" "}
+            Every component from the design system. Change a component&apos;s props with the controls, or read its live
+            examples.{" "}
             <Link to="/design-system" className="underline hover:text-primary">
               Back to the design system
             </Link>
           </p>
         </div>
-        <div className="flex items-center gap-2" role="group" aria-label="Theme">
-          <Button
-            stretch="auto"
-            label="Light"
-            variant={theme === "light" ? "primary" : "secondary"}
-            size="sm"
-            aria-pressed={theme === "light"}
-            onClick={() => setTheme("light")}
-          />
-          <Button
-            stretch="auto"
-            label="Dark"
-            variant={theme === "dark" ? "primary" : "secondary"}
-            size="sm"
-            aria-pressed={theme === "dark"}
-            onClick={() => setTheme("dark")}
-          />
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            aria-label="Sample language"
+            value={sampleLocale}
+            onChange={(event) => changeSampleLocale(event.target.value as SampleLocale)}
+            className={CONTROL_INPUT_CLASS}
+          >
+            {SAMPLE_LOCALES.map((language) => (
+              <option key={language.value} value={language.value}>
+                {language.label}
+              </option>
+            ))}
+          </select>
+          <div className="flex items-center gap-2" role="group" aria-label="Theme">
+            <Button
+              stretch="auto"
+              label="Light"
+              variant={theme === "light" ? "primary" : "secondary"}
+              size="sm"
+              aria-pressed={theme === "light"}
+              onClick={() => setTheme("light")}
+            />
+            <Button
+              stretch="auto"
+              label="Dark"
+              variant={theme === "dark" ? "primary" : "secondary"}
+              size="sm"
+              aria-pressed={theme === "dark"}
+              onClick={() => setTheme("dark")}
+            />
+          </div>
         </div>
       </header>
 
       <div className="grid flex-1 grid-cols-1 gap-0 md:grid-cols-[240px_minmax(0,1fr)_280px]">
-        <nav aria-label="Components" className="flex flex-col gap-2 border-r border-subtle p-4">
+        <nav aria-label="Filter components" className="flex flex-col gap-2 border-r border-subtle p-4">
           <input
             type="search"
             aria-label="Filter components"
@@ -262,9 +289,12 @@ export default function DesignSystemPlaygroundPage() {
               </div>
               <div
                 data-ds-playground-stage={entry.id}
+                dir={sampleDirection}
                 className="flex min-h-[320px] flex-1 items-center justify-center rounded-xl border border-dashed border-subtle bg-layer-1 p-8"
               >
-                <div className="flex max-w-full min-w-0 items-center justify-center">{entry.render(values)}</div>
+                <div className="flex max-w-full min-w-0 items-center justify-center">
+                  {entry.render(values, SAMPLE_TEXT[sampleLocale])}
+                </div>
               </div>
             </>
           ) : (
