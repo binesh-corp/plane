@@ -5,6 +5,7 @@
  */
 
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 // propel
 import { Button } from "@makeplane/propel/components/button";
 // local
@@ -62,7 +63,10 @@ export default function DesignSystemPage() {
           <div className="flex flex-col">
             <h1 className="text-20 font-semibold text-primary">Design System</h1>
             <p className="text-12 text-tertiary">
-              Live examples of every Plane component: propel primitives, @plane/blocks composites and app-shared pieces.
+              Live examples of every Plane component: propel primitives, @plane/blocks composites and app-shared pieces.{" "}
+              <Link to="/design-system/playground" className="underline hover:text-primary">
+                Open the playground
+              </Link>
             </p>
           </div>
           <div className="flex items-center gap-2" role="group" aria-label="Theme">

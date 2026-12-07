@@ -20,6 +20,7 @@ export const coreRoutes: RouteConfigEntry[] = [
 
   // Design System: live examples of every component Plane renders (dev reference, no sign-in).
   route("design-system", "./routes/design-system/page.tsx"),
+  route("design-system/playground", "./routes/design-system/playground/page.tsx"),
 
   // Sign Up
   layout("./(all)/sign-up/layout.tsx", [route("sign-up", "./(all)/sign-up/page.tsx")]),

@@ -4,8 +4,14 @@
  * See the LICENSE file for details.
  */
 
-import { Component } from "react";
+import { Component, createContext, useContext } from "react";
 import type { ReactNode } from "react";
+
+/**
+ * When set, only the card whose name matches is rendered, and the group headings are hidden. The
+ * playground uses this to show one component at a time from the reference examples.
+ */
+export const DSFocusContext = createContext<string | null>(null);
 
 type DSGroupProps = {
   id: string;
@@ -16,6 +22,14 @@ type DSGroupProps = {
 
 /** A category of the design system. Its children are the component cards of that category. */
 export function DSGroup({ id, title, description, children }: DSGroupProps) {
+  const focus = useContext(DSFocusContext);
+  if (focus !== null) {
+    return (
+      <section id={id} className="flex flex-col gap-6">
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">{children}</div>
+      </section>
+    );
+  }
   return (
     <section id={id} className="flex scroll-mt-6 flex-col gap-6">
       <div className="flex flex-col gap-1 border-b border-subtle pb-3">
@@ -71,6 +85,8 @@ class DSErrorBoundary extends Component<DSErrorBoundaryProps, DSErrorBoundarySta
 
 /** One component: its name, import path, a one-line summary and its live examples. */
 export function DSComponent({ name, importPath, description, wide = false, children }: DSComponentProps) {
+  const focus = useContext(DSFocusContext);
+  if (focus !== null && focus !== name) return null;
   return (
     <article
       data-ds-component={name}
