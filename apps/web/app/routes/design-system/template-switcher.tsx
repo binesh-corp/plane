@@ -4,8 +4,8 @@
  * See the LICENSE file for details.
  */
 
-import { DESIGN_SYSTEM_TEMPLATES, isDesignSystemTemplateId } from "./templates";
-import type { TDesignSystemTemplateId } from "./templates";
+import { DESIGN_SYSTEM_TEMPLATES, isDesignSystemTemplateId } from "@/helpers/design-system-templates";
+import type { TDesignSystemTemplateId } from "@/helpers/design-system-templates";
 
 type TTemplateSwitcherProps = {
   value: TDesignSystemTemplateId;

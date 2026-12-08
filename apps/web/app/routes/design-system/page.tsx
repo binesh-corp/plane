@@ -18,6 +18,7 @@ import { ElementsGroup } from "./sections/elements";
 import { FeedbackGroup } from "./sections/feedback";
 import { FormsGroup } from "./sections/forms";
 import { IconsGroup } from "./sections/icons";
+import { MenusGroup } from "./sections/menus";
 import { NavigationGroup } from "./sections/navigation";
 import { OverlaysGroup } from "./sections/overlays";
 import { WebSharedGroup } from "./sections/web-shared";
@@ -29,6 +30,7 @@ const CATEGORIES = [
   { id: "forms", label: "Inputs & forms" },
   { id: "feedback", label: "Feedback" },
   { id: "overlays", label: "Overlays & menus" },
+  { id: "menus", label: "Menus" },
   { id: "navigation", label: "Navigation & layout" },
   { id: "data", label: "Data & charts" },
   { id: "selectors", label: "Property selects" },
@@ -112,6 +114,7 @@ export default function DesignSystemPage() {
         <FormsGroup />
         <FeedbackGroup />
         <OverlaysGroup />
+        <MenusGroup />
         <NavigationGroup />
         <DataGroup />
         <BlocksSelectorsGroup />

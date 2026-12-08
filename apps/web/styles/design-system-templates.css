@@ -42,7 +42,10 @@
   --bg-layer-1: #f8f9fa;
   --bg-layer-1-hover: #e9ebf0;
   --bg-layer-1-active: #d9dce3;
-  --bg-layer-2: #f3f4f7;
+  /* Fields (input, select, combobox, number, textarea) rest on layer-2. Keep it white so enabled fields do not
+   * read as disabled; the hover tint below keeps the feedback. */
+  --bg-layer-2: #ffffff;
+  --bg-layer-2-hover: #f3f4f7;
   --bg-surface-1: #ffffff;
   --bg-surface-2: #f8f9fa;
 

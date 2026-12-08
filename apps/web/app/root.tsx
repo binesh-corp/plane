@@ -22,14 +22,18 @@ import globalStyles from "@/styles/globals.css?url";
 import type { Route } from "./+types/root";
 // components
 import { LogoSpinner } from "@/components/common/logo-spinner";
+import { PlatformTemplateSync } from "@/components/appearance/platform-template-sync";
 // lib
 import { isStaleAssetError, recoverFromStaleAsset } from "@/lib/stale-asset-error";
 // local
 import { CustomErrorComponent } from "./error";
 // fonts
+// oxlint-disable-next-line eslint-plugin-import(no-unassigned-import): font CSS is loaded for its side effect
 import "@fontsource-variable/inter";
 import interVariableWoff2 from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
+// oxlint-disable-next-line eslint-plugin-import(no-unassigned-import): font CSS is loaded for its side effect
 import "@fontsource/material-symbols-rounded";
+// oxlint-disable-next-line eslint-plugin-import(no-unassigned-import): font CSS is loaded for its side effect
 import "@fontsource/ibm-plex-mono";
 
 const APP_TITLE = "Plane | Simple, extensible, open-source project management tool.";
@@ -91,6 +95,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div id="context-menu-portal" />
         <div id="editor-portal" />
         <ThemeProvider themes={["light", "dark", "light-contrast", "dark-contrast", "custom"]} defaultTheme="system">
+          <PlatformTemplateSync />
           {children}
         </ThemeProvider>
         <Scripts />

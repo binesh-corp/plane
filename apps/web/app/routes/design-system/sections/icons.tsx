@@ -24,7 +24,7 @@ import {
 } from "@plane/blocks/icons";
 // local
 import { DSComponent, DSGroup, DSVariant } from "../shared";
-import type { TDesignSystemTemplateId } from "../templates";
+import type { TDesignSystemTemplateId } from "@/helpers/design-system-templates";
 import { STREAMLINE_COLOR_MAP } from "../streamline-color-map";
 
 type GlyphComponent = ComponentType<{ height?: number; width?: number; className?: string; "aria-hidden"?: boolean }>;

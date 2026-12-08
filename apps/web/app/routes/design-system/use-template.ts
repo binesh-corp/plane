@@ -9,8 +9,8 @@ import {
   DEFAULT_DESIGN_SYSTEM_TEMPLATE,
   DESIGN_SYSTEM_TEMPLATE_STORAGE_KEY,
   isDesignSystemTemplateId,
-} from "./templates";
-import type { TDesignSystemTemplateId } from "./templates";
+} from "@/helpers/design-system-templates";
+import type { TDesignSystemTemplateId } from "@/helpers/design-system-templates";
 
 const readStoredTemplate = (): TDesignSystemTemplateId => {
   if (typeof window === "undefined") return DEFAULT_DESIGN_SYSTEM_TEMPLATE;

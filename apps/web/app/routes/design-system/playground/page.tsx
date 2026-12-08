@@ -18,10 +18,11 @@ import { FormsGroup } from "../sections/forms";
 import { IconsGroup } from "../sections/icons";
 import { NavigationGroup } from "../sections/navigation";
 import { OverlaysGroup } from "../sections/overlays";
+import { MenusGroup } from "../sections/menus";
 import { WebSharedGroup } from "../sections/web-shared";
 import { DSFocusContext } from "../shared";
 import { TemplateSwitcher } from "../template-switcher";
-import type { TDesignSystemTemplateId } from "../templates";
+import type { TDesignSystemTemplateId } from "@/helpers/design-system-templates";
 import { useDesignSystemTemplate } from "../use-template";
 import { COMPONENT_NAMES } from "./component-names";
 import type { ControlDef, ControlValue, ControlValues, PlaygroundEntry, SampleLocale } from "./registry";
@@ -135,6 +136,7 @@ function ReferenceExamples({ name, template }: { name: string; template: TDesign
         <FormsGroup />
         <FeedbackGroup />
         <OverlaysGroup />
+        <MenusGroup />
         <NavigationGroup />
         <DataGroup />
         <BlocksSelectorsGroup />
