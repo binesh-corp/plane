@@ -52,3 +52,27 @@ def logged_time_amount(estimate, issue_ids):
         return None
     unit = UNIT_SECONDS[estimate.time_unit or EstimateTimeUnit.HOUR.value]
     return (Decimal(seconds) / Decimal(unit)).quantize(CENT, rounding=ROUND_HALF_UP)
+
+
+def logged_time_amounts_by_issue(estimate, issue_ids):
+    """Finished logged time of each work item, in the unit of a time estimate.
+
+    Work items without finished time are left out, the same as ``logged_time_amount``.
+    """
+    rows = (
+        IssueWorklog.objects.filter(
+            issue_id__in=issue_ids,
+            deleted_at__isnull=True,
+            is_running=False,
+            is_paused=False,
+            duration_seconds__gt=0,
+        )
+        .values("issue_id")
+        .annotate(total=Sum("duration_seconds"))
+    )
+    unit = UNIT_SECONDS[estimate.time_unit or EstimateTimeUnit.HOUR.value]
+    return {
+        row["issue_id"]: (Decimal(row["total"]) / Decimal(unit)).quantize(CENT, rounding=ROUND_HALF_UP)
+        for row in rows
+        if row["total"] and row["total"] > 0
+    }

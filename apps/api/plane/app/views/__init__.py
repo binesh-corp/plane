@@ -195,6 +195,7 @@ from .estimate.values import (
     IssueEstimateValueEndpoint,
     IssueSpendValueEndpoint,
     ProjectEstimateValuesEndpoint,
+    ProjectSpendValuesEndpoint,
 )
 from .estimate.base import (
     ProjectEstimatePointEndpoint,

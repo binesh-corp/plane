@@ -7,6 +7,14 @@
 import { API_BASE_URL } from "@plane/constants";
 import { APIService } from "@/services/api.service";
 
+/** One work item's spend in one estimate system: a scale value for points and categories, an amount for time and cost. */
+export type TSpendRow = {
+  issue_id: string;
+  estimate_id: string;
+  estimate_point_id: string | null;
+  amount: number | string | null;
+};
+
 /** Reads the Analytic page's spend data. */
 export class AnalyticService extends APIService {
   constructor() {
@@ -20,6 +28,19 @@ export class AnalyticService extends APIService {
   async loggedSeconds(workspaceSlug: string, projectId: string): Promise<Record<string, number> | null> {
     return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/time-logs/logged-seconds/`)
       .then((response) => (response?.data ?? {}) as Record<string, number>)
+      .catch((error) => {
+        if (error?.response?.status === 403) return null;
+        throw error?.response?.data ?? error;
+      });
+  }
+
+  /**
+   * Actual spend per work item and estimate system of a project. Resolves to null when the spend
+   * feature is switched off for the workspace (the server answers 403), so the chart can say so.
+   */
+  async spendValues(workspaceSlug: string, projectId: string): Promise<TSpendRow[] | null> {
+    return this.get(`/api/workspaces/${workspaceSlug}/projects/${projectId}/spend-values/`)
+      .then((response) => (response?.data ?? []) as TSpendRow[])
       .catch((error) => {
         if (error?.response?.status === 403) return null;
         throw error?.response?.data ?? error;

@@ -18,6 +18,7 @@ import { useAnalyticAccess } from "./use-analytic-access";
 // services
 import { EstimateService } from "@/services/estimate.service";
 import { AnalyticService } from "./analytic.service";
+import type { TSpendRow } from "./analytic.service";
 import { IssueService } from "@/services/issue/issue.service";
 import { ProjectStateService } from "@/services/project/project-state.service";
 import { ProjectService } from "@/services/project/project.service";
@@ -79,8 +80,8 @@ type TProjectData = {
   /** Active attributes (at most one per estimate type), in the order they are charted. */
   attributes: TAttributeLite[];
   issues: TIssueLite[];
-  /** Finished logged seconds per work item; null when time tracking is off for the workspace. */
-  loggedSeconds: Record<string, number> | null;
+  /** Actual spend per work item and estimate system; null when the spend feature is off for the workspace. */
+  spendRows: TSpendRow[] | null;
 };
 type TIssuePage = { results?: TIssueLite[]; next_cursor?: string | null; next_page_results?: boolean };
 
@@ -105,6 +106,8 @@ type TAttributeInsight = {
   unit: string;
   axes: TInsightAxis[];
   unestimated: number;
+  /** Spend entries outside the scale: points or categories with no value, or time and cost above the largest value. */
+  spendOutside: number;
 };
 type TProjectInsight = {
   id: string;
@@ -198,37 +201,41 @@ function buildAttributes(
     const index = ATTRIBUTE_ORDER.indexOf(type ?? "");
     return index === -1 ? ATTRIBUTE_ORDER.length : index;
   };
-  return estimates
-    .filter((estimate) => estimate.last_used)
-    .toSorted((a, b) => rank(a.type) - rank(b.type))
-    .slice(0, MAX_ATTRIBUTES)
-    .map((estimate) => {
-      const valueByIssue = new Map<string, string>();
-      if (estimate.id === primaryEstimateId) {
-        for (const issue of issues) {
-          if (issue.estimate_point) valueByIssue.set(issue.id, issue.estimate_point);
+  return (
+    estimates
+      .filter((estimate) => estimate.last_used)
+      // oxlint-disable-next-line no-array-sort -- sorts a copy; toSorted is not in this lib
+      .sort((a, b) => rank(a.type) - rank(b.type))
+      .slice(0, MAX_ATTRIBUTES)
+      .map((estimate) => {
+        const valueByIssue = new Map<string, string>();
+        if (estimate.id === primaryEstimateId) {
+          for (const issue of issues) {
+            if (issue.estimate_point) valueByIssue.set(issue.id, issue.estimate_point);
+          }
+        } else {
+          for (const row of valueRows) {
+            if (row.estimate_id === estimate.id) valueByIssue.set(row.issue_id, row.estimate_point_id);
+          }
         }
-      } else {
-        for (const row of valueRows) {
-          if (row.estimate_id === estimate.id) valueByIssue.set(row.issue_id, row.estimate_point_id);
-        }
-      }
-      return {
-        id: estimate.id ?? "",
-        type: estimate.type ?? "",
-        name: estimate.name ?? "",
-        unit: estimate.time_unit || estimate.currency || "",
-        points: (estimate.points ?? [])
-          .map((point) => ({
-            id: point.id ?? "",
-            value: point.value ?? "",
-            estimateType: estimate.type ?? "",
-            key: point.key ?? 0,
-          }))
-          .toSorted((a, b) => a.key - b.key),
-        valueByIssue,
-      };
-    });
+        return {
+          id: estimate.id ?? "",
+          type: estimate.type ?? "",
+          name: estimate.name ?? "",
+          unit: estimate.time_unit || estimate.currency || "",
+          points: (estimate.points ?? [])
+            .map((point) => ({
+              id: point.id ?? "",
+              value: point.value ?? "",
+              estimateType: estimate.type ?? "",
+              key: point.key ?? 0,
+            }))
+            // oxlint-disable-next-line no-array-sort -- sorts a copy; toSorted is not in this lib
+            .sort((a, b) => a.key - b.key),
+          valueByIssue,
+        };
+      })
+  );
 }
 
 async function loadWorkspace(workspaceSlug: string): Promise<TAnalytics> {
@@ -236,11 +243,11 @@ async function loadWorkspace(workspaceSlug: string): Promise<TAnalytics> {
   const projectData: TProjectData[] = await Promise.all(
     projects.map(async (project) => {
       const projectId = project.id ?? "";
-      const [states, estimates, issues, loggedSeconds, valueRows] = await Promise.all([
+      const [states, estimates, issues, spendRows, valueRows] = await Promise.all([
         stateService.getStates(workspaceSlug, projectId).catch(() => []),
         estimateService.fetchProjectEstimates(workspaceSlug, projectId).catch(() => undefined),
         fetchAllIssues(workspaceSlug, projectId),
-        analyticService.loggedSeconds(workspaceSlug, projectId).catch(() => null),
+        analyticService.spendValues(workspaceSlug, projectId).catch(() => null),
         analyticService.estimateValues(workspaceSlug, projectId).catch(() => []),
       ]);
       const estimateList = estimates ?? [];
@@ -264,7 +271,7 @@ async function loadWorkspace(workspaceSlug: string): Promise<TAnalytics> {
         estimateTypes: [...new Set(estimateList.map((estimate) => estimate.type ?? "").filter(Boolean))],
         attributes,
         issues,
-        loggedSeconds,
+        spendRows,
       };
     })
   );
@@ -374,12 +381,14 @@ function analyse(projects: TProjectData[], today: string): TAnalytics {
     (sum, g) => sum + groups[g].count,
     0
   );
-  const sortedDistribution = [...distribution.values()].toSorted((a, b) => {
+  // oxlint-disable-next-line no-array-sort -- sorts a copy; toSorted is not in this lib
+  const sortedDistribution = [...distribution.values()].sort((a, b) => {
     if (a.numeric !== null && b.numeric !== null) return a.numeric - b.numeric;
     return b.count - a.count;
   });
   const groupOrder = (group: TGroup) => GROUPS.indexOf(group);
-  const sortedStates = [...stateRows].toSorted((a, b) => groupOrder(a.group) - groupOrder(b.group) || b.count - a.count);
+  // oxlint-disable-next-line no-array-sort -- sorts a copy; toSorted is not in this lib
+  const sortedStates = [...stateRows].sort((a, b) => groupOrder(a.group) - groupOrder(b.group) || b.count - a.count);
 
   return {
     projects: projects.length,
@@ -403,19 +412,18 @@ function analyse(projects: TProjectData[], today: string): TAnalytics {
 /**
  * Attribute insights for one project: one radar per active attribute (at most four). Each radar has a
  * corner per value of that attribute's scale, in scale order. Both series count tasks: Estimate is every
- * task on the value, Spend is the tasks on the value that have finished logged time.
+ * task on the value, Spend is the tasks whose spend for this attribute lands on the value.
  */
 function buildInsight(project: TProjectData): TProjectInsight {
   return {
     id: project.id,
     name: project.name,
-    spendAvailable: project.loggedSeconds !== null,
+    spendAvailable: project.spendRows !== null,
     attributes: project.attributes.map((attribute) => {
       const scaleIds = new Set(attribute.points.map((point) => point.id));
       const counts = new Map<string, number>();
       const spendTasks = new Map<string, number>();
       let unestimated = 0;
-
       for (const issue of project.issues) {
         const pointId = attribute.valueByIssue.get(issue.id);
         if (!pointId) {
@@ -424,8 +432,35 @@ function buildInsight(project: TProjectData): TProjectInsight {
         }
         if (!scaleIds.has(pointId)) continue;
         counts.set(pointId, (counts.get(pointId) ?? 0) + 1);
-        if ((project.loggedSeconds?.[issue.id] ?? 0) > 0) {
+      }
+
+      // Spend of this attribute, one row per work item. Points and categories name a scale value.
+      // Time and cost give an amount, which is rounded up to the smallest scale value that is at least
+      // that amount; an amount above the largest value stays outside the scale.
+      const isAmount = attribute.type === "time" || attribute.type === "cost";
+      const roundUp = (amount: number): string | undefined => {
+        let best: { id: string; value: number } | undefined;
+        for (const point of attribute.points) {
+          const value = Number(point.value);
+          if (!Number.isFinite(value) || value < amount - 1e-9) continue;
+          if (!best || value < best.value) best = { id: point.id, value };
+        }
+        return best?.id;
+      };
+      let spendOutside = 0;
+      for (const row of project.spendRows ?? []) {
+        if (row.estimate_id !== attribute.id) continue;
+        let pointId: string | undefined;
+        if (isAmount) {
+          const amount = Number(row.amount);
+          pointId = row.amount !== null && Number.isFinite(amount) ? roundUp(amount) : undefined;
+        } else {
+          pointId = row.estimate_point_id ?? undefined;
+        }
+        if (pointId && scaleIds.has(pointId)) {
           spendTasks.set(pointId, (spendTasks.get(pointId) ?? 0) + 1);
+        } else {
+          spendOutside++;
         }
       }
 
@@ -439,6 +474,7 @@ function buildInsight(project: TProjectData): TProjectInsight {
           spendTasks: spendTasks.get(point.id) ?? 0,
         })),
         unestimated,
+        spendOutside,
       };
     }),
   };
@@ -449,7 +485,7 @@ const SPEND_COLOR = "#f59e0b";
 
 /**
  * One radar for one attribute. Both series are task counts, so they share one scale: Estimate is every
- * task on the value, Spend is the tasks on it with logged time.
+ * task on the value, Spend is the tasks whose spend for this attribute lands on it.
  */
 function AttributeRadar({ attribute, spendAvailable }: { attribute: TAttributeInsight; spendAvailable: boolean }) {
   const data = attribute.axes.map((axis) => ({
@@ -480,7 +516,7 @@ function AttributeRadar({ attribute, spendAvailable }: { attribute: TAttributeIn
             </span>
             <span className="flex items-center gap-2">
               <span className="inline-block size-2.5 rounded-full" style={{ backgroundColor: SPEND_COLOR }} />
-              Spend (tasks with logged time)
+              Spend (tasks)
             </span>
           </div>
           <PlaneRadarChart
@@ -498,7 +534,7 @@ function AttributeRadar({ attribute, spendAvailable }: { attribute: TAttributeIn
               },
               {
                 key: "spend",
-                name: "Spend (tasks with logged time)",
+                name: "Spend (tasks)",
                 fill: SPEND_COLOR,
                 stroke: SPEND_COLOR,
                 fillOpacity: 0.25,
@@ -509,24 +545,17 @@ function AttributeRadar({ attribute, spendAvailable }: { attribute: TAttributeIn
             showTooltip
             angleAxis={{ key: "name" }}
           />
-          <div className="text-xs grid gap-x-6 gap-y-1 text-secondary">
-            {attribute.axes.map((axis) => (
-              <span key={axis.label} className="flex justify-between tabular-nums">
-                <span className="text-primary">{axis.label}</span>
-                <span>
-                  {formatNumber(axis.count)} tasks · {formatNumber(axis.spendTasks)} with logged time
-                </span>
-              </span>
-            ))}
-          </div>
         </>
       )}
       {attribute.unestimated > 0 && (
         <p className="text-xs text-tertiary">{formatNumber(attribute.unestimated)} items have no value here.</p>
       )}
-      {!spendAvailable && (
-        <p className="text-xs text-tertiary">Time tracking is off for this workspace, so spend is zero.</p>
+      {attribute.spendOutside > 0 && (
+        <p className="text-xs text-tertiary">
+          {formatNumber(attribute.spendOutside)} spend entries are outside this scale.
+        </p>
       )}
+      {!spendAvailable && <p className="text-xs text-tertiary">Spend is off for this workspace, so spend is zero.</p>}
     </div>
   );
 }

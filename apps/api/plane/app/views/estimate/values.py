@@ -9,12 +9,21 @@ from rest_framework.response import Response
 # Module imports
 from ..base import BaseAPIView
 from plane.app.permissions import ROLE, allow_permission
-from plane.billing.services.entitlements import estimate_spend_rejection, multiple_estimates_rejection
+from plane.billing.services.entitlements import (
+    estimate_rollup_enabled,
+    estimate_spend_rejection,
+    multiple_estimates_rejection,
+)
 from plane.db.models import Estimate, EstimatePoint, Issue, IssueEstimateValue, IssueSpendValue, Project, ProjectMember
 from plane.db.models.estimate import EstimateType
-from plane.utils.estimate_rollup import issue_rollup, summed_value_rejection
+from plane.utils.estimate_rollup import SUMMED_TYPES, issue_rollup, summed_value_rejection
 from plane.utils.estimate_spend import parse_spend
-from plane.utils.logged_time import LOGGED_SPEND_MESSAGE, LOGGED_SPEND_TYPES, logged_time_amount
+from plane.utils.logged_time import (
+    LOGGED_SPEND_MESSAGE,
+    LOGGED_SPEND_TYPES,
+    logged_time_amount,
+    logged_time_amounts_by_issue,
+)
 from plane.utils.member_rates import auto_cost_spend, can_see_auto_cost
 from plane.utils.work_item_history import record_estimate_change
 
@@ -217,3 +226,55 @@ class ProjectEstimateValuesEndpoint(BaseAPIView):
             list(rows.values("issue_id", "estimate_id", "estimate_point_id")),
             status=status.HTTP_200_OK,
         )
+
+
+class ProjectSpendValuesEndpoint(BaseAPIView):
+    """Actual spend of the project's work items per estimate system, for the Analytic attribute insights.
+
+    Points and categories come from the stored spend. Time and cost are worked out from finished logged
+    time, the same as the spend of a work item. A parent with sub-work items takes its points, time and
+    cost from them, so its own values are left out while the estimate rollup is on. A guest without the
+    "view all" setting only sees the work items they created.
+    """
+
+    @allow_permission([ROLE.ADMIN, ROLE.MEMBER, ROLE.GUEST])
+    def get(self, request, slug, project_id):
+        project = Project.objects.select_related("workspace").get(pk=project_id, workspace__slug=slug)
+        rejection = estimate_spend_rejection(project.workspace)
+        if rejection is not None:
+            return Response(rejection, status=status.HTTP_403_FORBIDDEN)
+
+        issues = Issue.issue_objects.filter(project_id=project_id, workspace__slug=slug)
+        is_guest = ProjectMember.objects.filter(
+            project_id=project_id, member=request.user, role=ROLE.GUEST.value, is_active=True
+        ).exists()
+        if is_guest and not project.guest_view_all_features:
+            issues = issues.filter(created_by_id=request.user.id)
+        issue_ids = list(issues.values_list("id", flat=True))
+        rollup = estimate_rollup_enabled(project.workspace)
+        parent_ids = (
+            set(Issue.issue_objects.filter(project_id=project_id, parent_id__isnull=False).values_list("parent_id", flat=True))
+            if rollup
+            else set()
+        )
+
+        rows = []
+        stored = IssueSpendValue.objects.filter(issue_id__in=issue_ids).exclude(estimate__type__in=LOGGED_SPEND_TYPES)
+        for row in stored.values("issue_id", "estimate_id", "estimate_point_id", "amount", "estimate__type"):
+            if row["estimate__type"] in SUMMED_TYPES and row["issue_id"] in parent_ids:
+                continue
+            rows.append({k: row[k] for k in ("issue_id", "estimate_id", "estimate_point_id", "amount")})
+
+        estimates = Estimate.objects.filter(project_id=project_id, last_used=True, type__in=LOGGED_SPEND_TYPES)
+        plain_ids = [pk for pk in issue_ids if pk not in parent_ids]
+        for estimate in estimates:
+            if estimate.type == EstimateType.TIME:
+                amounts = logged_time_amounts_by_issue(estimate, plain_ids)
+            elif can_see_auto_cost(request.user, project):
+                priced = auto_cost_spend(estimate, project.workspace, plain_ids)
+                amounts = {pk: total["amount"] for pk, total in priced.items() if total["amount"] is not None}
+            else:
+                amounts = {}
+            for pk, amount in amounts.items():
+                rows.append({"issue_id": pk, "estimate_id": estimate.pk, "estimate_point_id": None, "amount": amount})
+        return Response(rows, status=status.HTTP_200_OK)
