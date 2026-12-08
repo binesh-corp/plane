@@ -190,7 +190,12 @@ from .external.base import (
     UnsplashEndpoint,
     WorkspaceGPTIntegrationEndpoint,
 )
-from .estimate.values import IssueEstimateRollupEndpoint, IssueEstimateValueEndpoint, IssueSpendValueEndpoint
+from .estimate.values import (
+    IssueEstimateRollupEndpoint,
+    IssueEstimateValueEndpoint,
+    IssueSpendValueEndpoint,
+    ProjectEstimateValuesEndpoint,
+)
 from .estimate.base import (
     ProjectEstimatePointEndpoint,
     BulkEstimatePointEndpoint,
@@ -261,5 +266,6 @@ from .time_tracking import (
     IssueTimerCancelEndpoint,
     WorkspaceActiveTimerEndpoint,
     WorkspaceRunningTimersEndpoint,
+    ProjectLoggedSecondsEndpoint,
 )
 

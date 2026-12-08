@@ -198,9 +198,9 @@
   },
   "settings_empty_state": {
     "estimates": {
-      "title": "No estimates yet",
+      "title": "No attributes yet",
       "description": "Define how your team measures effort and track it consistently across all work items.",
-      "cta_primary": "Add estimate system"
+      "cta_primary": "Add attribute system"
     },
     "labels": {
       "title": "No labels yet",

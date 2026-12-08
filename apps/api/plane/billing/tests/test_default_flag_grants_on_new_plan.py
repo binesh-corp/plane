@@ -53,6 +53,17 @@ def test_new_plan_gets_design_system_template_flag_enabled():
 
 
 @pytest.mark.django_db
+def test_new_plan_gets_analytic_flag_enabled():
+    FeatureFlag.objects.create(code="analytic", name="Analytic", limit_type="boolean")
+
+    plan = Plan.objects.create(code="team", name="Team")
+
+    grant = PlanFeatureFlag.objects.get(plan=plan, feature_flag__code="analytic")
+    assert grant.is_enabled is True
+    assert "analytic" in DEFAULT_ON_FOR_NEW_PLANS
+
+
+@pytest.mark.django_db
 def test_saving_an_existing_plan_does_not_add_the_default_grant():
     plan = Plan.objects.create(code="team", name="Team")
     FeatureFlag.objects.create(code="design_system", name="Design System", limit_type="boolean")

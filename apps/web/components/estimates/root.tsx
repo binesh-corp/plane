@@ -83,7 +83,7 @@ export const EstimateRoot = observer(function EstimateRoot(props: TEstimateRoot)
               {/* active estimates section */}
               <div className="mt-12 flex flex-col gap-y-4">
                 <div className="flex items-center justify-between gap-3">
-                  <SettingsHeading title="Estimates list" variant="h6" />
+                  <SettingsHeading title="Attributes list" variant="h6" />
                   {canAddEstimate && (
                     <Button
                       variant="primary"
@@ -124,10 +124,10 @@ export const EstimateRoot = observer(function EstimateRoot(props: TEstimateRoot)
           {archivedEstimateIds && archivedEstimateIds.length > 0 && (
             <div className="mt-12 flex flex-col gap-y-4">
               <SettingsHeading
-                title="Archived estimates"
+                title="Archived attributes"
                 description={
                   <>
-                    Estimates have gone through a change, these are the estimates you had in your older versions which
+                    Attributes have gone through a change, these are the attributes you had in your older versions which
                     were not in use. Read more about them&nbsp;
                     <AnchorButton
                       variant="primary"

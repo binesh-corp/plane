@@ -9,7 +9,7 @@ from datetime import datetime
 # Django imports
 from django.db import transaction
 from django.utils import timezone
-from django.db.models import Q
+from django.db.models import Q, Sum
 
 # Third party imports
 from rest_framework import status
@@ -646,6 +646,41 @@ class IssueTimerCancelEndpoint(BaseAPIView):
         record_log(worklog.issue, request.user.pk, IssueLogEvent.TIMER_CANCELLED)
         worklog.delete()
         return Response({"message": "تایمر با موفقیت لغو و حذف شد."}, status=status.HTTP_200_OK)
+
+
+class ProjectLoggedSecondsEndpoint(BaseAPIView):
+    """Finished logged seconds per work item of a project, for the Analytic spend chart.
+
+    Running and paused timers are left out, the same as the spent time of a work item.
+    """
+
+    permission_classes = [ProjectEntityPermission]
+
+    def get(self, request, slug, project_id):
+        project = Project.objects.filter(pk=project_id, workspace__slug=slug).first()
+        if not project:
+            return Response({"error": "Project not found"}, status=status.HTTP_404_NOT_FOUND)
+
+        rejection = time_tracking_rejection(project.workspace)
+        if rejection is not None:
+            return Response(rejection, status=status.HTTP_403_FORBIDDEN)
+
+        rows = (
+            IssueWorklog.objects.filter(
+                project_id=project_id,
+                workspace__slug=slug,
+                deleted_at__isnull=True,
+                is_running=False,
+                is_paused=False,
+                duration_seconds__gt=0,
+            )
+            .values("issue_id")
+            .annotate(seconds=Sum("duration_seconds"))
+        )
+        return Response(
+            {str(row["issue_id"]): row["seconds"] for row in rows},
+            status=status.HTTP_200_OK,
+        )
 
 
 class WorkspaceActiveTimerEndpoint(BaseAPIView):

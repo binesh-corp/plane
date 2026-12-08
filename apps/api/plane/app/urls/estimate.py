@@ -12,6 +12,7 @@ from plane.app.views import (
     IssueEstimateRollupEndpoint,
     IssueEstimateValueEndpoint,
     IssueSpendValueEndpoint,
+    ProjectEstimateValuesEndpoint,
 )
 
 
@@ -45,6 +46,11 @@ urlpatterns = [
         "workspaces/<str:slug>/projects/<uuid:project_id>/project-estimates/",
         ProjectEstimatePointEndpoint.as_view(),
         name="project-estimate-points",
+    ),
+    path(
+        "workspaces/<str:slug>/projects/<uuid:project_id>/estimate-values/",
+        ProjectEstimateValuesEndpoint.as_view(),
+        name="project-estimate-values",
     ),
     path(
         "workspaces/<str:slug>/projects/<uuid:project_id>/estimates/",
