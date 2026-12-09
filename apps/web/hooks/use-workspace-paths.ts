@@ -19,6 +19,8 @@ export const useWorkspacePaths = () => {
   const isAiPath = pathname.includes(`/${workspaceSlug}/pi-chat`);
   const isProjectsPath = pathname.includes(`/${workspaceSlug}/`) && !isWikiPath && !isAiPath && !isSettingsPath;
   const isNotificationsPath = pathname.includes(`/${workspaceSlug}/notifications`);
+  // The Projects hub of the Modern app rail: project pages and the project list. Everything else is Home.
+  const isProjectsHubPath = pathname.includes(`/${workspaceSlug}/projects`);
 
   return {
     isSettingsPath,
@@ -26,5 +28,6 @@ export const useWorkspacePaths = () => {
     isAiPath,
     isProjectsPath,
     isNotificationsPath,
+    isProjectsHubPath,
   };
 };

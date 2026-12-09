@@ -83,3 +83,29 @@
   color: var(--ds-icon-primary);
   background-color: var(--ds-icon-secondary);
 }
+
+/* ---------- Modern: navigation shell ----------
+ * A dark app rail and an accent-tinted selected row in the sidebar. The rail and sidebar carry the
+ * .ds-app-rail / .ds-app-sidebar hooks; the overrides below only re-map tokens inside them.
+ */
+:root[data-ds-template="modern"] .ds-app-rail {
+  --bg-canvas: #17171c;
+  --txt-secondary: #ffffff;
+  --txt-tertiary: #a3a3b0;
+  --txt-icon-primary: #ffffff;
+  --txt-icon-secondary: #e4e4ea;
+  --txt-icon-tertiary: #a3a3b0;
+  --bg-layer-transparent-hover: rgb(255 255 255 / 0.1);
+  --bg-layer-transparent-selected: rgb(255 255 255 / 0.18);
+  --border-strong: rgb(255 255 255 / 0.18);
+  background-color: #17171c;
+}
+
+:root[data-ds-template="modern"] .ds-app-sidebar {
+  --bg-layer-transparent-selected: var(--bg-accent-subtle);
+  --txt-icon-primary: var(--txt-accent-primary);
+}
+
+:root[data-ds-template="modern"][data-theme*="dark"] .ds-app-sidebar {
+  --bg-layer-transparent-selected: rgb(139 92 255 / 0.22);
+}
