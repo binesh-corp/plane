@@ -8,8 +8,9 @@
 import React from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
-import { Projects } from "@makeplane/propel/icons";
+import { HomeOutline, Projects } from "@makeplane/propel/icons";
 import type { AppSidebarItemData } from "@/components/sidebar/sidebar-item";
+import { usePlatformTemplate } from "@/hooks/use-platform-template";
 import { useWorkspacePaths } from "@/hooks/use-workspace-paths";
 
 type WithDockItemsProps = {
@@ -19,17 +20,40 @@ type WithDockItemsProps = {
 export function withDockItems<P extends WithDockItemsProps>(WrappedComponent: React.ComponentType<P>) {
   const ComponentWithDockItems = observer(function ComponentWithDockItems(props: Omit<P, keyof WithDockItemsProps>) {
     const { workspaceSlug } = useParams();
-    const { isProjectsPath, isNotificationsPath } = useWorkspacePaths();
+    const { isProjectsPath, isNotificationsPath, isProjectsHubPath } = useWorkspacePaths();
+    const template = usePlatformTemplate();
 
-    const dockItems: (AppSidebarItemData & { shouldRender: boolean })[] = [
-      {
-        label: "Projects",
-        icon: <Projects className="size-5" />,
-        href: `/${workspaceSlug}/`,
-        isActive: isProjectsPath && !isNotificationsPath,
-        shouldRender: true,
-      },
-    ];
+    const isInHubs = isProjectsPath && !isNotificationsPath;
+
+    // The Modern template splits the rail into hubs (Home, Projects); each hub shows its own sidebar.
+    // Every other template keeps the single Projects item.
+    const dockItems: (AppSidebarItemData & { shouldRender: boolean })[] =
+      template === "modern"
+        ? [
+            {
+              label: "Home",
+              icon: <HomeOutline className="size-5" />,
+              href: `/${workspaceSlug}/`,
+              isActive: isInHubs && !isProjectsHubPath,
+              shouldRender: true,
+            },
+            {
+              label: "Projects",
+              icon: <Projects className="size-5" />,
+              href: `/${workspaceSlug}/projects/`,
+              isActive: isInHubs && isProjectsHubPath,
+              shouldRender: true,
+            },
+          ]
+        : [
+            {
+              label: "Projects",
+              icon: <Projects className="size-5" />,
+              href: `/${workspaceSlug}/`,
+              isActive: isInHubs,
+              shouldRender: true,
+            },
+          ];
 
     return <WrappedComponent {...(props as P)} dockItems={dockItems} />;
   });
