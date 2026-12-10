@@ -4,6 +4,12 @@
  * See the LICENSE file for details.
  */
 
+import type { TUserProfile } from "@plane/types";
+import { renderFormattedDate } from "@plane/utils";
+
+export const dayLabel = (date: string, system?: TUserProfile["calendar_system"]): string =>
+  renderFormattedDate(date, "MMM dd", system) ?? date;
+
 /** Whole percent, rounded half up; null when there is nothing to take a share of. */
 export const percentOf = (part: number, total: number): number | null =>
   total > 0 ? Math.round((part * 100) / total) : null;

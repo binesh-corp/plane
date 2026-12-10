@@ -29,9 +29,54 @@ const data: TCompanyDashboard = {
   excluded_workspaces: [],
   summary: { projects: 2, open: 42, delivered: 18, overdue: 5 },
   trend: [
-    { start: "2026-11-11", end: "2026-11-12", delivered: 2 },
-    { start: "2026-11-13", end: "2026-11-19", delivered: 16 },
+    { start: "2026-11-11", end: "2026-11-12", delivered: 2, created: 1 },
+    { start: "2026-11-13", end: "2026-11-19", delivered: 16, created: 20 },
   ],
+  modules: {
+    items: [
+      {
+        id: "m1",
+        name: "Checkout",
+        project_id: "p1",
+        project_name: "Mobile app",
+        workspace_slug: "acme",
+        is_member: true,
+        target_date: "2026-12-05",
+        open: 6,
+        verdict: "late",
+        days: 5,
+      },
+      {
+        id: "m2",
+        name: "Reports",
+        project_id: "p2",
+        project_name: "Website",
+        workspace_slug: "jadid",
+        is_member: false,
+        target_date: "2026-12-22",
+        open: 14,
+        verdict: "over_pace",
+        days: 18,
+      },
+      {
+        id: "m3",
+        name: "Search",
+        project_id: "p2",
+        project_name: "Website",
+        workspace_slug: "jadid",
+        is_member: false,
+        target_date: "2026-12-30",
+        open: 4,
+        verdict: "nothing_delivered",
+        days: 30,
+      },
+    ],
+    total: 3,
+    dated: 5,
+    undated: 3,
+  },
+  overdue_age: { week: 4, month: 2, older: 1 },
+  planning: { open: 42, without_assignee: 25, without_due_date: 34, estimable: 30, without_estimate: 9 },
   projects: [
     {
       id: "p1",
@@ -95,11 +140,11 @@ const memberNames = () =>
     .map((cell) => cell.textContent);
 
 describe("CompanyDashboardView", () => {
-  it("shows the four totals and one bar per week", () => {
+  it("shows the four totals and one pair of bars per week", () => {
     show();
 
     for (const total of ["42", "18", "5"]) expect(screen.getAllByText(total).length).toBeGreaterThan(0);
-    const trend = screen.getByRole("list", { name: "company_dashboard.trend_title" });
+    const trend = screen.getByRole("list", { name: "company_dashboard.flow_title" });
     expect(within(trend).getAllByRole("listitem")).toHaveLength(2);
   });
 
@@ -155,7 +200,8 @@ describe("CompanyDashboardView", () => {
 
     expect(screen.getByRole("link", { name: "Mobile app" }).getAttribute("href")).toBe("/acme/projects/p1/dashboard/");
     expect(screen.queryByRole("link", { name: "Website" })).toBeNull();
-    expect(screen.getByText("Website")).toBeTruthy();
+    const projects = screen.getByRole("table", { name: "company_dashboard.projects" });
+    expect(within(projects).getByText("Website")).toBeTruthy();
   });
 
   it("names the workspaces their plan leaves out", () => {
@@ -175,5 +221,93 @@ describe("CompanyDashboardView", () => {
     show();
 
     expect(screen.getByText("company_dashboard.footnote")).toBeTruthy();
+  });
+
+  it("names both series and says each week's two counts in words", () => {
+    show();
+    const [first] = within(screen.getByRole("list", { name: "company_dashboard.flow_title" })).getAllByRole("listitem");
+
+    expect(first.textContent).toContain("company_dashboard.created 1");
+    expect(first.textContent).toContain("company_dashboard.delivered 2");
+    expect(screen.getByRole("list", { name: "company_dashboard.legend" }).textContent).toBe(
+      "company_dashboard.createdcompany_dashboard.delivered"
+    );
+  });
+
+  it("writes the numbers on the bars only while they fit", () => {
+    const { container, rerender } = show();
+    expect(container.querySelectorAll("[data-bar-value]")).toHaveLength(4);
+
+    const weeks = Array.from({ length: 7 }, (_, index) => ({ ...data.trend[0], end: `2026-11-${10 + index}` }));
+    rerender(<CompanyDashboardView data={{ ...data, trend: weeks }} />);
+    expect(container.querySelectorAll("[data-bar-value]")).toHaveLength(0);
+  });
+
+  it.each([
+    [20, 16, "company_dashboard.flow_grew:4"],
+    [3, 16, "company_dashboard.flow_shrank:13"],
+    [16, 16, "company_dashboard.flow_unchanged"],
+  ])("says how the open work changed when %i were created and %i delivered", (created, delivered, sentence) => {
+    show({ trend: [{ ...data.trend[0], created, delivered }] });
+
+    expect(screen.getByText(sentence)).toBeTruthy();
+  });
+
+  it("says why each module is at risk and links only those of the viewer's projects", () => {
+    show();
+    const table = screen.getByRole("table", { name: "company_dashboard.risk_title" });
+    const [, checkout, reports, search] = within(table).getAllByRole("row");
+
+    expect(checkout.textContent).toContain("company_dashboard.risk_late:5");
+    expect(reports.textContent).toContain("company_dashboard.risk_over_pace:18");
+    expect(search.textContent).toContain("company_dashboard.risk_nothing:30");
+    expect(within(table).getByRole("link", { name: "Checkout" }).getAttribute("href")).toBe(
+      "/acme/projects/p1/modules/m1/"
+    );
+    expect(within(table).queryByRole("link", { name: "Reports" })).toBeNull();
+    expect(screen.getByText("company_dashboard.risk_undated:3")).toBeTruthy();
+  });
+
+  it("tells an empty list of modules apart from modules that cannot be judged", () => {
+    const { rerender } = show({ modules: { items: [], total: 0, dated: 5, undated: 0 } });
+    expect(screen.getByText("company_dashboard.risk_none")).toBeTruthy();
+
+    rerender(<CompanyDashboardView data={{ ...data, modules: { items: [], total: 0, dated: 0, undated: 0 } }} />);
+    expect(screen.getByText("company_dashboard.risk_no_dates")).toBeTruthy();
+    expect(screen.queryByText(/risk_undated/)).toBeNull();
+  });
+
+  it("says when only some of the modules are listed", () => {
+    show({ modules: { ...data.modules, total: 12 } });
+
+    expect(screen.getByText("company_dashboard.risk_more:3/12")).toBeTruthy();
+  });
+
+  it("shows how long the overdue work has been overdue", () => {
+    show();
+    const card = screen.getByRole("region", { name: "company_dashboard.age_title" });
+
+    expect(card.textContent).toContain("company_dashboard.age_week4");
+    expect(card.textContent).toContain("company_dashboard.age_month2");
+    expect(card.textContent).toContain("company_dashboard.age_older1");
+  });
+
+  it("puts each planning gap next to what it was taken from, and a dash with nothing to count", () => {
+    const { rerender } = show();
+    const card = () => screen.getByRole("region", { name: "company_dashboard.planning_title" });
+    // the percentage, how many items lack it, and out of how many
+    for (const share of ["60/25/42", "81/34/42", "30/9/30"])
+      expect(card().textContent).toContain(`company_dashboard.planning_share:${share}`);
+
+    rerender(
+      <CompanyDashboardView data={{ ...data, planning: { ...data.planning, estimable: 0, without_estimate: 0 } }} />
+    );
+    expect(within(card()).getByText("—")).toBeTruthy();
+  });
+
+  it("marks the three cards that show the present moment", () => {
+    show();
+
+    expect(screen.getAllByText("company_dashboard.as_of_now")).toHaveLength(3);
   });
 });

@@ -15,6 +15,7 @@ from plane.app.views import (
     WorkspaceRoleEndpoint,
     WorkspaceRoleDetailEndpoint,
     WorkspaceTeamEndpoint,
+    WorkspaceTeamDashboardEndpoint,
     WorkspaceTeamDetailEndpoint,
     WorkspaceTeamMembersEndpoint,
     WorkspaceTeamMemberDetailEndpoint,
@@ -279,6 +280,11 @@ urlpatterns = [
         "workspaces/<str:slug>/sidebar-preferences/",
         WorkspaceUserPreferenceViewSet.as_view(),
         name="workspace-user-preference",
+    ),
+    path(
+        "workspaces/<str:slug>/team-dashboard/",
+        WorkspaceTeamDashboardEndpoint.as_view(),
+        name="workspace-team-dashboard",
     ),
     # Teams: roles and teams (gated by the "teams" feature flag)
     path("workspaces/<str:slug>/roles/", WorkspaceRoleEndpoint.as_view(), name="workspace-roles"),

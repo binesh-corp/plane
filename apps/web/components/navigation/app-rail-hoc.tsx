@@ -8,8 +8,13 @@
 import React from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
+import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import { HomeOutline, Projects, TeamspacesOutline, WorkspaceOutline } from "@makeplane/propel/icons";
+import { COMPANY_DASHBOARD_FLAG_CODE } from "@/components/company-dashboard/access";
+import { useWorkspaceFeatureAccess } from "@/components/home/home-tabs-access";
 import type { AppSidebarItemData } from "@/components/sidebar/sidebar-item";
+import { useTeamDashboardAccess } from "@/components/team-dashboard/access";
+import { useUserPermissions } from "@/hooks/store/user";
 import { usePlatformTemplate } from "@/hooks/use-platform-template";
 import { useWorkspacePaths } from "@/hooks/use-workspace-paths";
 
@@ -23,6 +28,18 @@ export function withDockItems<P extends WithDockItemsProps>(WrappedComponent: Re
     const { isProjectsPath, isNotificationsPath, isProjectsHubPath, isWorkSpacesHubPath, isTeamsHubPath } =
       useWorkspacePaths();
     const template = usePlatformTemplate();
+    const { allowPermissions } = useUserPermissions();
+    const slug = workspaceSlug?.toString();
+    const { allowed: isCompanyDashboardAllowed } = useWorkspaceFeatureAccess(slug, COMPANY_DASHBOARD_FLAG_CODE);
+
+    const teamsHref = useTeamDashboardAccess(slug) ? "/" + slug + "/teams/dashboard/" : "/" + slug + "/teams/roles/";
+
+    // Work Spaces opens the company dashboard for admins whose plan includes it; everyone else gets the Views list.
+    const isDashboardAdmin = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.WORKSPACE, slug);
+    const workSpacesHref =
+      isDashboardAdmin && isCompanyDashboardAllowed === true
+        ? "/" + slug + "/dashboard/"
+        : "/" + slug + "/workspace-views/";
 
     const isInHubs = isProjectsPath && !isNotificationsPath;
 
@@ -41,14 +58,14 @@ export function withDockItems<P extends WithDockItemsProps>(WrappedComponent: Re
             {
               label: "Work Spaces",
               icon: <WorkspaceOutline className="size-5" />,
-              href: `/${workspaceSlug}/workspace-views/`,
+              href: workSpacesHref,
               isActive: isInHubs && isWorkSpacesHubPath,
               shouldRender: true,
             },
             {
               label: "Teams",
               icon: <TeamspacesOutline className="size-5" />,
-              href: `/${workspaceSlug}/teams/roles/`,
+              href: teamsHref,
               isActive: isInHubs && isTeamsHubPath,
               shouldRender: true,
             },

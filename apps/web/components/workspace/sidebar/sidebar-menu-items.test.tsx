@@ -49,12 +49,12 @@ describe("SidebarMenuItems: company dashboard", () => {
     state.asked = [];
   });
 
-  it("is in the Workspace group, right after Projects, for a workspace admin", () => {
+  it("is the first item of the Workspace group, before Projects, for a workspace admin", () => {
     render(<SidebarMenuItems showStatic={false} />);
 
     expect(dashboardLink()?.getAttribute("href")).toBe("/acme/dashboard/");
     const names = screen.getAllByRole("link").map((link) => link.textContent);
-    expect(names.indexOf("company_dashboard.menu")).toBe(names.indexOf("projects") + 1);
+    expect(names.indexOf("company_dashboard.menu")).toBeLessThan(names.indexOf("projects"));
     expect(state.asked).toContain("company_dashboard");
   });
 

@@ -97,6 +97,7 @@ export const coreRoutes: RouteConfigEntry[] = [
         // Teams: roles and teams of the workspace (roles and teams are gated by the "teams" feature flag on the API;
         // members is the workspace members list and is not gated by it)
         layout("./(all)/[workspaceSlug]/(projects)/teams/layout.tsx", [
+          route(":workspaceSlug/teams/dashboard", "./(all)/[workspaceSlug]/(projects)/teams/dashboard/page.tsx"),
           route(":workspaceSlug/teams/roles", "./(all)/[workspaceSlug]/(projects)/teams/roles/page.tsx"),
           route(":workspaceSlug/teams/teams", "./(all)/[workspaceSlug]/(projects)/teams/teams/page.tsx"),
           route(":workspaceSlug/teams/members", "./(all)/[workspaceSlug]/(projects)/teams/members/page.tsx"),

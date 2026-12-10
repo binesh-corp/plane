@@ -69,6 +69,8 @@ ESTIMATE_TYPE_NOT_IN_PLAN_MESSAGE = "این نوع تخمین در پلن این
 WORK_ITEM_SECTIONS_FLAG_CODE = "work_item_extra_sections"
 WORK_ITEM_SECTIONS_NOT_IN_PLAN_MESSAGE = "بخش‌های توضیحات فنی و دستورالعمل Agent در پلن این ورک‌اسپیس فعال نیست."
 TEAMS_FLAG_CODE = "teams"
+TEAM_DASHBOARD_FLAG_CODE = "team_dashboard"
+TEAM_DASHBOARD_NOT_IN_PLAN_MESSAGE = "داشبورد تیم‌ها در پلن این ورک‌اسپیس فعال نیست."
 PROJECT_DASHBOARD_FLAG_CODE = "project_dashboard"
 ESTIMATE_ACCURACY_FLAG_CODE = "estimate_accuracy"
 COMPANY_DASHBOARD_FLAG_CODE = "company_dashboard"
@@ -529,6 +531,10 @@ def estimate_accuracy_rejection(workspace) -> Optional[Dict[str, Any]]:
 
 def company_dashboard_rejection(workspace) -> Optional[Dict[str, Any]]:
     return feature_gate_rejection(workspace, COMPANY_DASHBOARD_FLAG_CODE, message=COMPANY_DASHBOARD_NOT_IN_PLAN_MESSAGE)
+
+
+def team_dashboard_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(workspace, TEAM_DASHBOARD_FLAG_CODE, message=TEAM_DASHBOARD_NOT_IN_PLAN_MESSAGE)
 
 
 def teams_rejection(workspace) -> Optional[Dict[str, Any]]:

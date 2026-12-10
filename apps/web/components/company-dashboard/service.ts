@@ -39,13 +39,39 @@ export type TCompanyMemberRow = {
   accuracy: { measured: number; accurate: number; over: number; under: number };
 };
 
+export type TModuleVerdict = "late" | "over_pace" | "nothing_delivered";
+
+export type TCompanyModuleRow = {
+  id: string;
+  name: string;
+  project_id: string;
+  project_name: string;
+  workspace_slug: string;
+  is_member: boolean;
+  target_date: string;
+  open: number;
+  verdict: TModuleVerdict;
+  /** days late, days over at this pace, or the days nothing was delivered in */
+  days: number;
+};
+
 export type TCompanyDashboard = {
   days: TCompanyDashboardDays;
   /** Every workspace the viewer can pick, whatever is picked now. */
   workspaces: TCompanyWorkspace[];
   excluded_workspaces: TCompanyWorkspace[];
   summary: { projects: number; open: number; delivered: number; overdue: number };
-  trend: { start: string; end: string; delivered: number }[];
+  trend: { start: string; end: string; delivered: number; created: number }[];
+  /** the worst modules at risk; `total` counts all of them, `dated` and `undated` the open modules */
+  modules: { items: TCompanyModuleRow[]; total: number; dated: number; undated: number };
+  overdue_age: { week: number; month: number; older: number };
+  planning: {
+    open: number;
+    without_assignee: number;
+    without_due_date: number;
+    estimable: number;
+    without_estimate: number;
+  };
   projects: TCompanyProjectRow[];
   members: TCompanyMemberRow[];
   /** false when no workspace in the report can fill the column. */

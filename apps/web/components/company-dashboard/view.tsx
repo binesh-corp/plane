@@ -4,55 +4,31 @@
  * See the LICENSE file for details.
  */
 
+import type { ReactNode } from "react";
 // plane imports
 import { useTranslation } from "@plane/i18n";
-import { renderFormattedDate } from "@plane/utils";
 // components
 import { StatWidget } from "@/components/home/home-project-report-charts";
-import { STATE_CHART_COLORS } from "@/components/project/dashboard/helpers";
 // local imports
+import { FlowChart } from "./flow-chart";
+import { OverdueAge, PlanningHealth } from "./health";
+import { ModulesAtRisk } from "./modules-at-risk";
 import type { TCompanyDashboard } from "./service";
 import { MembersTable, ProjectsTable } from "./tables";
 
-const CARD = "flex flex-col gap-3 rounded-lg border border-subtle bg-layer-1 p-4";
+const CARD = "flex min-w-0 flex-col gap-3 rounded-lg border border-subtle bg-layer-1 p-4";
 
-const dayLabel = (date: string) => renderFormattedDate(date, "MMM dd") ?? date;
-
-/** Delivered work per week: one series, so each bar carries its own count and there is no legend. */
-const TrendChart = ({ trend }: { trend: TCompanyDashboard["trend"] }) => {
+/** A card that shows the present moment, whatever period is picked. */
+const NowCard = ({ title, children }: { title: string; children: ReactNode }) => {
   const { t } = useTranslation();
-  const highest = Math.max(...trend.map((week) => week.delivered), 1);
-
   return (
-    <div className="flex flex-col gap-1">
-      <ul className="flex h-32 items-end gap-1" aria-label={t("company_dashboard.trend_title")}>
-        {trend.map((week) => {
-          const label = `${dayLabel(week.start)} – ${dayLabel(week.end)}: ${week.delivered}`;
-          return (
-            <li
-              key={week.end}
-              className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1"
-              aria-label={label}
-              title={label}
-            >
-              <span className="text-body-xs-regular text-secondary">{week.delivered}</span>
-              <span
-                className="w-full max-w-10 rounded-t"
-                style={{
-                  height: `${(week.delivered / highest) * 75}%`,
-                  backgroundColor: STATE_CHART_COLORS.completed,
-                }}
-              />
-            </li>
-          );
-        })}
-      </ul>
-      {/* only the ends are dated: thirteen dates do not fit a phone */}
-      <div className="flex justify-between gap-2 text-body-xs-regular text-tertiary">
-        <span>{trend.length > 0 ? dayLabel(trend[0].start) : ""}</span>
-        <span>{trend.length > 0 ? dayLabel(trend[trend.length - 1].end) : ""}</span>
+    <section className={CARD} aria-label={title}>
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-body-sm-semibold text-primary">{title}</h2>
+        <span className="text-body-xs-regular text-tertiary">{t("company_dashboard.as_of_now")}</span>
       </div>
-    </div>
+      {children}
+    </section>
   );
 };
 
@@ -79,9 +55,20 @@ export const CompanyDashboardView = ({ data }: { data: TCompanyDashboard }) => {
         />
       </section>
       <section className={CARD}>
-        <h2 className="text-body-sm-semibold text-primary">{t("company_dashboard.trend_title")}</h2>
-        <TrendChart trend={data.trend} />
+        <h2 className="text-body-sm-semibold text-primary">{t("company_dashboard.flow_title")}</h2>
+        <FlowChart trend={data.trend} />
       </section>
+      <NowCard title={t("company_dashboard.risk_title")}>
+        <ModulesAtRisk modules={data.modules} />
+      </NowCard>
+      <div className="grid gap-4 md:grid-cols-2">
+        <NowCard title={t("company_dashboard.age_title")}>
+          <OverdueAge age={data.overdue_age} />
+        </NowCard>
+        <NowCard title={t("company_dashboard.planning_title")}>
+          <PlanningHealth planning={data.planning} />
+        </NowCard>
+      </div>
       <section className={CARD}>
         <h2 className="text-body-sm-semibold text-primary">{t("company_dashboard.projects")}</h2>
         {data.projects.length === 0 ? (

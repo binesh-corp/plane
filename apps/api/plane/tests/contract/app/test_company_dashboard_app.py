@@ -21,6 +21,8 @@ from plane.db.models import (
     IssueAssignee,
     IssueSpendValue,
     IssueWorklog,
+    Module,
+    ModuleIssue,
     Project,
     ProjectMember,
     State,
@@ -388,3 +390,209 @@ def test_queries_do_not_grow_with_members(session_client, workspace, project, st
 
     with django_assert_max_num_queries(len(one)):
         session_client.get(URL)
+
+
+def _open(project, state, **fields):
+    return Issue.objects.create(name="open", project=project, state=state, **fields)
+
+
+def _days_ago(days):
+    return timezone.now().date() - timedelta(days=days)
+
+
+@pytest.mark.django_db
+def test_created_per_week(session_client, project, states):
+    triage = State.objects.create(name="triage", group="triage", project=project, workspace=project.workspace)
+    _open(project, states["started"])
+    _open(project, states["started"], archived_at=timezone.now().date())
+    _open(project, states["cancelled"])
+    _open(project, states["started"], is_draft=True)
+    _open(project, triage)
+    older = _open(project, states["started"])
+    Issue.objects.filter(pk=older.pk).update(created_at=timezone.now() - timedelta(days=8))
+
+    data = session_client.get(URL).data
+
+    assert [week["created"] for week in data["trend"]][-2:] == [1, 2]
+
+
+@pytest.mark.django_db
+def test_overdue_age_edges(session_client, project, states):
+    for days in (0, 1, 7, 8, 30, 31):
+        _open(project, states["started"], target_date=_days_ago(days))
+    _done(project, states["completed"], 1, target_date=_days_ago(10))
+
+    data = session_client.get(URL).data
+
+    assert data["overdue_age"] == {"week": 2, "month": 2, "older": 1}
+    assert data["summary"]["overdue"] == 5
+
+
+@pytest.mark.django_db
+def test_planning_health(session_client, workspace, project, states):
+    estimate = _estimate(project, "points")
+    ali = _member(workspace, "ali")
+    ProjectMember.objects.create(project=project, member=ali, workspace=workspace, role=15)
+    full = _open(project, states["started"], target_date=_days_ago(-3), estimate_point=_point(estimate, "3", 1))
+    _assign(full, ali)
+    _open(project, states["started"])
+    removed = _assign(_open(project, states["started"]), ali)
+    IssueAssignee.objects.filter(pk=removed.pk).update(deleted_at=timezone.now())
+    stateless = _open(project, states["started"])
+    # save() fills in a state, so it is cleared afterwards
+    Issue.objects.filter(pk=stateless.pk).update(state=None)
+    _done(project, states["completed"], 1)
+
+    assert session_client.get(URL).data["planning"] == {
+        "open": 4,
+        "without_assignee": 3,
+        "without_due_date": 3,
+        "estimable": 4,
+        "without_estimate": 3,
+    }
+
+
+@pytest.mark.django_db
+def test_planning_counts_the_work_of_people_who_left_as_unassigned(session_client, workspace, project, states):
+    ali, sara = _member(workspace, "ali"), _member(workspace, "sara")
+    for user in (ali, sara):
+        ProjectMember.objects.create(project=project, member=user, workspace=workspace, role=15)
+    _assign(_open(project, states["started"]), sara)
+    shared = _open(project, states["started"])
+    _assign(shared, sara)
+    _assign(shared, ali)
+    # removing a member only deactivates the membership; the assignment rows stay
+    ProjectMember.objects.filter(project=project, member=sara).update(is_active=False)
+
+    assert session_client.get(URL).data["planning"]["without_assignee"] == 1
+
+
+@pytest.mark.django_db
+def test_planning_without_an_estimate_attribute(session_client, project, states):
+    _open(project, states["started"])
+
+    planning = session_client.get(URL).data["planning"]
+
+    assert (planning["open"], planning["estimable"], planning["without_estimate"]) == (1, 0, 0)
+
+
+@pytest.mark.django_db
+def test_planning_leaves_out_rolled_up_parents(session_client, project, states):
+    _estimate(project, "time")
+    parent = _open(project, states["started"])
+    _open(project, states["started"], parent=parent)
+
+    assert session_client.get(URL).data["planning"]["estimable"] == 1
+
+
+def _modules_on(project):
+    Project.objects.filter(pk=project.pk).update(module_view=True)
+
+
+def _module(project, name, due_in=None, items=(), **fields):
+    """A module due ``due_in`` days from today, holding the given work items."""
+    target = None if due_in is None else timezone.now().date() + timedelta(days=due_in)
+    module = Module.objects.create(
+        name=name, project=project, workspace=project.workspace, target_date=target, **fields
+    )
+    for issue in items:
+        ModuleIssue.objects.create(module=module, issue=issue, project=project, workspace=project.workspace)
+    return module
+
+
+def _risk(session_client):
+    return session_client.get(URL).data["modules"]
+
+
+@pytest.mark.django_db
+def test_a_module_holds_the_work_of_its_child_modules(session_client, project, states):
+    _modules_on(project)
+    epic = _module(project, "epic", -3, level="epic")
+    _module(project, "feature", -1, [_open(project, states["started"]), _open(project, states["started"])], parent=epic)
+
+    rows = _risk(session_client)["items"]
+
+    assert [(row["name"], row["open"], row["verdict"], row["days"]) for row in rows] == [
+        ("epic", 2, "late", 3),
+        ("feature", 2, "late", 1),
+    ]
+
+
+@pytest.mark.django_db
+def test_modules_that_are_not_judged(session_client, project, states):
+    _modules_on(project)
+    item = _open(project, states["started"])
+    _module(project, "archived", -1, [item], archived_at=timezone.now())
+    _module(project, "completed", -1, [item], status="completed")
+    _module(project, "cancelled", -1, [item], status="cancelled")
+    for identifier, fields in (("OFF", {"module_view": False}), ("OLD", {"archived_at": timezone.now()})):
+        other = Project.objects.create(name=identifier, identifier=identifier, workspace=project.workspace)
+        Project.objects.filter(pk=other.pk).update(**{"module_view": True, **fields})
+        state = State.objects.create(name="s", group="started", project=other, workspace=other.workspace)
+        _module(other, identifier, -1, [_open(other, state)])
+
+    assert _risk(session_client) == {"items": [], "total": 0, "dated": 0, "undated": 0}
+
+
+@pytest.mark.django_db
+def test_paused_is_judged_and_undated_modules_are_counted(session_client, project, states):
+    _modules_on(project)
+    _module(project, "paused", -2, [_open(project, states["started"])], status="paused")
+    _module(project, "no date")
+    _module(project, "empty", -2)
+
+    risk = _risk(session_client)
+
+    assert [row["name"] for row in risk["items"]] == ["paused"]
+    assert (risk["total"], risk["dated"], risk["undated"]) == (1, 2, 1)
+
+
+@pytest.mark.django_db
+def test_worst_modules_come_first(session_client, project, states):
+    _modules_on(project)
+    one = [_open(project, states["started"])]
+    slow = [_open(project, states["started"]) for _ in range(5)] + [_done(project, states["completed"], 1)]
+    _module(project, "silent", 5, one)
+    _module(project, "slow", 3, slow)
+    _module(project, "late a little", -2, one)
+    _module(project, "late a lot", -10, one)
+
+    rows = _risk(session_client)["items"]
+
+    assert [(row["name"], row["verdict"]) for row in rows] == [
+        ("late a lot", "late"),
+        ("late a little", "late"),
+        ("slow", "over_pace"),
+        ("silent", "nothing_delivered"),
+    ]
+
+
+@pytest.mark.django_db
+def test_only_ten_modules_are_listed(session_client, project, states):
+    _modules_on(project)
+    item = _open(project, states["started"])
+    for number in range(12):
+        _module(project, f"m{number}", -1, [item])
+
+    risk = _risk(session_client)
+
+    assert (len(risk["items"]), risk["total"]) == (10, 12)
+
+
+@pytest.mark.django_db
+def test_modules_follow_access(session_client, create_user, project, states):
+    _, joined_not = _workspace("second", create_user, 20)
+    _, foreign = _workspace("foreign", create_user, None)
+    for target, name in ((joined_not, "theirs"), (foreign, "foreign")):
+        _modules_on(target)
+        state = State.objects.create(name="s", group="started", project=target, workspace=target.workspace)
+        _module(target, name, -1, [_open(target, state)])
+    _modules_on(project)
+    _module(project, "mine", -2, [_open(project, states["started"])])
+
+    rows = _risk(session_client)["items"]
+
+    assert [(row["name"], row["is_member"], row["workspace_slug"]) for row in rows] == [
+        ("mine", True, "test-workspace"),
+        ("theirs", False, "second"),
+    ]

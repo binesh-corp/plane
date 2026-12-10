@@ -5,25 +5,31 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { membersToAdd, projectRoleForWorkspaceMember } from "./team-members-to-add";
+import { projectRoleForWorkspaceMember, teamChanges } from "./team-members-to-add";
 
 const GUEST = 5;
 const MEMBER = 15;
 const ADMIN = 20;
 
-describe("membersToAdd", () => {
-  it("skips members who are already in the project", () => {
-    const inProject = new Set(["a"]);
+const inProject = (id: string) => id === "in" || id === "out";
 
-    expect(membersToAdd(["a", "b", "c"], (id) => inProject.has(id))).toEqual(["b", "c"]);
+describe("teamChanges", () => {
+  it("adds the ticked members who are not in the project and removes the unticked ones who are", () => {
+    expect(teamChanges(["in", "out", "new", "skipped"], inProject, new Set(["out", "skipped"]))).toEqual({
+      toAdd: ["new"],
+      toRemove: ["out"],
+    });
   });
 
-  it("returns each member once even when the team lists them twice", () => {
-    expect(membersToAdd(["a", "a", "b"], () => false)).toEqual(["a", "b"]);
+  it("counts a member once even when the team lists them twice", () => {
+    expect(teamChanges(["new", "new", "out", "out"], inProject, new Set(["out"]))).toEqual({
+      toAdd: ["new"],
+      toRemove: ["out"],
+    });
   });
 
-  it("returns nothing when every team member is already in the project", () => {
-    expect(membersToAdd(["a"], () => true)).toEqual([]);
+  it("changes nothing when every ticked member is already in the project", () => {
+    expect(teamChanges(["in"], inProject, new Set())).toEqual({ toAdd: [], toRemove: [] });
   });
 });
 

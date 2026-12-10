@@ -26,11 +26,11 @@ import {
 import { describeTeamsError } from "@/components/teams/team-errors";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
-import { useUserPermissions } from "@/hooks/store/user";
+import { useUser, useUserPermissions } from "@/hooks/store/user";
 // services
 import { teamService, type TWorkspaceTeam } from "@/services/team.service";
 // local imports
-import { membersToAdd, projectRoleForWorkspaceMember } from "./team-members-to-add";
+import { projectRoleForWorkspaceMember, teamChanges } from "./team-members-to-add";
 
 type Props = {
   isOpen: boolean;
@@ -39,18 +39,30 @@ type Props = {
   workspaceSlug: string;
 };
 
-/** Adds the members of a workspace team to the project. Members already in the project are skipped. */
+const people = (count: number) => (count === 1 ? "member" : "members");
+
+/** The button says exactly what pressing it will do. */
+const applyLabel = (added: number, removed: number): string => {
+  if (added && removed) return `Apply: add ${added}, remove ${removed}`;
+  if (added) return `Add ${added} ${people(added)}`;
+  if (removed) return `Remove ${removed} ${people(removed)}`;
+  return "No changes";
+};
+
+/** Chooses which members of a workspace team are in the project: adds the ticked, removes the unticked. */
 export const AddTeamToProjectModal = observer(function AddTeamToProjectModal(props: Props) {
   const { isOpen, onClose, projectId, workspaceSlug } = props;
   // state
   const [selectedTeamId, setSelectedTeamId] = useState("");
+  const [unticked, setUnticked] = useState<ReadonlySet<string>>(new Set());
   const [isSubmitting, setIsSubmitting] = useState(false);
   // store hooks
   const {
-    project: { getProjectMemberDetails, bulkAddMembersToProject },
+    project: { getProjectMemberDetails, bulkAddMembersToProject, removeMemberFromProject },
     workspace: { getWorkspaceMemberDetails },
   } = useMember();
   const { getProjectRoleByWorkspaceSlugAndProjectId } = useUserPermissions();
+  const { data: currentUser } = useUser();
   // teams, fetched only while the dialog is open
   const {
     data: teams,
@@ -66,12 +78,6 @@ export const AddTeamToProjectModal = observer(function AddTeamToProjectModal(pro
     const details = getProjectMemberDetails(memberId, projectId);
     return !!(details?.member.id && details?.original_role);
   };
-  const idsToAdd = selectedTeam
-    ? membersToAdd(
-        selectedTeam.members.map((member) => member.member_id),
-        isProjectMember
-      )
-    : [];
   const roleOf = (memberId: string) =>
     projectRoleForWorkspaceMember(
       getWorkspaceMemberDetails(memberId)?.role ?? EUserPermissions.MEMBER,
@@ -79,37 +85,72 @@ export const AddTeamToProjectModal = observer(function AddTeamToProjectModal(pro
     );
   const nameOf = (memberId: string) => getWorkspaceMemberDetails(memberId)?.member.display_name ?? memberId;
 
+  const memberIds = [...new Set(selectedTeam?.members.map((member) => member.member_id) ?? [])];
+  const { toAdd, toRemove } = teamChanges(memberIds, isProjectMember, unticked);
+  // the server refuses removing yourself or someone with a higher role than yours
+  const myRole =
+    (currentUser && getProjectMemberDetails(currentUser.id, projectId)?.original_role) ?? currentProjectRole;
+  const isLocked = (memberId: string) =>
+    isProjectMember(memberId) &&
+    (memberId === currentUser?.id ||
+      Number(getProjectMemberDetails(memberId, projectId)?.original_role) > Number(myRole));
+  const statusOf = (memberId: string) => {
+    if (isProjectMember(memberId)) {
+      if (isLocked(memberId)) return "In project, cannot be removed here";
+      return unticked.has(memberId) ? "Will be removed" : "In project";
+    }
+    return unticked.has(memberId) ? "Not added" : `Will be added as ${ROLE[roleOf(memberId) as keyof typeof ROLE]}`;
+  };
+
+  const toggle = (memberId: string) =>
+    setUnticked((current) => {
+      const next = new Set(current);
+      if (!next.delete(memberId)) next.add(memberId);
+      return next;
+    });
+
+  const selectTeam = (teamId: string) => {
+    setSelectedTeamId(teamId);
+    setUnticked(new Set());
+  };
+
   const handleClose = () => {
-    setSelectedTeamId("");
+    selectTeam("");
     onClose();
   };
 
-  const handleAdd = async () => {
-    if (!selectedTeam || idsToAdd.length === 0 || isSubmitting) return;
+  const handleApply = async () => {
+    if (!selectedTeam || toAdd.length + toRemove.length === 0 || isSubmitting) return;
     setIsSubmitting(true);
-    try {
-      await bulkAddMembersToProject(workspaceSlug, projectId, {
-        members: idsToAdd.map((memberId) => ({ member_id: memberId, role: roleOf(memberId) })),
-      });
+    const results = await Promise.allSettled([
+      ...(toAdd.length
+        ? [
+            bulkAddMembersToProject(workspaceSlug, projectId, {
+              members: toAdd.map((memberId) => ({ member_id: memberId, role: roleOf(memberId) })),
+            }),
+          ]
+        : []),
+      ...toRemove.map((memberId) => removeMemberFromProject(workspaceSlug, projectId, memberId)),
+    ]);
+    setIsSubmitting(false);
+    const failed = results.find((result) => result.status === "rejected");
+    if (failed) {
+      // the project member service rejects with the response body itself, not with the request error
+      const refusal = (failed.reason as { error?: string } | undefined)?.error;
       setToast({
-        title: "Success!",
-        type: "success",
-        message: `${idsToAdd.length} members from ${selectedTeam.name} added to the project.`,
-      });
-      handleClose();
-    } catch (err) {
-      setToast({
-        title: "Could not add the team",
+        title: "Not every change could be made",
         type: "error",
-        message: describeTeamsError(err).message,
+        message: refusal ?? describeTeamsError(failed.reason).message,
       });
-    } finally {
-      setIsSubmitting(false);
+      return;
     }
+    setToast({
+      title: "Success!",
+      type: "success",
+      message: `${selectedTeam.name}: added ${toAdd.length}, removed ${toRemove.length}.`,
+    });
+    handleClose();
   };
-
-  const addLabel =
-    idsToAdd.length === 0 ? "Add members" : `Add ${idsToAdd.length} ${idsToAdd.length === 1 ? "member" : "members"}`;
 
   return (
     <Dialog
@@ -122,10 +163,10 @@ export const AddTeamToProjectModal = observer(function AddTeamToProjectModal(pro
         <DialogMain>
           <DialogHeader>
             <DialogHeading>
-              <DialogTitle>Add team</DialogTitle>
+              <DialogTitle>Add or manage a team</DialogTitle>
               <DialogDescription>
-                Pick a team. Its members who are not in this project yet are added with their workspace role, up to your
-                own project role.
+                Pick a team, then tick who should be in this project and untick who should not. New members get their
+                workspace role, up to your own project role.
               </DialogDescription>
             </DialogHeading>
           </DialogHeader>
@@ -144,7 +185,7 @@ export const AddTeamToProjectModal = observer(function AddTeamToProjectModal(pro
                     Team
                     <select
                       value={selectedTeamId}
-                      onChange={(event) => setSelectedTeamId(event.target.value)}
+                      onChange={(event) => selectTeam(event.target.value)}
                       className="rounded-md border border-subtle bg-layer-1 px-2 py-1.5 text-body-sm-regular text-primary"
                     >
                       <option value="">Select a team</option>
@@ -157,16 +198,23 @@ export const AddTeamToProjectModal = observer(function AddTeamToProjectModal(pro
                   </label>
                   {selectedTeam && (
                     <ul className="flex max-h-64 flex-col gap-1 overflow-y-auto">
-                      {selectedTeam.members.map((member) => (
-                        <li
-                          key={member.member_id}
-                          className="flex items-center justify-between gap-2 text-body-sm-regular text-primary"
-                        >
-                          <span className="truncate">{nameOf(member.member_id)}</span>
-                          <span className="shrink-0 text-body-xs-regular text-tertiary">
-                            {isProjectMember(member.member_id)
-                              ? "Already in project"
-                              : ROLE[roleOf(member.member_id) as keyof typeof ROLE]}
+                      {memberIds.map((memberId) => (
+                        <li key={memberId} className="flex items-center justify-between gap-2 text-body-sm-regular">
+                          <label className="flex min-w-0 items-center gap-2 text-primary">
+                            <input
+                              type="checkbox"
+                              checked={isLocked(memberId) || !unticked.has(memberId)}
+                              disabled={isLocked(memberId) || isSubmitting}
+                              onChange={() => toggle(memberId)}
+                            />
+                            <span className="truncate">{nameOf(memberId)}</span>
+                          </label>
+                          <span
+                            className={`shrink-0 text-body-xs-regular ${
+                              toRemove.includes(memberId) ? "text-danger-primary" : "text-tertiary"
+                            }`}
+                          >
+                            {statusOf(memberId)}
                           </span>
                         </li>
                       ))}
@@ -184,10 +232,10 @@ export const AddTeamToProjectModal = observer(function AddTeamToProjectModal(pro
               variant="primary"
               size="md"
               stretch="auto"
-              label={addLabel}
-              disabled={!selectedTeam || idsToAdd.length === 0 || isSubmitting}
+              label={applyLabel(toAdd.length, toRemove.length)}
+              disabled={toAdd.length + toRemove.length === 0 || isSubmitting}
               loading={isSubmitting}
-              onClick={handleAdd}
+              onClick={handleApply}
             />
           </div>
         </DialogActions>

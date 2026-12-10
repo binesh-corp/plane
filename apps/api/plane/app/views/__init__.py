@@ -212,6 +212,7 @@ from .estimate.base import (
 )
 from .estimate.module_report import ProjectModuleReportEndpoint
 from .workspace.company_dashboard import CompanyDashboardEndpoint
+from .workspace.team_dashboard import WorkspaceTeamDashboardEndpoint
 from .estimate.accuracy import ProjectEstimateAccuracyEndpoint
 from .project.dashboard import ProjectDashboardEndpoint
 
@@ -281,4 +282,3 @@ from .time_tracking import (
     WorkspaceRunningTimersEndpoint,
     ProjectLoggedSecondsEndpoint,
 )
-

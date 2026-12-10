@@ -13,10 +13,10 @@ import { formatHours, percentOf, sortRows } from "./helpers";
 import type { TSortDirection } from "./helpers";
 import type { TCompanyDashboard, TCompanyMemberRow } from "./service";
 
-const HEAD_CELL = "px-2 py-1.5 text-start font-medium whitespace-nowrap text-tertiary";
-const CELL = "px-2 py-1.5 whitespace-nowrap text-secondary";
+export const HEAD_CELL = "px-2 py-1.5 text-start font-medium whitespace-nowrap text-tertiary";
+export const CELL = "px-2 py-1.5 whitespace-nowrap text-secondary";
 // narrow screens keep room for the figures beside the name
-const NAME_CELL = "max-w-32 truncate md:max-w-56 px-2 py-1.5 text-start font-normal text-primary";
+export const NAME_CELL = "max-w-32 truncate md:max-w-56 px-2 py-1.5 text-start font-normal text-primary";
 
 /** A share with what it was taken from, or a dash for a share of nothing. */
 const Share = ({ part, total }: { part: number; total: number }) => {

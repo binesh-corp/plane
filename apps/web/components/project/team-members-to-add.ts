@@ -5,15 +5,19 @@
  */
 
 /**
- * The team's members who are not yet in the project. A member listed twice is returned once.
+ * What applying the ticks would do: ticked members who are not in the project are added, unticked members who
+ * are in it are removed. A member listed twice is returned once.
  */
-export const membersToAdd = (teamMemberIds: string[], isProjectMember: (memberId: string) => boolean): string[] => {
-  const seen = new Set<string>();
-  return teamMemberIds.filter((memberId) => {
-    if (seen.has(memberId) || isProjectMember(memberId)) return false;
-    seen.add(memberId);
-    return true;
-  });
+export const teamChanges = (
+  teamMemberIds: string[],
+  isProjectMember: (memberId: string) => boolean,
+  unticked: ReadonlySet<string>
+): { toAdd: string[]; toRemove: string[] } => {
+  const ids = [...new Set(teamMemberIds)];
+  return {
+    toAdd: ids.filter((id) => !isProjectMember(id) && !unticked.has(id)),
+    toRemove: ids.filter((id) => isProjectMember(id) && unticked.has(id)),
+  };
 };
 
 /**

@@ -10,7 +10,7 @@ from datetime import timedelta
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 # Django imports
-from django.db.models import Count, Q
+from django.db.models import Count, Exists, OuterRef, Q
 
 # Module imports
 from plane.app.permissions import ROLE
@@ -22,6 +22,7 @@ from plane.billing.services.entitlements import (
 )
 from plane.db.models import Issue, IssueAssignee, IssueWorklog, Project, ProjectMember, WorkspaceMember
 from plane.db.models.estimate import EstimateType
+from plane.utils.company_modules import modules_at_risk
 from plane.utils.estimate_accuracy import classify
 from plane.utils.estimate_readings import estimate_readings, rolled_up_parent_ids, spend_readings
 from plane.utils.member_rates import can_see_auto_cost
@@ -51,7 +52,7 @@ def company_dashboard_scope(user) -> tuple:
     return covered, excluded
 
 
-def _zone(name):
+def zone_of(name):
     try:
         return ZoneInfo(name or "UTC")
     except (ZoneInfoNotFoundError, ValueError):
@@ -69,7 +70,14 @@ def _by_today(todays: dict) -> dict:
 def _current_figures(todays: dict) -> dict:
     """Counts of each project as of now, by the same rules as the project dashboard."""
     figures = {}
+    # removing a member only deactivates the membership, so an assignment alone does not mean someone owns the work
+    active_member = ProjectMember.objects.filter(
+        project_id=OuterRef("project_id"), member_id=OuterRef("assignee_id"), is_active=True
+    )
+    owners = IssueAssignee.objects.filter(Exists(active_member), issue_id=OuterRef("pk"), deleted_at__isnull=True)
+    unassigned = ~Q(Exists(owners))
     for today, project_ids in _by_today(todays).items():
+        week_ago, month_ago = today - timedelta(days=7), today - timedelta(days=30)
         rows = (
             Issue.issue_objects.filter(project_id__in=project_ids)
             # the model's ordering would otherwise split the groups
@@ -81,6 +89,12 @@ def _current_figures(todays: dict) -> dict:
                 cancelled=Count("id", filter=Q(state__group="cancelled")),
                 open=Count("id", filter=STILL_OPEN),
                 overdue=Count("id", filter=STILL_OPEN & Q(target_date__lt=today)),
+                # days past due: 1-7, 8-30, more than 30
+                overdue_week=Count("id", filter=STILL_OPEN & Q(target_date__lt=today, target_date__gte=week_ago)),
+                overdue_month=Count("id", filter=STILL_OPEN & Q(target_date__lt=week_ago, target_date__gte=month_ago)),
+                overdue_older=Count("id", filter=STILL_OPEN & Q(target_date__lt=month_ago)),
+                without_assignee=Count("id", filter=STILL_OPEN & unassigned),
+                without_due_date=Count("id", filter=STILL_OPEN & Q(target_date__isnull=True)),
             )
         )
         figures.update({row["project_id"]: row for row in rows})
@@ -107,16 +121,53 @@ def _delivered_items(zones: dict, todays: dict, days: int, now) -> list:
     return items
 
 
-def _trend(items: list, days: int, today) -> list:
-    """Delivered work per week, oldest first. Weeks are counted back from today."""
-    counts = defaultdict(int)
+def _created_ages(zones: dict, todays: dict, days: int, now) -> list:
+    """The age in days of each work item created inside the period, leaving out those now cancelled."""
+    rows = (
+        Issue.objects.filter(project_id__in=list(zones), is_draft=False, created_at__gte=now - timedelta(days=days + 2))
+        .exclude(state__group__in=("cancelled", "triage"))
+        .values_list("project_id", "created_at")
+    )
+    ages = (
+        (todays[project_id] - created_at.astimezone(zones[project_id]).date()).days for project_id, created_at in rows
+    )
+    return [age for age in ages if 0 <= age < days]
+
+
+def _estimate_presence(projects: list) -> tuple:
+    """Open work items that could carry a primary estimate, and how many of them do not."""
+    estimable = without = 0
+    for project in projects:
+        estimate = project.estimate
+        if estimate is None or estimate.deleted_at is not None:
+            continue
+        rows = dict(
+            Issue.issue_objects.filter(STILL_OPEN, project_id=project.id).values_list(
+                "id", "estimate_point__estimate_id"
+            )
+        )
+        if not rows:
+            continue
+        for issue_id in rolled_up_parent_ids(project, estimate):
+            rows.pop(issue_id, None)
+        estimable += len(rows)
+        without += sum(1 for estimate_id in rows.values() if estimate_id != estimate.id)
+    return estimable, without
+
+
+def _trend(items: list, created: list, days: int, today) -> list:
+    """Created and delivered work per week, oldest first. Weeks are counted back from today."""
+    delivered_counts, created_counts = defaultdict(int), defaultdict(int)
     for item in items:
-        counts[item["age"] // 7] += 1
+        delivered_counts[item["age"] // 7] += 1
+    for age in created:
+        created_counts[age // 7] += 1
     return [
         {
             "start": (today - timedelta(days=min(week * 7 + 6, days - 1))).isoformat(),
             "end": (today - timedelta(days=week * 7)).isoformat(),
-            "delivered": counts[week],
+            "delivered": delivered_counts[week],
+            "created": created_counts[week],
         }
         for week in reversed(range((days + 6) // 7))
     ]
@@ -231,7 +282,7 @@ def build_company_dashboard(user, workspaces: list, days: int, now) -> dict:
             workspace_id__in=[workspace.id for workspace in workspaces], archived_at__isnull=True
         ).select_related("workspace", "estimate")
     )
-    zones = {project.id: _zone(project.timezone) for project in projects}
+    zones = {project.id: zone_of(project.timezone) for project in projects}
     todays = {project.id: now.astimezone(zones[project.id]).date() for project in projects}
     figures = _current_figures(todays)
     delivered = _delivered_items(zones, todays, days, now)
@@ -293,6 +344,12 @@ def build_company_dashboard(user, workspaces: list, days: int, now) -> dict:
         )
     rows.sort(key=lambda row: (-row["overdue"], row["progress"], row["name"].lower()))
 
+    def total(name):
+        return sum(counts[name] for counts in figures.values())
+
+    estimable, without_estimate = _estimate_presence(projects)
+    created = _created_ages(zones, todays, days, now)
+
     return {
         "summary": {
             "projects": len(rows),
@@ -300,8 +357,21 @@ def build_company_dashboard(user, workspaces: list, days: int, now) -> dict:
             "delivered": len(delivered),
             "overdue": sum(row["overdue"] for row in rows),
         },
-        "trend": _trend(delivered, days, now.astimezone(_zone(user.user_timezone)).date()),
+        "trend": _trend(delivered, created, days, now.astimezone(zone_of(user.user_timezone)).date()),
+        "overdue_age": {
+            "week": total("overdue_week"),
+            "month": total("overdue_month"),
+            "older": total("overdue_older"),
+        },
+        "planning": {
+            "open": total("open"),
+            "without_assignee": total("without_assignee"),
+            "without_due_date": total("without_due_date"),
+            "estimable": estimable,
+            "without_estimate": without_estimate,
+        },
         "projects": rows,
+        "modules": modules_at_risk(projects, todays, zones, joined),
         "members": sorted(members.values(), key=lambda row: (row["display_name"].lower(), row["id"])),
         "columns": {"logged_time": bool(tracked), "accuracy": bool(measurable)},
     }

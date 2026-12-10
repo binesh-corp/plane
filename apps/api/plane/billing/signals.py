@@ -30,6 +30,7 @@ DEFAULT_ON_FOR_NEW_PLANS = (
     "project_dashboard",
     "estimate_accuracy",
     "company_dashboard",
+    "team_dashboard",
 )
 
 

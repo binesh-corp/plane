@@ -15,7 +15,8 @@ export default function TeamsLayout() {
   return (
     <>
       <AppHeader header={<TeamsHeader />} />
-      <ContentWrapper>
+      {/* isolate: sticky table headers must not paint over the sidebar where it lies on top of the page */}
+      <ContentWrapper className="isolate">
         <Outlet />
       </ContentWrapper>
     </>
