@@ -8,7 +8,7 @@
 import React from "react";
 import { observer } from "mobx-react";
 import { useParams } from "next/navigation";
-import { HomeOutline, Projects, WorkspaceOutline } from "@makeplane/propel/icons";
+import { HomeOutline, Projects, TeamspacesOutline, WorkspaceOutline } from "@makeplane/propel/icons";
 import type { AppSidebarItemData } from "@/components/sidebar/sidebar-item";
 import { usePlatformTemplate } from "@/hooks/use-platform-template";
 import { useWorkspacePaths } from "@/hooks/use-workspace-paths";
@@ -20,7 +20,8 @@ type WithDockItemsProps = {
 export function withDockItems<P extends WithDockItemsProps>(WrappedComponent: React.ComponentType<P>) {
   const ComponentWithDockItems = observer(function ComponentWithDockItems(props: Omit<P, keyof WithDockItemsProps>) {
     const { workspaceSlug } = useParams();
-    const { isProjectsPath, isNotificationsPath, isProjectsHubPath, isWorkSpacesHubPath } = useWorkspacePaths();
+    const { isProjectsPath, isNotificationsPath, isProjectsHubPath, isWorkSpacesHubPath, isTeamsHubPath } =
+      useWorkspacePaths();
     const template = usePlatformTemplate();
 
     const isInHubs = isProjectsPath && !isNotificationsPath;
@@ -34,7 +35,7 @@ export function withDockItems<P extends WithDockItemsProps>(WrappedComponent: Re
               label: "Home",
               icon: <HomeOutline className="size-5" />,
               href: `/${workspaceSlug}/`,
-              isActive: isInHubs && !isProjectsHubPath && !isWorkSpacesHubPath,
+              isActive: isInHubs && !isProjectsHubPath && !isWorkSpacesHubPath && !isTeamsHubPath,
               shouldRender: true,
             },
             {
@@ -49,6 +50,13 @@ export function withDockItems<P extends WithDockItemsProps>(WrappedComponent: Re
               icon: <Projects className="size-5" />,
               href: `/${workspaceSlug}/projects/`,
               isActive: isInHubs && isProjectsHubPath,
+              shouldRender: true,
+            },
+            {
+              label: "Teams",
+              icon: <TeamspacesOutline className="size-5" />,
+              href: `/${workspaceSlug}/teams/roles/`,
+              isActive: isInHubs && isTeamsHubPath,
               shouldRender: true,
             },
           ]

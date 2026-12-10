@@ -89,6 +89,12 @@ export const coreRoutes: RouteConfigEntry[] = [
           route(":workspaceSlug/drafts", "./(all)/[workspaceSlug]/(projects)/drafts/page.tsx"),
         ]),
 
+        // Teams: roles and teams of the workspace (gated by the "teams" feature flag on the API)
+        layout("./(all)/[workspaceSlug]/(projects)/teams/layout.tsx", [
+          route(":workspaceSlug/teams/roles", "./(all)/[workspaceSlug]/(projects)/teams/roles/page.tsx"),
+          route(":workspaceSlug/teams/teams", "./(all)/[workspaceSlug]/(projects)/teams/teams/page.tsx"),
+        ]),
+
         // Notifications
         layout("./(all)/[workspaceSlug]/(projects)/notifications/layout.tsx", [
           route(":workspaceSlug/notifications", "./(all)/[workspaceSlug]/(projects)/notifications/page.tsx"),

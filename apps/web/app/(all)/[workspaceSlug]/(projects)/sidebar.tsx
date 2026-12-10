@@ -14,6 +14,7 @@ import { SidebarFavoritesMenu } from "@/components/workspace/sidebar/favorites/f
 import { SidebarProjectsList } from "@/components/workspace/sidebar/projects-list";
 import { SidebarQuickActions } from "@/components/workspace/sidebar/quick-actions";
 import { SidebarMenuItems } from "@/components/workspace/sidebar/sidebar-menu-items";
+import { TeamsSidebarMenu } from "@/components/teams/teams-sidebar-menu";
 // hooks
 import { useFavorite } from "@/hooks/store/use-favorite";
 import { useUserPermissions } from "@/hooks/store/user";
@@ -25,7 +26,7 @@ export const AppSidebar = observer(function AppSidebar() {
   const { allowPermissions } = useUserPermissions();
   const { groupedFavorites } = useFavorite();
   const template = usePlatformTemplate();
-  const { isProjectsHubPath, isWorkSpacesHubPath } = useWorkspacePaths();
+  const { isProjectsHubPath, isWorkSpacesHubPath, isTeamsHubPath } = useWorkspacePaths();
 
   // derived values
   const canPerformWorkspaceMemberActions = allowPermissions(
@@ -38,10 +39,11 @@ export const AppSidebar = observer(function AppSidebar() {
   // Every other template shows all lists together, as before.
   const isHubbed = template === "modern";
   const isWorkSpacesHub = isHubbed && isWorkSpacesHubPath;
-  const isHomeHub = isHubbed && !isProjectsHubPath && !isWorkSpacesHubPath;
+  const isTeamsHub = isHubbed && isTeamsHubPath;
+  const isHomeHub = isHubbed && !isProjectsHubPath && !isWorkSpacesHubPath && !isTeamsHubPath;
   const showHome = !isHubbed || isHomeHub;
   const showProjects = !isHubbed || isProjectsHubPath;
-  const title = isWorkSpacesHub ? "Work Spaces" : isHomeHub ? "Home" : "Projects";
+  const title = isWorkSpacesHub ? "Work Spaces" : isTeamsHub ? "Teams" : isHomeHub ? "Home" : "Projects";
 
   return (
     <SidebarWrapper title={title} quickActions={<SidebarQuickActions />}>
@@ -49,6 +51,8 @@ export const AppSidebar = observer(function AppSidebar() {
       {showHome && <SidebarMenuItems showWorkspace={!isHubbed} />}
       {/* Work Spaces hub: the Workspace group (Projects, Views, Analytics, Archives) */}
       {isWorkSpacesHub && <SidebarMenuItems showStatic={false} showActions />}
+      {/* Teams hub: the Roles and Teams sub-menus */}
+      {isTeamsHub && <TeamsSidebarMenu />}
       {/* Favorites Menu */}
       {showProjects && canPerformWorkspaceMemberActions && !isFavoriteEmpty && <SidebarFavoritesMenu />}
       {/* Projects List */}

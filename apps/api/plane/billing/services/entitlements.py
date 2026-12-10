@@ -49,6 +49,8 @@ ESTIMATE_COST_FLAG_CODE = "estimate_cost"
 MULTIPLE_ESTIMATES_FLAG_CODE = "multiple_estimates"
 ESTIMATE_SPEND_FLAG_CODE = "estimate_spend"
 MODULE_HIERARCHY_FLAG_CODE = "module_hierarchy"
+PROJECT_REPORT_FLAG_CODE = "project_report"
+WORK_ITEM_PROGRESS_FLAG_CODE = "work_item_progress"
 ESTIMATE_ROLLUP_FLAG_CODE = "estimate_rollup"
 RUNNING_TIMER_INDICATOR_FLAG_CODE = "running_timer_indicator"
 MEMBER_HOURLY_RATE_FLAG_CODE = "member_hourly_rate"
@@ -59,11 +61,15 @@ WORK_ITEM_LOG_NOT_IN_PLAN_MESSAGE = "گزارش سوابق تسک (Log) در پ�
 MEMBER_HOURLY_RATE_NOT_IN_PLAN_MESSAGE = "تعیین نرخ ساعتی اعضا در پلن این ورک‌اسپیس فعال نیست."
 RUNNING_TIMER_INDICATOR_NOT_IN_PLAN_MESSAGE = "نمایش تایمرهای فعال روی تسک‌ها در پلن این ورک‌اسپیس فعال نیست."
 MODULE_HIERARCHY_NOT_IN_PLAN_MESSAGE = "ساختار درختی ماژول‌ها (اپیک/استوری/فیچر) در پلن این ورک‌اسپیس فعال نیست."
+PROJECT_REPORT_NOT_IN_PLAN_MESSAGE = "گزارش پیشرفت ماژول‌های پروژه در پلن این ورک‌اسپیس فعال نیست."
+WORK_ITEM_PROGRESS_NOT_IN_PLAN_MESSAGE = "پیشرفت تسک در پلن این ورک‌اسپیس فعال نیست."
 ESTIMATE_SPEND_NOT_IN_PLAN_MESSAGE = "ثبت مقدار مصرف‌شده (Spend) در پلن این ورک‌اسپیس فعال نیست."
 MULTIPLE_ESTIMATES_NOT_IN_PLAN_MESSAGE = "داشتن چند سیستم تخمین در یک پروژه در پلن این ورک‌اسپیس فعال نیست."
 ESTIMATE_TYPE_NOT_IN_PLAN_MESSAGE = "این نوع تخمین در پلن این ورک‌اسپیس فعال نیست."
 WORK_ITEM_SECTIONS_FLAG_CODE = "work_item_extra_sections"
 WORK_ITEM_SECTIONS_NOT_IN_PLAN_MESSAGE = "بخش‌های توضیحات فنی و دستورالعمل Agent در پلن این ورک‌اسپیس فعال نیست."
+TEAMS_FLAG_CODE = "teams"
+TEAMS_NOT_IN_PLAN_MESSAGE = "تیم‌ها و نقش‌ها در پلن این ورک‌اسپیس فعال نیست."
 AI_FEATURES_FLAG_CODE = "ai_features"
 CYCLES_FLAG_CODE = "cycles"
 MODULES_FLAG_CODE = "modules"
@@ -495,6 +501,20 @@ def estimate_spend_rejection(workspace) -> Optional[Dict[str, Any]]:
 
 def module_hierarchy_rejection(workspace) -> Optional[Dict[str, Any]]:
     return feature_gate_rejection(workspace, MODULE_HIERARCHY_FLAG_CODE, message=MODULE_HIERARCHY_NOT_IN_PLAN_MESSAGE)
+
+
+def project_report_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(workspace, PROJECT_REPORT_FLAG_CODE, message=PROJECT_REPORT_NOT_IN_PLAN_MESSAGE)
+
+
+def work_item_progress_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(
+        workspace, WORK_ITEM_PROGRESS_FLAG_CODE, message=WORK_ITEM_PROGRESS_NOT_IN_PLAN_MESSAGE
+    )
+
+
+def teams_rejection(workspace) -> Optional[Dict[str, Any]]:
+    return feature_gate_rejection(workspace, TEAMS_FLAG_CODE, message=TEAMS_NOT_IN_PLAN_MESSAGE)
 
 
 def estimate_rollup_enabled(workspace) -> bool:

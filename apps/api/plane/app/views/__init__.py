@@ -79,6 +79,14 @@ from .workspace.user import (
 )
 from .workspace.estimate import WorkspaceEstimatesEndpoint
 from .workspace.member_rate import WorkspaceMemberRateEndpoint, WorkspaceMemberRateListEndpoint
+from .workspace.teams import (
+    WorkspaceRoleEndpoint,
+    WorkspaceRoleDetailEndpoint,
+    WorkspaceTeamEndpoint,
+    WorkspaceTeamDetailEndpoint,
+    WorkspaceTeamMembersEndpoint,
+    WorkspaceTeamMemberDetailEndpoint,
+)
 from .workspace.module import WorkspaceModulesEndpoint
 from .workspace.cycle import WorkspaceCyclesEndpoint
 from .workspace.quick_link import QuickLinkViewSet
@@ -202,6 +210,7 @@ from .estimate.base import (
     BulkEstimatePointEndpoint,
     EstimatePointEndpoint,
 )
+from .estimate.module_report import ProjectModuleReportEndpoint
 
 from .intake.base import (
     IntakeViewSet,

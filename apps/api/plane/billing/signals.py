@@ -19,7 +19,15 @@ from plane.billing.models import FeatureFlag, Plan, PlanFeatureFlag
 
 # Flag codes that every new plan is granted, enabled. Add a code here together
 # with the migration that registers it.
-DEFAULT_ON_FOR_NEW_PLANS = ("design_system", "design_system_template", "analytic")
+DEFAULT_ON_FOR_NEW_PLANS = (
+    "design_system",
+    "design_system_template",
+    "analytic",
+    "home_tabs",
+    "project_report",
+    "work_item_progress",
+    "teams",
+)
 
 
 @receiver(

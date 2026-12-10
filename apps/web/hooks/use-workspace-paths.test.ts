@@ -41,6 +41,15 @@ describe("useWorkspacePaths hubs", () => {
     expect(paths.isWorkSpacesHubPath).toBe(false);
   });
 
+  it("puts the Teams pages in the Teams hub and out of Projects", () => {
+    const roles = detect("/acme/teams/roles/");
+    expect(roles.isTeamsHubPath).toBe(true);
+    expect(roles.isProjectsHubPath).toBe(false);
+    expect(roles.isWorkSpacesHubPath).toBe(false);
+    expect(detect("/acme/teams/teams/").isTeamsHubPath).toBe(true);
+    expect(detect("/acme/projects/").isTeamsHubPath).toBe(false);
+  });
+
   it("leaves the Home pages in neither hub", () => {
     const paths = detect("/acme/");
     expect(paths.isProjectsHubPath).toBe(false);

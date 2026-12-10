@@ -64,6 +64,28 @@ def test_new_plan_gets_analytic_flag_enabled():
 
 
 @pytest.mark.django_db
+def test_new_plan_gets_home_tabs_flag_enabled():
+    FeatureFlag.objects.create(code="home_tabs", name="Home tabs", limit_type="boolean")
+
+    plan = Plan.objects.create(code="team", name="Team")
+
+    grant = PlanFeatureFlag.objects.get(plan=plan, feature_flag__code="home_tabs")
+    assert grant.is_enabled is True
+    assert "home_tabs" in DEFAULT_ON_FOR_NEW_PLANS
+
+
+@pytest.mark.django_db
+def test_new_plan_gets_project_report_flag_enabled():
+    FeatureFlag.objects.create(code="project_report", name="Project report", limit_type="boolean")
+
+    plan = Plan.objects.create(code="team", name="Team")
+
+    grant = PlanFeatureFlag.objects.get(plan=plan, feature_flag__code="project_report")
+    assert grant.is_enabled is True
+    assert "project_report" in DEFAULT_ON_FOR_NEW_PLANS
+
+
+@pytest.mark.django_db
 def test_saving_an_existing_plan_does_not_add_the_default_grant():
     plan = Plan.objects.create(code="team", name="Team")
     FeatureFlag.objects.create(code="design_system", name="Design System", limit_type="boolean")

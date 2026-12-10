@@ -26,6 +26,8 @@ export const useWorkspacePaths = () => {
     pathname.includes(`/${workspaceSlug}/projects/archives`);
   // The Projects hub of the Modern app rail: project pages and the project list. Archives belongs to Work Spaces.
   const isProjectsHubPath = pathname.includes(`/${workspaceSlug}/projects`) && !isWorkSpacesHubPath;
+  // The Teams hub of the Modern app rail: roles and teams of the workspace.
+  const isTeamsHubPath = pathname.includes(`/${workspaceSlug}/teams`);
 
   return {
     isSettingsPath,
@@ -35,5 +37,6 @@ export const useWorkspacePaths = () => {
     isNotificationsPath,
     isProjectsHubPath,
     isWorkSpacesHubPath,
+    isTeamsHubPath,
   };
 };
