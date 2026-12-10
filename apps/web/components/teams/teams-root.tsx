@@ -13,8 +13,11 @@ import { EUserPermissions, EUserPermissionsLevel } from "@plane/constants";
 import { setToast } from "@plane/blocks/toast";
 // ui
 import { Button } from "@makeplane/propel/components/button";
+import { ExpandableSearch } from "@makeplane/propel/components/expandable-search";
 import { Input } from "@makeplane/propel/components/input";
 import { TextArea } from "@makeplane/propel/components/text-area";
+// components
+import { MemberListFiltersDropdown } from "@/components/project/dropdowns/filters/member-list";
 // hooks
 import { useMember } from "@/hooks/store/use-member";
 import { useUserPermissions } from "@/hooks/store/user";
@@ -23,7 +26,13 @@ import { teamService, type TTeamMemberInput, type TWorkspaceRole, type TWorkspac
 // local imports
 import { describeTeamsError } from "./team-errors";
 import { TeamMemberPicker } from "./team-member-picker";
-import { diffTeamMembers, setAssignmentRole, toggleAssignment } from "./team-members";
+import {
+  diffTeamMembers,
+  filterMemberIds,
+  filterMemberIdsByRole,
+  setAssignmentRole,
+  toggleAssignment,
+} from "./team-members";
 
 type Props = { workspaceSlug: string };
 
@@ -31,7 +40,11 @@ type Props = { workspaceSlug: string };
 export const TeamTeamsRoot = observer(function TeamTeamsRoot({ workspaceSlug }: Props) {
   // hooks
   const { allowPermissions } = useUserPermissions();
-  const { getMemberIds, getUserDetails } = useMember();
+  const {
+    workspace: { getWorkspaceMemberDetails },
+    getMemberIds,
+    getUserDetails,
+  } = useMember();
   const canManage = allowPermissions([EUserPermissions.ADMIN], EUserPermissionsLevel.WORKSPACE);
   const memberIds = getMemberIds();
   const {
@@ -51,6 +64,8 @@ export const TeamTeamsRoot = observer(function TeamTeamsRoot({ workspaceSlug }: 
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [selected, setSelected] = useState<TTeamMemberInput[]>([]);
+  const [memberQuery, setMemberQuery] = useState("");
+  const [roleFilters, setRoleFilters] = useState<string[]>([]);
   const [isSaving, setIsSaving] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   // member editing state
@@ -60,6 +75,25 @@ export const TeamTeamsRoot = observer(function TeamTeamsRoot({ workspaceSlug }: 
   const planError = error ? describeTeamsError(error) : null;
 
   const displayName = (id: string) => getUserDetails(id)?.display_name ?? id;
+  // what the member search matches: display name, first and last name, and email
+  const searchableText = (id: string) => {
+    const user = getUserDetails(id);
+    return [user?.display_name, user?.first_name, user?.last_name, user?.email].filter(Boolean).join(" ");
+  };
+  // workspace role of a member, as the value the role filter uses
+  const roleOf = (id: string) => {
+    const role = getWorkspaceMemberDetails(id)?.role;
+    return role === undefined || role === null ? undefined : String(role);
+  };
+  const handleRoleFilterUpdate = (role: string) =>
+    setRoleFilters((applied) =>
+      applied.includes(role) ? applied.filter((item) => item !== role) : [...applied, role]
+    );
+  const visibleMemberIds = filterMemberIds(
+    filterMemberIdsByRole(memberIds, roleFilters, roleOf),
+    memberQuery,
+    searchableText
+  );
 
   const handleCreate = async (event: FormEvent) => {
     event.preventDefault();
@@ -143,8 +177,26 @@ export const TeamTeamsRoot = observer(function TeamTeamsRoot({ workspaceSlug }: 
             rows={2}
           />
           <p className="text-body-xs-medium text-tertiary">Members and their roles</p>
+          <div className="flex items-center gap-3">
+            <ExpandableSearch
+              size="md"
+              aria-label="Search members"
+              clearLabel="Clear"
+              placeholder="Search members..."
+              value={memberQuery}
+              onValueChange={(value) => setMemberQuery(value)}
+            />
+            <MemberListFiltersDropdown
+              appliedFilters={roleFilters}
+              handleUpdate={handleRoleFilterUpdate}
+              memberType="workspace"
+            />
+          </div>
+          {visibleMemberIds.length === 0 && (
+            <p className="text-body-xs-regular text-tertiary">No members match &quot;{memberQuery.trim()}&quot;.</p>
+          )}
           <TeamMemberPicker
-            memberIds={memberIds}
+            memberIds={visibleMemberIds}
             assignments={selected}
             roles={roleOptions}
             displayName={displayName}

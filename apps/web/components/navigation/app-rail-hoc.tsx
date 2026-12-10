@@ -46,17 +46,17 @@ export function withDockItems<P extends WithDockItemsProps>(WrappedComponent: Re
               shouldRender: true,
             },
             {
-              label: "Projects",
-              icon: <Projects className="size-5" />,
-              href: `/${workspaceSlug}/projects/`,
-              isActive: isInHubs && isProjectsHubPath,
-              shouldRender: true,
-            },
-            {
               label: "Teams",
               icon: <TeamspacesOutline className="size-5" />,
               href: `/${workspaceSlug}/teams/roles/`,
               isActive: isInHubs && isTeamsHubPath,
+              shouldRender: true,
+            },
+            {
+              label: "Projects",
+              icon: <Projects className="size-5" />,
+              href: `/${workspaceSlug}/projects/`,
+              isActive: isInHubs && isProjectsHubPath,
               shouldRender: true,
             },
           ]

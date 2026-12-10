@@ -38,3 +38,34 @@ export const setAssignmentRole = (
   roleId: string | null
 ): TTeamMemberInput[] =>
   list.map((member) => (member.member_id === memberId ? { ...member, role_id: roleId } : member));
+
+/**
+ * The member ids whose searchable text contains the query, ignoring case and surrounding spaces.
+ * An empty query keeps every member.
+ */
+export const filterMemberIds = (
+  memberIds: string[],
+  query: string,
+  searchableText: (memberId: string) => string
+): string[] => {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return memberIds;
+  return memberIds.filter((memberId) => searchableText(memberId).toLowerCase().includes(needle));
+};
+
+/**
+ * The member ids whose workspace role is one of the applied role filters. No applied filter keeps every member.
+ * A member with no known role is kept only when no filter is applied.
+ */
+export const filterMemberIdsByRole = (
+  memberIds: string[],
+  appliedRoles: string[],
+  roleOf: (memberId: string) => string | undefined
+): string[] => {
+  if (appliedRoles.length === 0) return memberIds;
+  const applied = new Set(appliedRoles);
+  return memberIds.filter((memberId) => {
+    const role = roleOf(memberId);
+    return role !== undefined && applied.has(role);
+  });
+};

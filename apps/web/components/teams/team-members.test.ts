@@ -5,7 +5,13 @@
  */
 
 import { describe, expect, it } from "vitest";
-import { diffTeamMembers, setAssignmentRole, toggleAssignment } from "./team-members";
+import {
+  diffTeamMembers,
+  filterMemberIds,
+  filterMemberIdsByRole,
+  setAssignmentRole,
+  toggleAssignment,
+} from "./team-members";
 
 describe("diffTeamMembers", () => {
   it("returns no changes when the team is unchanged", () => {
@@ -105,5 +111,40 @@ describe("setAssignmentRole", () => {
       { member_id: "a", role_id: "r1" },
       { member_id: "b", role_id: null },
     ]);
+  });
+});
+
+describe("filterMemberIds", () => {
+  const names: Record<string, string> = { a: "Ali Rezaei", b: "Sara Ahmadi", c: "Reza Karimi" };
+  const text = (id: string) => names[id] ?? "";
+
+  it("keeps every member when the query is empty or only spaces", () => {
+    expect(filterMemberIds(["a", "b", "c"], "   ", text)).toEqual(["a", "b", "c"]);
+  });
+
+  it("matches part of a name regardless of case", () => {
+    expect(filterMemberIds(["a", "b", "c"], "REZA", text)).toEqual(["a", "c"]);
+  });
+
+  it("returns nothing when no member matches", () => {
+    expect(filterMemberIds(["a", "b", "c"], "zzz", text)).toEqual([]);
+  });
+});
+
+describe("filterMemberIdsByRole", () => {
+  const roles: Record<string, string | undefined> = { a: "20", b: "15", c: undefined };
+  const roleOf = (id: string) => roles[id];
+
+  it("keeps every member when no role is applied", () => {
+    expect(filterMemberIdsByRole(["a", "b", "c"], [], roleOf)).toEqual(["a", "b", "c"]);
+  });
+
+  it("keeps only members whose role is applied", () => {
+    expect(filterMemberIdsByRole(["a", "b", "c"], ["15"], roleOf)).toEqual(["b"]);
+    expect(filterMemberIdsByRole(["a", "b", "c"], ["15", "20"], roleOf)).toEqual(["a", "b"]);
+  });
+
+  it("drops members with no known role once a filter is applied", () => {
+    expect(filterMemberIdsByRole(["c"], ["5"], roleOf)).toEqual([]);
   });
 });

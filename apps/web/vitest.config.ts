@@ -16,6 +16,7 @@ export default defineConfig({
   // Same compat shims as vite.config.ts, so modules that import next/* resolve under test.
   resolve: {
     alias: {
+      "next/link": path.resolve(dirname, "app/compat/next/link.tsx"),
       "next/navigation": path.resolve(dirname, "app/compat/next/navigation.ts"),
     },
   },
