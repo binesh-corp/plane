@@ -13,6 +13,12 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [tsconfigPaths({ projects: [path.resolve(dirname, "tsconfig.json")] })],
+  // Same compat shims as vite.config.ts, so modules that import next/* resolve under test.
+  resolve: {
+    alias: {
+      "next/navigation": path.resolve(dirname, "app/compat/next/navigation.ts"),
+    },
+  },
   test: {
     // Component tests need a DOM but not a real browser, so `pnpm test` runs without browsers.
     environment: "jsdom",

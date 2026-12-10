@@ -25,7 +25,7 @@ export const AppSidebar = observer(function AppSidebar() {
   const { allowPermissions } = useUserPermissions();
   const { groupedFavorites } = useFavorite();
   const template = usePlatformTemplate();
-  const { isProjectsHubPath } = useWorkspacePaths();
+  const { isProjectsHubPath, isWorkSpacesHubPath } = useWorkspacePaths();
 
   // derived values
   const canPerformWorkspaceMemberActions = allowPermissions(
@@ -34,16 +34,21 @@ export const AppSidebar = observer(function AppSidebar() {
   );
 
   const isFavoriteEmpty = isEmpty(groupedFavorites);
-  // With the Modern rail, Home and Projects are separate hubs and the sidebar shows the active one.
-  // Every other template shows both lists together, as before.
+  // With the Modern rail, Home, Work Spaces and Projects are separate hubs and the sidebar shows the active one.
+  // Every other template shows all lists together, as before.
   const isHubbed = template === "modern";
-  const showHome = !isHubbed || !isProjectsHubPath;
+  const isWorkSpacesHub = isHubbed && isWorkSpacesHubPath;
+  const isHomeHub = isHubbed && !isProjectsHubPath && !isWorkSpacesHubPath;
+  const showHome = !isHubbed || isHomeHub;
   const showProjects = !isHubbed || isProjectsHubPath;
-  const title = isHubbed && !isProjectsHubPath ? "Home" : "Projects";
+  const title = isWorkSpacesHub ? "Work Spaces" : isHomeHub ? "Home" : "Projects";
 
   return (
     <SidebarWrapper title={title} quickActions={<SidebarQuickActions />}>
-      {showHome && <SidebarMenuItems />}
+      {/* Home hub: static links. Every other template also shows the Workspace group here. */}
+      {showHome && <SidebarMenuItems showWorkspace={!isHubbed} />}
+      {/* Work Spaces hub: the Workspace group (Projects, Views, Analytics, Archives) */}
+      {isWorkSpacesHub && <SidebarMenuItems showStatic={false} showActions />}
       {/* Favorites Menu */}
       {showProjects && canPerformWorkspaceMemberActions && !isFavoriteEmpty && <SidebarFavoritesMenu />}
       {/* Projects List */}
