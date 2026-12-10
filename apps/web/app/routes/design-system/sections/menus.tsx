@@ -5,9 +5,11 @@
  */
 
 import { useState } from "react";
+import type { ComponentProps } from "react";
 // propel
 import { Button } from "@makeplane/propel/components/button";
 import { Icon } from "@makeplane/propel/components/icon";
+import * as PropelIcons from "@makeplane/propel/icons";
 import {
   Menu,
   MenuCheckboxItem,
@@ -27,28 +29,13 @@ import {
   MenuTrigger,
 } from "@makeplane/propel/components/menu";
 import { Shortcut } from "@makeplane/propel/components/shortcut";
-import {
-  ArchiveOutline,
-  CalendarOutline,
-  CopyOutline,
-  DeleteOutline,
-  EditOutline,
-  ExportOutline,
-  FilterOutline,
-  FolderOutline,
-  LinkOutline,
-  MoreHorizontalOutline,
-  SearchOutline,
-  SettingsOutline,
-  ShareOutline,
-  StarOutline,
-  UserOutline,
-} from "@makeplane/propel/icons";
 // local
+import type { TDesignSystemTemplateId } from "@/helpers/design-system-templates";
 import { DSComponent, DSGroup, DSVariant } from "../shared";
+import { STREAMLINE_COLOR_MAP } from "../streamline-color-map";
 
 /** A trigger button for the menu examples. */
-function MenuButtonTrigger({ label }: { label: string }) {
+function MenuButtonTrigger({ label, template }: { label: string; template: TDesignSystemTemplateId }) {
   return (
     <MenuTrigger
       render={
@@ -57,14 +44,36 @@ function MenuButtonTrigger({ label }: { label: string }) {
           label={label}
           variant="secondary"
           size="md"
-          icon={<Icon icon={MoreHorizontalOutline} />}
+          icon={renderMenuIcon("MoreHorizontalOutline", template)}
         />
       }
     />
   );
 }
 
-export function MenusGroup() {
+type MenuIconName = keyof typeof PropelIcons;
+
+/**
+ * Modern uses the Streamline Color icon where one is mapped, and the Propel glyph in the Modern accent
+ * colour otherwise. Other templates keep the Propel glyph.
+ */
+function renderMenuIcon(name: MenuIconName, template: TDesignSystemTemplateId) {
+  const streamlineFile = template === "modern" ? STREAMLINE_COLOR_MAP[name] : undefined;
+  if (streamlineFile) {
+    return (
+      <img src={`/design-system/streamline-color/${streamlineFile}.svg`} width={16} height={16} alt="" aria-hidden />
+    );
+  }
+  const glyph = PropelIcons[name] as ComponentProps<typeof Icon>["icon"];
+  const icon = <Icon icon={glyph} />;
+  return template === "modern" ? <span className="flex text-accent-primary">{icon}</span> : icon;
+}
+
+type TMenusGroupProps = { template: TDesignSystemTemplateId };
+
+export function MenusGroup({ template }: TMenusGroupProps) {
+  const menuIcon = (name: MenuIconName) => renderMenuIcon(name, template);
+
   const [checked, setChecked] = useState({ archived: false, starred: true });
   const [sortOrder, setSortOrder] = useState("updated");
   const [density, setDensity] = useState("comfortable");
@@ -79,7 +88,11 @@ export function MenusGroup() {
     <DSGroup
       id="menus"
       title="Menus"
-      description="Every part of a menu: the trigger, the popup, labels, groups, separators, items in each variant and state, checkbox and radio rows, submenus, search, links and the footer. The examples below open for real."
+      description={
+        template === "modern"
+          ? "Modern: menu icons use the Streamline Color icon where one exists (CC BY 4.0, Streamline), and the Modern accent glyph otherwise. The rest of the menu anatomy is unchanged."
+          : "Every part of a menu: the trigger, the popup, labels, groups, separators, items in each variant and state, checkbox and radio rows, submenus, search, links and the footer. The examples below open for real."
+      }
     >
       <DSComponent
         name="Menu (structure)"
@@ -98,25 +111,25 @@ export function MenusGroup() {
                       label="Work item actions"
                       variant="secondary"
                       size="md"
-                      icon={<Icon icon={MoreHorizontalOutline} />}
+                      icon={renderMenuIcon("MoreHorizontalOutline", template)}
                     />
                   }
                 />
                 <MenuContent side="bottom" align="start">
                   <MenuGroup>
                     <MenuLabel meta="PLA-42">Work item</MenuLabel>
-                    <MenuItem label="Edit" icon={<Icon icon={EditOutline} />} trailing={<Shortcut keys="E" />} />
-                    <MenuItem label="Duplicate" icon={<Icon icon={CopyOutline} />} />
-                    <MenuItem label="Share" icon={<Icon icon={ShareOutline} />} />
+                    <MenuItem label="Edit" icon={menuIcon("EditOutline")} trailing={<Shortcut keys="E" />} />
+                    <MenuItem label="Duplicate" icon={menuIcon("CopyOutline")} />
+                    <MenuItem label="Share" icon={menuIcon("ShareOutline")} />
                   </MenuGroup>
                   <MenuSeparator />
                   <MenuGroup>
                     <MenuLabel>Move</MenuLabel>
-                    <MenuItem label="Export" icon={<Icon icon={ExportOutline} />} />
-                    <MenuItem label="Archive" icon={<Icon icon={ArchiveOutline} />} />
+                    <MenuItem label="Export" icon={menuIcon("ExportOutline")} />
+                    <MenuItem label="Archive" icon={menuIcon("ArchiveOutline")} />
                   </MenuGroup>
                   <MenuSeparator />
-                  <MenuItem label="Delete" variant="danger" icon={<Icon icon={DeleteOutline} />} />
+                  <MenuItem label="Delete" variant="danger" icon={menuIcon("DeleteOutline")} />
                   <MenuFooter>
                     <span className="text-caption-md-regular text-tertiary">Last edited 2 hours ago</span>
                   </MenuFooter>
@@ -162,38 +175,38 @@ export function MenusGroup() {
       >
         <DSVariant label="variant">
           <Menu modal={false}>
-            <MenuButtonTrigger label="Variants" />
+            <MenuButtonTrigger template={template} label="Variants" />
             <MenuContent side="bottom" align="start">
-              <MenuItem label="Neutral action" icon={<Icon icon={EditOutline} />} />
-              <MenuItem label="Accent action" variant="accent" icon={<Icon icon={StarOutline} />} />
-              <MenuItem label="Danger action" variant="danger" icon={<Icon icon={DeleteOutline} />} />
+              <MenuItem label="Neutral action" icon={menuIcon("EditOutline")} />
+              <MenuItem label="Accent action" variant="accent" icon={menuIcon("StarOutline")} />
+              <MenuItem label="Danger action" variant="danger" icon={menuIcon("DeleteOutline")} />
             </MenuContent>
           </Menu>
         </DSVariant>
         <DSVariant label="with description">
           <Menu modal={false}>
-            <MenuButtonTrigger label="Stacked" />
+            <MenuButtonTrigger template={template} label="Stacked" />
             <MenuContent side="bottom" align="start">
               <MenuItem
                 label="Share view"
                 description="Anyone with the link can see this view."
-                icon={<Icon icon={ShareOutline} />}
+                icon={menuIcon("ShareOutline")}
               />
               <MenuItem
                 label="Archive project"
                 description="Hidden from lists. You can restore it later."
-                icon={<Icon icon={ArchiveOutline} />}
+                icon={menuIcon("ArchiveOutline")}
               />
             </MenuContent>
           </Menu>
         </DSVariant>
         <DSVariant label="trailing, secondary text, selected, disabled">
           <Menu modal={false}>
-            <MenuButtonTrigger label="Details" />
+            <MenuButtonTrigger template={template} label="Details" />
             <MenuContent side="bottom" align="start">
               <MenuItem label="Open" trailing={<Shortcut keys="Enter" />} />
-              <MenuItem label="Assigned to me" secondaryText="12" icon={<Icon icon={UserOutline} />} selected />
-              <MenuItem label="Restore" disabled icon={<Icon icon={ArchiveOutline} />} />
+              <MenuItem label="Assigned to me" secondaryText="12" icon={menuIcon("UserOutline")} selected />
+              <MenuItem label="Restore" disabled icon={menuIcon("ArchiveOutline")} />
             </MenuContent>
           </Menu>
         </DSVariant>
@@ -206,18 +219,18 @@ export function MenusGroup() {
       >
         <DSVariant label="grouped popup">
           <Menu modal={false}>
-            <MenuButtonTrigger label="Groups" />
+            <MenuButtonTrigger template={template} label="Groups" />
             <MenuContent side="bottom" align="start">
               <MenuGroup>
                 <MenuLabel>Views</MenuLabel>
-                <MenuItem label="All work items" icon={<Icon icon={FolderOutline} />} />
-                <MenuItem label="My work" icon={<Icon icon={UserOutline} />} />
+                <MenuItem label="All work items" icon={menuIcon("FolderOutline")} />
+                <MenuItem label="My work" icon={menuIcon("UserOutline")} />
               </MenuGroup>
               <MenuSeparator />
               <MenuGroup>
                 <MenuLabel meta="3">Saved filters</MenuLabel>
-                <MenuItem label="Due this week" icon={<Icon icon={CalendarOutline} />} />
-                <MenuItem label="High priority" icon={<Icon icon={FilterOutline} />} />
+                <MenuItem label="Due this week" icon={menuIcon("CalendarOutline")} />
+                <MenuItem label="High priority" icon={menuIcon("FilterOutline")} />
               </MenuGroup>
             </MenuContent>
           </Menu>
@@ -231,7 +244,7 @@ export function MenusGroup() {
       >
         <DSVariant label="toggle options (live)">
           <Menu modal={false}>
-            <MenuButtonTrigger label="View options" />
+            <MenuButtonTrigger template={template} label="View options" />
             <MenuContent side="bottom" align="start">
               <MenuCheckboxItem
                 label="Show archived"
@@ -255,7 +268,7 @@ export function MenusGroup() {
       >
         <DSVariant label="single choice (live)">
           <Menu modal={false}>
-            <MenuButtonTrigger label="Sort and density" />
+            <MenuButtonTrigger template={template} label="Sort and density" />
             <MenuContent side="bottom" align="start">
               <MenuGroup>
                 <MenuLabel>Sort by</MenuLabel>
@@ -285,10 +298,10 @@ export function MenusGroup() {
       >
         <DSVariant label="submenu with search (live)">
           <Menu modal={false}>
-            <MenuButtonTrigger label="Projects" />
+            <MenuButtonTrigger template={template} label="Projects" />
             <MenuContent side="bottom" align="start">
               <MenuSubmenu>
-                <MenuSubmenuTrigger label="Move to project" icon={<Icon icon={FolderOutline} />} />
+                <MenuSubmenuTrigger label="Move to project" icon={menuIcon("FolderOutline")} />
                 <MenuSubmenuContent
                   search={
                     <MenuSearch
@@ -307,7 +320,7 @@ export function MenusGroup() {
                   )}
                 </MenuSubmenuContent>
               </MenuSubmenu>
-              <MenuItem label="Create project" icon={<Icon icon={FolderOutline} />} />
+              <MenuItem label="Create project" icon={menuIcon("FolderOutline")} />
             </MenuContent>
           </Menu>
         </DSVariant>
@@ -320,7 +333,7 @@ export function MenusGroup() {
       >
         <DSVariant label="filter the list (live)">
           <Menu modal={false}>
-            <MenuButtonTrigger label="Search menu" />
+            <MenuButtonTrigger template={template} label="Search menu" />
             <MenuContent side="bottom" align="start">
               <MenuSearch
                 aria-label="Search projects"
@@ -332,9 +345,7 @@ export function MenusGroup() {
               />
               <MenuSeparator />
               {projects.length > 0 ? (
-                projects.map((project) => (
-                  <MenuItem key={project} label={project} icon={<Icon icon={SearchOutline} />} />
-                ))
+                projects.map((project) => <MenuItem key={project} label={project} icon={menuIcon("SearchOutline")} />)
               ) : (
                 <p className="px-2 py-1.5 text-caption-md-regular text-placeholder">No matches found</p>
               )}
@@ -350,14 +361,14 @@ export function MenusGroup() {
       >
         <DSVariant label="internal and external">
           <Menu modal={false}>
-            <MenuButtonTrigger label="Links" />
+            <MenuButtonTrigger template={template} label="Links" />
             <MenuContent side="bottom" align="start">
-              <MenuLinkItem label="Open settings" href="#settings" icon={<Icon icon={SettingsOutline} />} />
+              <MenuLinkItem label="Open settings" href="#settings" icon={menuIcon("SettingsOutline")} />
               <MenuLinkItem
                 label="Documentation"
                 href="https://docs.plane.so"
                 external
-                icon={<Icon icon={LinkOutline} />}
+                icon={menuIcon("LinkOutline")}
               />
             </MenuContent>
           </Menu>
@@ -371,9 +382,9 @@ export function MenusGroup() {
       >
         <DSVariant label="footer">
           <Menu modal={false}>
-            <MenuButtonTrigger label="Footer" />
+            <MenuButtonTrigger template={template} label="Footer" />
             <MenuContent side="bottom" align="start">
-              <MenuItem label="Rename" icon={<Icon icon={EditOutline} />} />
+              <MenuItem label="Rename" icon={menuIcon("EditOutline")} />
               <MenuFooter>
                 <span className="text-caption-md-regular text-tertiary">Press Esc to close</span>
               </MenuFooter>
@@ -392,7 +403,7 @@ export function MenusGroup() {
             {(["bottom", "top"] as const).flatMap((side) =>
               (["start", "end"] as const).map((align) => (
                 <Menu key={`${side}-${align}`} modal={false}>
-                  <MenuButtonTrigger label={`${side} · ${align}`} />
+                  <MenuButtonTrigger template={template} label={`${side} · ${align}`} />
                   <MenuContent side={side} align={align}>
                     <MenuItem label="First action" />
                     <MenuItem label="Second action" />

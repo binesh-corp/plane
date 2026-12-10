@@ -199,7 +199,8 @@
         "day": "Дні",
         "week": "Тижні",
         "month": "Місяці"
-      }
+      },
+      "sidebar_label": "Атрибути"
     },
     "automations": {
       "label": "Автоматизація",

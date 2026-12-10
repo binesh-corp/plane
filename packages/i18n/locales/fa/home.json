@@ -1,5 +1,41 @@
 {
   "home": {
+    "tabs": {
+      "label": "بخش‌های صفحه اصلی",
+      "at_a_glance": "نگاه کلی",
+      "my_issues": "آیتم‌های کار من"
+    },
+    "project_report": {
+      "title": "گزارش پروژه‌ها",
+      "attribute": "ویژگی",
+      "status": "وضعیت پروژه",
+      "work_items_done": "{done} از {total} آیتم کار انجام شده",
+      "value_done": "{done} از {total} مقدار انجام شده",
+      "value_unavailable": "برای این ویژگی مقدار در دسترس نیست، پس پیشرفت بر اساس تعداد آیتم‌های کار محاسبه می‌شود.",
+      "modules_by_level": "ماژول‌ها به تفکیک سطح",
+      "level": {
+        "epic": "اپیک",
+        "story": "استوری",
+        "feature": "فیچر"
+      },
+      "no_modules": "ماژولی در این سطح وجود ندارد.",
+      "no_attributes": "این پروژه هنوز ویژگی ندارد.",
+      "widgets": {
+        "progress": "پیشرفت",
+        "progress_hint": "سهم انجام‌شده از ماژول‌های پروژه",
+        "work_items": "آیتم‌های کار",
+        "work_items_hint": "انجام‌شده از کل آیتم‌های متصل",
+        "value": "مقدار",
+        "no_value": "بدون مقدار",
+        "modules": "ماژول‌ها",
+        "modules_hint": "{count} تکمیل‌شده"
+      },
+      "chart": {
+        "status_title": "وضعیت ماژول‌ها",
+        "level_title": "پیشرفت به تفکیک سطح",
+        "modules_count": "ماژول: {count}"
+      }
+    },
     "empty": {
       "quickstart_guide": "راهنمای شروع سریع شما",
       "not_right_now": "فعلاً نه",

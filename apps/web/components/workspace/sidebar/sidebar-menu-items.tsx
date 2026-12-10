@@ -22,6 +22,9 @@ import {
   WORKSPACE_SIDEBAR_STATIC_PINNED_NAVIGATION_ITEMS_LINKS,
 } from "@plane/constants";
 import { useTranslation } from "@plane/i18n";
+// components
+import { COMPANY_DASHBOARD_FLAG_CODE } from "@/components/company-dashboard/access";
+import { useWorkspaceFeatureAccess } from "@/components/home/home-tabs-access";
 // hooks
 import { useUserPermissions } from "@/hooks/store/user";
 import useLocalStorage from "@/hooks/use-local-storage";
@@ -111,6 +114,12 @@ export const SidebarMenuItems = observer(function SidebarMenuItems(props: TSideb
   const { preferences: workspacePreferences } = useWorkspaceNavigationPreferences();
   // translation
   const { t } = useTranslation();
+  // router
+  const { workspaceSlug } = useParams();
+  const { allowed: isCompanyDashboardAllowed } = useWorkspaceFeatureAccess(
+    workspaceSlug?.toString(),
+    COMPANY_DASHBOARD_FLAG_CODE
+  );
 
   const toggleListDisclosure = (isOpen: boolean) => {
     toggleWorkspaceMenu(isOpen);
@@ -157,6 +166,11 @@ export const SidebarMenuItems = observer(function SidebarMenuItems(props: TSideb
     return merged;
   }, [personalPreferences]);
 
+  // the dashboard link waits for the workspace's flags
+  const pinnedWorkspaceItems = WORKSPACE_SIDEBAR_STATIC_PINNED_NAVIGATION_ITEMS_LINKS.filter(
+    (item) => item.key !== "company-dashboard" || isCompanyDashboardAllowed === true
+  );
+
   const sortedNavigationItems = useMemo(
     () =>
       // oxlint-disable-next-line oxc/no-map-spread
@@ -190,7 +204,7 @@ export const SidebarMenuItems = observer(function SidebarMenuItems(props: TSideb
           }
         >
           <div className="flex w-full flex-col gap-px">
-            {WORKSPACE_SIDEBAR_STATIC_PINNED_NAVIGATION_ITEMS_LINKS.map((item, _index) => (
+            {pinnedWorkspaceItems.map((item, _index) => (
               // oxlint-disable-next-line react/no-array-index-key
               <SidebarItemBase key={`static_${_index}`} item={item} />
             ))}

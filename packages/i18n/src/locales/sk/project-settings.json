@@ -199,7 +199,8 @@
         "day": "Dni",
         "week": "Týždne",
         "month": "Mesiace"
-      }
+      },
+      "sidebar_label": "Atribúty"
     },
     "automations": {
       "label": "Automatizácie",

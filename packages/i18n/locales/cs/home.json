@@ -1,5 +1,41 @@
 {
   "home": {
+    "tabs": {
+      "label": "Sekce domovské stránky",
+      "at_a_glance": "Přehled",
+      "my_issues": "Moje úkoly"
+    },
+    "project_report": {
+      "title": "Reporty projektů",
+      "attribute": "Atribut",
+      "status": "Stav projektu",
+      "work_items_done": "Hotovo {done} z {total} položek práce",
+      "value_done": "Hotovo {done} z {total} hodnoty",
+      "value_unavailable": "Hodnota pro tento atribut není k dispozici, takže pokrok se počítá podle položek práce.",
+      "modules_by_level": "Moduly podle úrovně",
+      "level": {
+        "epic": "Epik",
+        "story": "Příběh",
+        "feature": "Funkce"
+      },
+      "no_modules": "Na této úrovni nejsou žádné moduly.",
+      "no_attributes": "Tento projekt zatím nemá žádné atributy.",
+      "widgets": {
+        "progress": "Pokrok",
+        "progress_hint": "Podíl dokončených modulů projektu",
+        "work_items": "Položky práce",
+        "work_items_hint": "Dokončeno ze všech propojených",
+        "value": "Hodnota",
+        "no_value": "Bez hodnoty",
+        "modules": "Moduly",
+        "modules_hint": "Dokončeno: {count}"
+      },
+      "chart": {
+        "status_title": "Stav modulů",
+        "level_title": "Pokrok podle úrovně",
+        "modules_count": "Moduly: {count}"
+      }
+    },
     "empty": {
       "quickstart_guide": "Váš průvodce rychlým startem",
       "not_right_now": "Teď ne",

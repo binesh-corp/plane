@@ -199,7 +199,8 @@
         "day": "Ngày",
         "week": "Tuần",
         "month": "Tháng"
-      }
+      },
+      "sidebar_label": "Thuộc tính"
     },
     "automations": {
       "label": "Tự động hóa",

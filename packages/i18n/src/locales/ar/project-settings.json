@@ -199,7 +199,8 @@
         "day": "أيام",
         "week": "أسابيع",
         "month": "أشهر"
-      }
+      },
+      "sidebar_label": "السمات"
     },
     "automations": {
       "label": "الأتمتة",

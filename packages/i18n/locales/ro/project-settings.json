@@ -199,7 +199,8 @@
         "day": "Zile",
         "week": "Săptămâni",
         "month": "Luni"
-      }
+      },
+      "sidebar_label": "Atribute"
     },
     "automations": {
       "label": "Automatizări",

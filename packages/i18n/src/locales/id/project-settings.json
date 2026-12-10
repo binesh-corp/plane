@@ -199,7 +199,8 @@
         "day": "Hari",
         "week": "Minggu",
         "month": "Bulan"
-      }
+      },
+      "sidebar_label": "Atribut"
     },
     "automations": {
       "label": "Otomatisasi",

@@ -199,7 +199,8 @@
         "day": "Dni",
         "week": "Tygodnie",
         "month": "Miesiące"
-      }
+      },
+      "sidebar_label": "Atrybuty"
     },
     "automations": {
       "label": "Automatyzacja",

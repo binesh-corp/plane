@@ -199,7 +199,8 @@
         "day": "روز",
         "week": "هفته",
         "month": "ماه"
-      }
+      },
+      "sidebar_label": "ویژگی‌ها"
     },
     "automations": {
       "label": "خودکارسازی‌ها",

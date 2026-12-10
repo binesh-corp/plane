@@ -19,8 +19,9 @@ export const useWorkspacePaths = () => {
   const isAiPath = pathname.includes(`/${workspaceSlug}/pi-chat`);
   const isProjectsPath = pathname.includes(`/${workspaceSlug}/`) && !isWikiPath && !isAiPath && !isSettingsPath;
   const isNotificationsPath = pathname.includes(`/${workspaceSlug}/notifications`);
-  // The Work Spaces hub of the Modern app rail: the workspace sub-menus (Views, Analytics, Archives).
+  // The Work Spaces hub of the Modern app rail: the workspace sub-menus (Dashboard, Views, Analytics, Archives).
   const isWorkSpacesHubPath =
+    pathname.includes(`/${workspaceSlug}/dashboard`) ||
     pathname.includes(`/${workspaceSlug}/workspace-views`) ||
     pathname.includes(`/${workspaceSlug}/analytics`) ||
     pathname.includes(`/${workspaceSlug}/projects/archives`);

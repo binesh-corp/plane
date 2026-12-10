@@ -1,5 +1,41 @@
 {
   "home": {
+    "tabs": {
+      "label": "أقسام الصفحة الرئيسية",
+      "at_a_glance": "نظرة عامة",
+      "my_issues": "مُسندة إليّ"
+    },
+    "project_report": {
+      "title": "تقارير المشاريع",
+      "attribute": "السمة",
+      "status": "حالة المشروع",
+      "work_items_done": "{done} من {total} من عناصر العمل منجزة",
+      "value_done": "{done} من {total} من القيمة منجزة",
+      "value_unavailable": "القيمة غير متاحة لهذه السمة، لذلك يُحسب التقدم بعدد عناصر العمل.",
+      "modules_by_level": "الوحدات حسب المستوى",
+      "level": {
+        "epic": "الملحمة",
+        "story": "القصة",
+        "feature": "الميزة"
+      },
+      "no_modules": "لا توجد وحدات في هذا المستوى.",
+      "no_attributes": "لا تحتوي هذا المشروع على سمات بعد.",
+      "widgets": {
+        "progress": "التقدم",
+        "progress_hint": "نسبة المنجز من وحدات المشروع",
+        "work_items": "عناصر العمل",
+        "work_items_hint": "المنجز من كل العناصر المرتبطة",
+        "value": "القيمة",
+        "no_value": "لا توجد قيمة",
+        "modules": "الوحدات",
+        "modules_hint": "{count} مكتملة"
+      },
+      "chart": {
+        "status_title": "حالة الوحدات",
+        "level_title": "التقدم حسب المستوى",
+        "modules_count": "الوحدات: {count}"
+      }
+    },
     "empty": {
       "quickstart_guide": "دليلك للبدء السريع",
       "not_right_now": "ليس الآن",

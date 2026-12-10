@@ -199,7 +199,8 @@
         "day": "Gün",
         "week": "Hafta",
         "month": "Ay"
-      }
+      },
+      "sidebar_label": "Öznitelikler"
     },
     "automations": {
       "label": "Otomasyonlar",

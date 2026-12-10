@@ -30,6 +30,13 @@ describe("useWorkspacePaths hubs", () => {
     expect(detect("/acme/projects/archives/").isWorkSpacesHubPath).toBe(true);
   });
 
+  it("puts the company dashboard in the Work Spaces hub, and project dashboards in Projects", () => {
+    expect(detect("/acme/dashboard/").isWorkSpacesHubPath).toBe(true);
+    const project = detect("/acme/projects/p1/dashboard/");
+    expect(project.isWorkSpacesHubPath).toBe(false);
+    expect(project.isProjectsHubPath).toBe(true);
+  });
+
   it("keeps archives out of the Projects hub", () => {
     const paths = detect("/acme/projects/archives/");
     expect(paths.isProjectsHubPath).toBe(false);

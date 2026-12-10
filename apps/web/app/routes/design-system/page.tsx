@@ -114,7 +114,7 @@ export default function DesignSystemPage() {
         <FormsGroup />
         <FeedbackGroup />
         <OverlaysGroup />
-        <MenusGroup />
+        <MenusGroup template={template} />
         <NavigationGroup />
         <DataGroup />
         <BlocksSelectorsGroup />

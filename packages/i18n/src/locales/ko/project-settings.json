@@ -199,7 +199,8 @@
         "day": "일",
         "week": "주",
         "month": "개월"
-      }
+      },
+      "sidebar_label": "속성"
     },
     "automations": {
       "label": "자동화",

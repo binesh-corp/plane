@@ -211,6 +211,9 @@ from .estimate.base import (
     EstimatePointEndpoint,
 )
 from .estimate.module_report import ProjectModuleReportEndpoint
+from .workspace.company_dashboard import CompanyDashboardEndpoint
+from .estimate.accuracy import ProjectEstimateAccuracyEndpoint
+from .project.dashboard import ProjectDashboardEndpoint
 
 from .intake.base import (
     IntakeViewSet,

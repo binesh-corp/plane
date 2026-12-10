@@ -27,6 +27,9 @@ DEFAULT_ON_FOR_NEW_PLANS = (
     "project_report",
     "work_item_progress",
     "teams",
+    "project_dashboard",
+    "estimate_accuracy",
+    "company_dashboard",
 )
 
 

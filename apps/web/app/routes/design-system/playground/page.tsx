@@ -136,7 +136,7 @@ function ReferenceExamples({ name, template }: { name: string; template: TDesign
         <FormsGroup />
         <FeedbackGroup />
         <OverlaysGroup />
-        <MenusGroup />
+        <MenusGroup template={template} />
         <NavigationGroup />
         <DataGroup />
         <BlocksSelectorsGroup />

@@ -41,7 +41,7 @@ export function withDockItems<P extends WithDockItemsProps>(WrappedComponent: Re
             {
               label: "Work Spaces",
               icon: <WorkspaceOutline className="size-5" />,
-              href: `/${workspaceSlug}/workspace-views/all-issues/`,
+              href: `/${workspaceSlug}/workspace-views/`,
               isActive: isInHubs && isWorkSpacesHubPath,
               shouldRender: true,
             },

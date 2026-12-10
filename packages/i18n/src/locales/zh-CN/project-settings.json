@@ -199,7 +199,8 @@
         "day": "天",
         "week": "周",
         "month": "月"
-      }
+      },
+      "sidebar_label": "属性"
     },
     "automations": {
       "label": "自动化",

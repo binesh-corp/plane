@@ -199,7 +199,8 @@
         "day": "Dagen",
         "week": "Weken",
         "month": "Maanden"
-      }
+      },
+      "sidebar_label": "Attributen"
     },
     "automations": {
       "label": "Automatiseringen",
