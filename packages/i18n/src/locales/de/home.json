@@ -41,7 +41,7 @@
       "not_right_now": "Jetzt nicht",
       "create_project": {
         "title": "Projekt erstellen",
-        "description": "Die meisten Dinge beginnen mit einem Projekt in Plane.",
+        "description": "Die meisten Dinge beginnen mit einem Projekt in Projia.",
         "cta": "Los geht's"
       },
       "invite_team": {
@@ -55,7 +55,7 @@
         "cta": "Diesen Bereich konfigurieren"
       },
       "personalize_account": {
-        "title": "Personalisieren Sie Plane.",
+        "title": "Personalisieren Sie Projia.",
         "description": "Wählen Sie ein Profilbild, Farben und mehr.",
         "cta": "Jetzt personalisieren"
       },
@@ -89,7 +89,7 @@
       }
     },
     "new_at_plane": {
-      "title": "Neu in Plane"
+      "title": "Neu in Projia"
     },
     "quick_tutorial": {
       "title": "Schnelles Tutorial"

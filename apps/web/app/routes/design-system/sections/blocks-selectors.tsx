@@ -76,7 +76,7 @@ export function BlocksSelectorsGroup() {
     <DSGroup
       id="selectors"
       title="Property selects & pickers"
-      description="Plane's work item property controls: priority, state, cycle, member, module, project, label, estimate and date selects, plus colour, emoji, reaction and auth widgets. They run on fixtures so they work without a workspace."
+      description="Projia's work item property controls: priority, state, cycle, member, module, project, label, estimate and date selects, plus colour, emoji, reaction and auth widgets. They run on fixtures so they work without a workspace."
     >
       <DSComponent
         name="PrioritySelect"

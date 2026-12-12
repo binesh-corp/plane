@@ -90,7 +90,7 @@ export function DataGroup() {
         description="Square avatar for workspaces and projects, with an initial fallback."
       >
         <DSVariant label="sizes">
-          <WorkspaceAvatar size="sm" fallback="P" alt="Plane" />
+          <WorkspaceAvatar size="sm" fallback="P" alt="Projia" />
           <WorkspaceAvatar size="md" fallback="D" alt="Design" />
           <WorkspaceAvatar size="lg" fallback="S" alt="Sandbox" />
         </DSVariant>

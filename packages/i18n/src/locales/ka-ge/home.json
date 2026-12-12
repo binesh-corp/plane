@@ -41,7 +41,7 @@
       "not_right_now": "ახლა არა",
       "create_project": {
         "title": "პროექტის შექმნა",
-        "description": "ყველაფერი იწყება პროექტით Plane-ში.",
+        "description": "ყველაფერი იწყება პროექტით Projia-ში.",
         "cta": "დაწყება"
       },
       "invite_team": {
@@ -55,7 +55,7 @@
         "cta": "ამ სამუშაო სივრცის კონფიგურაცია"
       },
       "personalize_account": {
-        "title": "გახადეთ Plane თქვენი.",
+        "title": "გახადეთ Projia თქვენი.",
         "description": "აირჩიეთ თქვენი სურათი, ფერები და სხვა.",
         "cta": "ახლავე მოარგეთ"
       },
@@ -89,7 +89,7 @@
       }
     },
     "new_at_plane": {
-      "title": "ახალი Plane-ში"
+      "title": "ახალი Projia-ში"
     },
     "quick_tutorial": {
       "title": "სწრაფი გაკვეთილი"

@@ -188,7 +188,7 @@ export function ElementsGroup() {
       <DSComponent
         name="PlaneLogo (element)"
         importPath="@plane/blocks/icons"
-        description="Plane mark used inside the sidebar and workspace headers."
+        description="Projia mark used inside the sidebar and workspace headers."
       >
         <DSVariant label="mark">
           <PlaneLogo width={28} height={18} />

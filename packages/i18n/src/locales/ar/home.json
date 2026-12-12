@@ -41,7 +41,7 @@
       "not_right_now": "ليس الآن",
       "create_project": {
         "title": "أنشئ مشروعًا",
-        "description": "تبدأ معظم الأشياء في Plane بمشروع.",
+        "description": "تبدأ معظم الأشياء في Projia بمشروع.",
         "cta": "ابدأ"
       },
       "invite_team": {
@@ -55,7 +55,7 @@
         "cta": "اضبط مساحة العمل هذه"
       },
       "personalize_account": {
-        "title": "اجعل Plane خاصًا بك.",
+        "title": "اجعل Projia خاصًا بك.",
         "description": "اختر صورتك وألوانك والمزيد.",
         "cta": "خصّص الآن"
       },
@@ -89,7 +89,7 @@
       }
     },
     "new_at_plane": {
-      "title": "جديد في Plane"
+      "title": "جديد في Projia"
     },
     "quick_tutorial": {
       "title": "درس سريع"

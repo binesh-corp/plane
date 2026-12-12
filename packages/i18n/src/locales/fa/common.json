@@ -240,6 +240,7 @@
   "time_tracking_description": "زمانی را که روی آیتم‌های کار و پروژه‌ها صرف می‌شود ثبت کنید.",
   "work_management_description": "کار و پروژه‌های خود را به‌راحتی مدیریت کنید.",
   "documentation": "مستندات",
+  "source_code": "کد منبع",
   "message_support": "پیام به پشتیبانی",
   "contact_sales": "تماس با فروش",
   "hyper_mode": "حالت Hyper",
@@ -254,7 +255,7 @@
   "full_changelog": "فهرست کامل تغییرات",
   "support": "پشتیبانی",
   "forum": "انجمن",
-  "powered_by_plane_pages": "قدرت‌گرفته از Plane Pages",
+  "powered_by_plane_pages": "قدرت‌گرفته از Projia Pages",
   "please_select_at_least_one_invitation": "لطفاً حداقل یک دعوت را انتخاب کنید.",
   "please_select_at_least_one_invitation_description": "لطفاً حداقل یک دعوت برای پیوستن به فضای کاری را انتخاب کنید.",
   "we_see_that_someone_has_invited_you_to_join_a_workspace": "متوجه شدیم کسی شما را به پیوستن به یک فضای کاری دعوت کرده است",
@@ -845,7 +846,7 @@
     "edited_by": "ویرایش‌شده توسط"
   },
   "self_hosted_maintenance_message": {
-    "plane_didnt_start_up_this_could_be_because_one_or_more_plane_services_failed_to_start": "Plane راه‌اندازی نشد. این ممکن است به این دلیل باشد که یک یا چند سرویس Plane راه‌اندازی نشده‌اند.",
+    "plane_didnt_start_up_this_could_be_because_one_or_more_plane_services_failed_to_start": "Projia راه‌اندازی نشد. این ممکن است به این دلیل باشد که یک یا چند سرویس Projia راه‌اندازی نشده‌اند.",
     "choose_view_logs_from_setup_sh_and_docker_logs_to_be_sure": "برای اطمینان، گزینه‌ی View Logs را از setup.sh و گزارش‌های Docker انتخاب کنید."
   },
   "customize_navigation": "سفارشی‌سازی ناوبری",
@@ -857,7 +858,7 @@
   "pin": "سنجاق کردن",
   "unpin": "برداشتن سنجاق",
   "workspace_dashboards": "داشبوردها",
-  "pi_chat": "Plane AI",
+  "pi_chat": "Projia AI",
   "in_app": "درون‌برنامه‌ای",
   "forms": "فرم‌ها",
   "milestones": "نقاط عطف",

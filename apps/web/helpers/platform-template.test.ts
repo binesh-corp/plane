@@ -23,7 +23,7 @@ describe("platform template", () => {
 
   it("offers only Default and Modern", () => {
     expect(getPlatformTemplateOptions().map((option) => option.id)).toEqual(["default", "modern"]);
-    expect(getPlatformTemplateOptions().map((option) => option.label)).toEqual(["Plane (default)", "Modern"]);
+    expect(getPlatformTemplateOptions().map((option) => option.label)).toEqual(["Projia (default)", "Modern"]);
   });
 
   it("accepts only the enabled template ids", () => {

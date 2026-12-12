@@ -8,7 +8,7 @@ from django.apps import AppConfig
 class BillingConfig(AppConfig):
     name = "plane.billing"
     label = "billing"
-    verbose_name = "Plane Billing"
+    verbose_name = "Projia Billing"
     default_auto_field = "django.db.models.BigAutoField"
 
     def ready(self):

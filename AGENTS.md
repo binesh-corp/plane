@@ -22,6 +22,13 @@
 - **Testing**: All features require unit tests, use existing test framework per package
 - **Components**: Primitives come from the published `@makeplane/propel` npm package (`@makeplane/propel/components/*`, `elements/*`, `icons`); composite/Plane-specific components live in `@plane/blocks` (`packages/blocks`, subpath imports only, e.g. `@plane/blocks/toast`)
 
+## Product name
+
+The product is shown to users as **Projia**; the code base stays Plane's (AGPL-3.0, keep the license notices).
+
+- Write "Projia" in every new user-facing text. Internal names (`@plane/*`, `X-Plane-*`, env vars) stay.
+- After merging upstream run `pnpm rebrand`, then `pnpm check:brand`.
+
 ## Local ports
 
 - Use only ports from the **3xxx** family for anything this repo starts (web, admin, space, API on the host, and any new dev server or container mapping).

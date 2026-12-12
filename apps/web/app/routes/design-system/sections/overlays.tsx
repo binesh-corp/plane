@@ -156,7 +156,7 @@ export function OverlaysGroup() {
       <DSComponent
         name="ConfirmDialog"
         importPath="@plane/blocks/dialog"
-        description="Plane's yes/no confirmation built on Dialog. Variants set the icon and primary action tone."
+        description="Projia's yes/no confirmation built on Dialog. Variants set the icon and primary action tone."
       >
         <DSVariant label="variant danger">
           <Button
@@ -337,14 +337,14 @@ export function OverlaysGroup() {
       <DSComponent
         name="ContextMenu (blocks)"
         importPath="@plane/blocks/context-menu"
-        description="Plane's right-click menu for boards, lists and tables. It takes a parentRef to the element that owns the right-click, and a list of items."
+        description="Projia's right-click menu for boards, lists and tables. It takes a parentRef to the element that owns the right-click, and a list of items."
       >
         <DSVariant label="right-click the box">
           <div
             ref={menuTargetRef}
             className="flex h-16 w-full items-center justify-center rounded-lg border border-dashed border-strong text-13 text-tertiary"
           >
-            Plane context menu target
+            Projia context menu target
           </div>
           <PlaneContextMenu
             parentRef={menuTargetRef}

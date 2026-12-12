@@ -80,10 +80,6 @@ app.conf.beat_schedule = {
         "task": "plane.billing.services.tasks.send_renewal_notices",
         "schedule": crontab(hour=2, minute=0),  # UTC 02:00, daily
     },
-    "push-instance-metrics": {
-        "task": "plane.license.bgtasks.telemetry_metrics.push_instance_metrics",
-        "schedule": schedule(run_every=timedelta(minutes=METRICS_PUSH_INTERVAL_MINUTES)),
-    },
     # Occurs once every day
     "check-every-day-to-delete-hard-delete": {
         "task": "plane.bgtasks.deletion_task.hard_delete",

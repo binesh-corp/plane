@@ -41,7 +41,7 @@
       "not_right_now": "فعلاً نه",
       "create_project": {
         "title": "ایجاد یک پروژه",
-        "description": "بیشتر کارها در Plane از یک پروژه شروع می‌شوند.",
+        "description": "بیشتر کارها در Projia از یک پروژه شروع می‌شوند.",
         "cta": "شروع کنید"
       },
       "invite_team": {
@@ -55,7 +55,7 @@
         "cta": "این فضای کاری را پیکربندی کنید"
       },
       "personalize_account": {
-        "title": "Plane را مال خودتان کنید.",
+        "title": "Projia را مال خودتان کنید.",
         "description": "تصویر، رنگ‌ها و موارد دیگر را انتخاب کنید.",
         "cta": "همین حالا شخصی‌سازی کنید"
       },
@@ -89,7 +89,7 @@
       }
     },
     "new_at_plane": {
-      "title": "جدید در Plane"
+      "title": "جدید در Projia"
     },
     "quick_tutorial": {
       "title": "آموزش سریع"

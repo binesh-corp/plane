@@ -175,7 +175,7 @@ export function FeedbackGroup() {
       <DSComponent
         name="ProgressRing"
         importPath="@plane/blocks/progress"
-        description="Plane ring progress with a free-form centre label."
+        description="Projia ring progress with a free-form centre label."
       >
         <DSVariant label="values">
           <ProgressRing value={20} size={48}>
@@ -211,7 +211,7 @@ export function FeedbackGroup() {
       <DSComponent
         name="LogoSpinner"
         importPath="@makeplane/propel/components/logo-spinner"
-        description="Animated Plane mark for full-page and section loading states."
+        description="Animated Projia mark for full-page and section loading states."
       >
         <DSVariant label="sizes">
           <LogoSpinner size="sm" alt="Loading" />

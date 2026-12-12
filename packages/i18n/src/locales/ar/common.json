@@ -240,6 +240,7 @@
   "time_tracking_description": "سجّل الوقت المستغرق في عناصر العمل والمشاريع.",
   "work_management_description": "أدر عملك ومشاريعك بسهولة.",
   "documentation": "التوثيق",
+  "source_code": "الشيفرة المصدرية",
   "message_support": "مراسلة الدعم",
   "contact_sales": "التواصل مع المبيعات",
   "hyper_mode": "وضع Hyper",
@@ -254,7 +255,7 @@
   "full_changelog": "سجل التغييرات الكامل",
   "support": "الدعم",
   "forum": "المنتدى",
-  "powered_by_plane_pages": "مدعوم بواسطة Plane Pages",
+  "powered_by_plane_pages": "مدعوم بواسطة Projia Pages",
   "please_select_at_least_one_invitation": "يرجى اختيار دعوة واحدة على الأقل.",
   "please_select_at_least_one_invitation_description": "يرجى اختيار دعوة واحدة على الأقل للانضمام إلى مساحة العمل.",
   "we_see_that_someone_has_invited_you_to_join_a_workspace": "نلاحظ أن شخصًا ما دعاك للانضمام إلى مساحة عمل",
@@ -845,7 +846,7 @@
     "edited_by": "عُدّل بواسطة"
   },
   "self_hosted_maintenance_message": {
-    "plane_didnt_start_up_this_could_be_because_one_or_more_plane_services_failed_to_start": "لم يبدأ تشغيل Plane. قد يكون السبب أن خدمة واحدة أو أكثر من خدمات Plane لم تبدأ.",
+    "plane_didnt_start_up_this_could_be_because_one_or_more_plane_services_failed_to_start": "لم يبدأ تشغيل Projia. قد يكون السبب أن خدمة واحدة أو أكثر من خدمات Projia لم تبدأ.",
     "choose_view_logs_from_setup_sh_and_docker_logs_to_be_sure": "للتأكد، اختر «View Logs» من setup.sh وسجلات Docker."
   },
   "customize_navigation": "تخصيص التنقل",
@@ -857,7 +858,7 @@
   "pin": "تثبيت",
   "unpin": "إلغاء التثبيت",
   "workspace_dashboards": "لوحات المعلومات",
-  "pi_chat": "Plane AI",
+  "pi_chat": "Projia AI",
   "in_app": "داخل التطبيق",
   "forms": "النماذج",
   "milestones": "المعالم",

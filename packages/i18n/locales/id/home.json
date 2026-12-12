@@ -41,7 +41,7 @@
       "not_right_now": "Tidak sekarang",
       "create_project": {
         "title": "Buat proyek",
-        "description": "Sebagian besar hal dimulai dengan proyek di Plane.",
+        "description": "Sebagian besar hal dimulai dengan proyek di Projia.",
         "cta": "Mulai sekarang"
       },
       "invite_team": {
@@ -55,7 +55,7 @@
         "cta": "Konfigurasi ruang kerja ini"
       },
       "personalize_account": {
-        "title": "Jadikan Plane milik Anda.",
+        "title": "Jadikan Projia milik Anda.",
         "description": "Pilih gambar Anda, warna, dan lainnya.",
         "cta": "Personalisasi sekarang"
       },
@@ -89,7 +89,7 @@
       }
     },
     "new_at_plane": {
-      "title": "Baru di Plane"
+      "title": "Baru di Projia"
     },
     "quick_tutorial": {
       "title": "Tutorial cepat"

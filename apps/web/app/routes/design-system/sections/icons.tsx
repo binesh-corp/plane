@@ -43,8 +43,8 @@ export function IconsGroup({ template }: TIconsGroupProps) {
       title="Icons & brand marks"
       description={
         isModern
-          ? "Modern: Plane icons with a Streamline Color match use that colour icon (CC BY 4.0, Streamline). The rest use the Modern duotone. Brand marks keep their colours."
-          : "Propel's full icon set (filled and outline), Plane's state, priority and module icons, and the brand marks."
+          ? "Modern: Projia icons with a Streamline Color match use that colour icon (CC BY 4.0, Streamline). The rest use the Modern duotone. Brand marks keep their colours."
+          : "Propel's full icon set (filled and outline), Projia's state, priority and module icons, and the brand marks."
       }
     >
       <DSComponent
@@ -153,7 +153,7 @@ export function IconsGroup({ template }: TIconsGroupProps) {
       <DSComponent
         name="PlaneLogo / PlaneLockup"
         importPath="@plane/blocks/icons"
-        description="The Plane mark and the full wordmark lockup. Both accept width, height and colour."
+        description="The Projia mark and the full wordmark lockup. Both accept width, height and colour."
       >
         <DSVariant label="logo">
           <PlaneLogo width={48} height={30} />

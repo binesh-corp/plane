@@ -12,8 +12,8 @@
 export const DESIGN_SYSTEM_TEMPLATES = [
   {
     id: "default",
-    label: "Plane (default)",
-    description: "The current Plane tokens, unchanged.",
+    label: "Projia (default)",
+    description: "The current Projia tokens, unchanged.",
   },
   {
     id: "modern",

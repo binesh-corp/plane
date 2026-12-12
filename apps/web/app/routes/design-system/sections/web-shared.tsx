@@ -132,7 +132,7 @@ export function WebSharedGroup() {
       <DSComponent
         name="LogoSpinner (common)"
         importPath="apps/web/components/common/logo-spinner"
-        description="App-level wrapper around the Plane mark spinner for full-page loading."
+        description="App-level wrapper around the Projia mark spinner for full-page loading."
       >
         <DSVariant label="loading">
           <LogoSpinner />
