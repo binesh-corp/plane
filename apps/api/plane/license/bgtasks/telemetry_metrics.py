@@ -70,6 +70,12 @@ def _collect_and_push_metrics() -> None:
     Uses OTEL metrics SDK to push gauge metrics directly to the collector,
     replacing the previous span-based tracing approach.
     """
+    # Projia sends no usage data to Plane: metrics leave the instance only for a
+    # collector the operator has set. A schedule stored by an earlier version and
+    # the push at registration both end here.
+    if not os.environ.get("OTLP_ENDPOINT"):
+        return
+
     # Check if the instance is registered
     instance = Instance.objects.first()
 

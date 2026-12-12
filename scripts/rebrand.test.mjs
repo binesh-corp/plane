@@ -5,6 +5,8 @@
  */
 
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { test } from "node:test";
 import { filesWithOldName, rewrite } from "./rebrand.mjs";
 
@@ -69,4 +71,14 @@ test("a second run changes nothing", () => {
 
 test("no user-facing file still carries the old name", () => {
   assert.deepEqual(filesWithOldName(), []);
+});
+
+test("emails show no Plane logo and link to none of Plane's sites", () => {
+  const root = "apps/api/templates";
+  const theirs =
+    /(?:href|src)="[^"]*(?:planepowers|forum\.plane\.so|github\.com\/makeplane|plane\.(?:so|sh)\/|new-logo)[^"]*"/;
+  const found = readdirSync(root, { recursive: true })
+    .filter((name) => name.endsWith(".html"))
+    .filter((name) => theirs.test(readFileSync(join(root, name), "utf8")));
+  assert.deepEqual(found, []);
 });
